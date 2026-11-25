@@ -33,6 +33,9 @@ module OV7670ToVideoStream #(parameter H_ACTIVE = 640, parameter V_ACTIVE = 480)
     output logic axi_tvalid, 
     output logic axi_tlast, // End of line
     output logic axi_tuser,  // start of frame
+    
+    (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 axi_aclk CLK" *)
+    (* X_INTERFACE_PARAMETER = "ASSOCIATED_BUSIF axi, FREQ_HZ 24000000" *)
     output logic axi_aclk // asynclock for AXI4 to video block, should equal or higher than video input clock
      
     );
@@ -76,7 +79,7 @@ module OV7670ToVideoStream #(parameter H_ACTIVE = 640, parameter V_ACTIVE = 480)
         if (h_count == H_ACTIVE - 1 && cam_href) eol <= 1'b1; // eol set HIGH every 639 
         else eol <= 1'b0;
         
-        if (v_count == 0 && h_count && cam_href) sof <= 1'b1; // sof set HIGH at 0 
+        if (v_count == 0 && h_count == 0 && cam_href) sof <= 1'b1; // sof set HIGH at 0 
         else sof <= 1'b0;
 
 

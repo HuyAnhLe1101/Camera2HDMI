@@ -14,8 +14,8 @@
         "PCW_UART0_HIGHADDR": [ { "value": "0xE0000FFF", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
         "PCW_UART1_BASEADDR": [ { "value": "0xE0001000", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
         "PCW_UART1_HIGHADDR": [ { "value": "0xE0001FFF", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
-        "PCW_I2C0_BASEADDR": [ { "value": "0xE0004000", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
-        "PCW_I2C0_HIGHADDR": [ { "value": "0xE0004FFF", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
+        "PCW_I2C0_BASEADDR": [ { "value": "0xE0004000", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
+        "PCW_I2C0_HIGHADDR": [ { "value": "0xE0004FFF", "resolve_type": "user", "format": "bitString", "usage": "all" } ],
         "PCW_I2C1_BASEADDR": [ { "value": "0xE0005000", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
         "PCW_I2C1_HIGHADDR": [ { "value": "0xE0005FFF", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
         "PCW_SPI0_BASEADDR": [ { "value": "0xE0006000", "resolve_type": "user", "format": "bitString", "enabled": false, "usage": "all" } ],
@@ -126,7 +126,7 @@
         "PCW_CAN_PERIPHERAL_FREQMHZ": [ { "value": "100", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
         "PCW_CAN0_PERIPHERAL_FREQMHZ": [ { "value": "-1.0", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
         "PCW_CAN1_PERIPHERAL_FREQMHZ": [ { "value": "-1.0", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
-        "PCW_I2C_PERIPHERAL_FREQMHZ": [ { "value": "25", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
+        "PCW_I2C_PERIPHERAL_FREQMHZ": [ { "value": "111.111115", "value_src": "user", "resolve_type": "user", "format": "float", "usage": "all" } ],
         "PCW_WDT_PERIPHERAL_FREQMHZ": [ { "value": "133.333333", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
         "PCW_TTC_PERIPHERAL_FREQMHZ": [ { "value": "50", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
         "PCW_TTC0_CLK0_PERIPHERAL_FREQMHZ": [ { "value": "133.333333", "resolve_type": "user", "format": "float", "enabled": false, "usage": "all" } ],
@@ -226,7 +226,7 @@
         "PCW_EN_PTP_ENET0": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_PTP_ENET1": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_EMIO_GPIO": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "PCW_EN_EMIO_I2C0": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "PCW_EN_EMIO_I2C0": [ { "value": "1", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_EMIO_I2C1": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_EMIO_PJTAG": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_EMIO_SDIO0": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
@@ -335,7 +335,7 @@
         "PCW_EN_ENET0": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_ENET1": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_GPIO": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
-        "PCW_EN_I2C0": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
+        "PCW_EN_I2C0": [ { "value": "1", "value_src": "user", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_I2C1": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_PJTAG": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
         "PCW_EN_SDIO0": [ { "value": "0", "resolve_type": "user", "format": "long", "usage": "all" } ],
@@ -565,10 +565,10 @@
         "PCW_USB1_USB1_IO": [ { "value": "<Select>", "resolve_type": "user", "enabled": false, "usage": "all" } ],
         "PCW_USB1_RESET_ENABLE": [ { "value": "0", "resolve_type": "user", "enabled": false, "usage": "all" } ],
         "PCW_USB1_RESET_IO": [ { "value": "<Select>", "resolve_type": "user", "enabled": false, "usage": "all" } ],
-        "PCW_I2C0_PERIPHERAL_ENABLE": [ { "value": "0", "resolve_type": "user", "usage": "all" } ],
-        "PCW_I2C0_I2C0_IO": [ { "value": "<Select>", "resolve_type": "user", "enabled": false, "usage": "all" } ],
-        "PCW_I2C0_GRP_INT_ENABLE": [ { "value": "0", "resolve_type": "user", "enabled": false, "usage": "all" } ],
-        "PCW_I2C0_GRP_INT_IO": [ { "value": "<Select>", "resolve_type": "user", "enabled": false, "usage": "all" } ],
+        "PCW_I2C0_PERIPHERAL_ENABLE": [ { "value": "1", "value_src": "user", "resolve_type": "user", "usage": "all" } ],
+        "PCW_I2C0_I2C0_IO": [ { "value": "EMIO", "value_src": "user", "resolve_type": "user", "usage": "all" } ],
+        "PCW_I2C0_GRP_INT_ENABLE": [ { "value": "1", "resolve_type": "user", "enabled": false, "usage": "all" } ],
+        "PCW_I2C0_GRP_INT_IO": [ { "value": "EMIO", "resolve_type": "user", "enabled": false, "usage": "all" } ],
         "PCW_I2C0_RESET_ENABLE": [ { "value": "0", "resolve_type": "user", "enabled": false, "usage": "all" } ],
         "PCW_I2C0_RESET_IO": [ { "value": "<Select>", "resolve_type": "user", "enabled": false, "usage": "all" } ],
         "PCW_I2C1_PERIPHERAL_ENABLE": [ { "value": "0", "resolve_type": "user", "usage": "all" } ],
@@ -972,6 +972,12 @@
     },
     "boundary": {
       "ports": {
+        "I2C0_SDA_I": [ { "direction": "in", "driver_value": "0" } ],
+        "I2C0_SDA_O": [ { "direction": "out" } ],
+        "I2C0_SDA_T": [ { "direction": "out" } ],
+        "I2C0_SCL_I": [ { "direction": "in", "driver_value": "0" } ],
+        "I2C0_SCL_O": [ { "direction": "out" } ],
+        "I2C0_SCL_T": [ { "direction": "out" } ],
         "M_AXI_GP0_ARVALID": [ { "direction": "out" } ],
         "M_AXI_GP0_AWVALID": [ { "direction": "out" } ],
         "M_AXI_GP0_BREADY": [ { "direction": "out" } ],
@@ -1179,6 +1185,19 @@
             "PS_CLK": [ { "physical_name": "PS_CLK" } ],
             "PS_PORB": [ { "physical_name": "PS_PORB" } ],
             "PS_SRSTB": [ { "physical_name": "PS_SRSTB" } ]
+          }
+        },
+        "IIC_0": {
+          "vlnv": "xilinx.com:interface:iic:1.0",
+          "abstraction_type": "xilinx.com:interface:iic_rtl:1.0",
+          "mode": "master",
+          "port_maps": {
+            "SCL_I": [ { "physical_name": "I2C0_SCL_I" } ],
+            "SCL_O": [ { "physical_name": "I2C0_SCL_O" } ],
+            "SCL_T": [ { "physical_name": "I2C0_SCL_T" } ],
+            "SDA_I": [ { "physical_name": "I2C0_SDA_I" } ],
+            "SDA_O": [ { "physical_name": "I2C0_SDA_O" } ],
+            "SDA_T": [ { "physical_name": "I2C0_SDA_T" } ]
           }
         },
         "S_AXI_HP0_FIFO_CTRL": {
@@ -1610,5 +1629,5 @@
       }
     }
   },
-  "checksum": "c614cdaf"
+  "checksum": "506ee97c"
 }
