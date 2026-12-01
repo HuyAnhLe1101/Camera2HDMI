@@ -1,0 +1,21 @@
+vhdl xil_defaultlib  \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_vdma_0_0/sim/Camera2HDMI_axi_vdma_0_0.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_tc_0_0/sim/Camera2HDMI_v_tc_0_0.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/ClockGen.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/SyncAsync.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/SyncAsyncReset.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/DVI_Constants.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/OutputSERDES.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/TMDS_Encoder.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/rgb2dvi.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/sim/Camera2HDMI_rgb2dvi_0_0.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/2a7c/src/SyncAsync.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/2a7c/src/axi_dynclk_S00_AXI.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/2a7c/src/axi_dynclk.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_dynclk_0_0/sim/Camera2HDMI_axi_dynclk_0_0.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_proc_sys_reset_0_1/sim/Camera2HDMI_proc_sys_reset_0_1.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_proc_sys_reset_0_2/sim/Camera2HDMI_proc_sys_reset_0_2.vhd" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_sys_reset_50MHz_0/sim/Camera2HDMI_sys_reset_50MHz_0.vhd" \
+
+# Do not sort compile order
+nosort

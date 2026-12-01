@@ -1,0 +1,358 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 21-nov-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Sun Nov 29 17:50:39 2026
+# Process ID         : 16092
+# Current directory  : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1
+# Command line       : vivado.exe -log Camera2HDMI_rgb2dvi_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Camera2HDMI_rgb2dvi_0_0.tcl
+# Log file           : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1/Camera2HDMI_rgb2dvi_0_0.vds
+# Journal file       : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1\vivado.jou
+# Running On         : HL
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : Intel(R) Core(TM) Ultra 9 285H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33752 MB
+# Swap memory        : 5368 MB
+# Total Virtual      : 39121 MB
+# Available Virtual  : 15171 MB
+#-----------------------------------------------------------
+source Camera2HDMI_rgb2dvi_0_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:07 ; elapsed = 00:00:05 . Memory (MB): peak = 585.891 ; gain = 301.371
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Learn/FPGA/vivado-library'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.2/Vivado/data/ip'.
+Command: synth_design -top Camera2HDMI_rgb2dvi_0_0 -part xc7z020clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:02 . Memory (MB): peak = 889.258 ; gain = 226.344 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 28356
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 1488.301 ; gain = 595.160
+---------------------------------------------------------------------------------
+INFO: [Synth 8-638] synthesizing module 'Camera2HDMI_rgb2dvi_0_0' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/synth/Camera2HDMI_rgb2dvi_0_0.vhd:72]
+	Parameter kGenerateSerialClk bound to: 0 - type: bool 
+	Parameter kClkPrimitive bound to: PLL - type: string 
+	Parameter kRstActiveHigh bound to: 0 - type: bool 
+	Parameter kClkRange bound to: 3 - type: integer 
+	Parameter kD0Swap bound to: 0 - type: bool 
+	Parameter kD1Swap bound to: 0 - type: bool 
+	Parameter kD2Swap bound to: 0 - type: bool 
+	Parameter kClkSwap bound to: 0 - type: bool 
+INFO: [Synth 8-3491] module 'rgb2dvi' declared at 'c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/rgb2dvi.vhd:62' bound to instance 'U0' of component 'rgb2dvi' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/synth/Camera2HDMI_rgb2dvi_0_0.vhd:131]
+INFO: [Synth 8-638] synthesizing module 'rgb2dvi' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/rgb2dvi.vhd:94]
+INFO: [Synth 8-638] synthesizing module 'ResetBridge' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/SyncAsyncReset.vhd:72]
+INFO: [Synth 8-638] synthesizing module 'SyncAsync' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/SyncAsync.vhd:72]
+INFO: [Synth 8-256] done synthesizing module 'SyncAsync' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/SyncAsync.vhd:72]
+INFO: [Synth 8-256] done synthesizing module 'ResetBridge' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/SyncAsyncReset.vhd:72]
+INFO: [Synth 8-638] synthesizing module 'OutputSERDES' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/OutputSERDES.vhd:76]
+	Parameter IOSTANDARD bound to: TMDS_33 - type: string 
+INFO: [Synth 8-113] binding component instance 'OutputBuffer' to cell 'OBUFDS' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/OutputSERDES.vhd:83]
+	Parameter DATA_RATE_OQ bound to: DDR - type: string 
+	Parameter DATA_RATE_TQ bound to: SDR - type: string 
+	Parameter DATA_WIDTH bound to: 10 - type: integer 
+	Parameter SERDES_MODE bound to: MASTER - type: string 
+	Parameter TBYTE_CTL bound to: FALSE - type: string 
+	Parameter TBYTE_SRC bound to: FALSE - type: string 
+	Parameter TRISTATE_WIDTH bound to: 1 - type: integer 
+INFO: [Synth 8-113] binding component instance 'SerializerMaster' to cell 'OSERDESE2' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/OutputSERDES.vhd:92]
+	Parameter DATA_RATE_OQ bound to: DDR - type: string 
+	Parameter DATA_RATE_TQ bound to: SDR - type: string 
+	Parameter DATA_WIDTH bound to: 10 - type: integer 
+	Parameter SERDES_MODE bound to: SLAVE - type: string 
+	Parameter TBYTE_CTL bound to: FALSE - type: string 
+	Parameter TBYTE_SRC bound to: FALSE - type: string 
+	Parameter TRISTATE_WIDTH bound to: 1 - type: integer 
+INFO: [Synth 8-113] binding component instance 'SerializerSlave' to cell 'OSERDESE2' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/OutputSERDES.vhd:135]
+INFO: [Synth 8-256] done synthesizing module 'OutputSERDES' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/OutputSERDES.vhd:76]
+INFO: [Synth 8-638] synthesizing module 'TMDS_Encoder' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/TMDS_Encoder.vhd:80]
+INFO: [Synth 8-256] done synthesizing module 'TMDS_Encoder' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/TMDS_Encoder.vhd:80]
+INFO: [Synth 8-256] done synthesizing module 'rgb2dvi' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/rgb2dvi.vhd:94]
+INFO: [Synth 8-256] done synthesizing module 'Camera2HDMI_rgb2dvi_0_0' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/synth/Camera2HDMI_rgb2dvi_0_0.vhd:72]
+WARNING: [Synth 8-7129] Port SerialClk in module TMDS_Encoder is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/TMDS_Encoder.vhd:63]
+WARNING: [Synth 8-7129] Port aRst in module TMDS_Encoder is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/TMDS_Encoder.vhd:63]
+WARNING: [Synth 8-7129] Port aRst in module rgb2dvi is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/rgb2dvi.vhd:62]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1616.828 ; gain = 723.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1616.828 ; gain = 723.688
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1616.828 ; gain = 723.688
+---------------------------------------------------------------------------------
+INFO: [Netlist 29-5289] Open Elaborated Results complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1616.828 ; gain = 727.570 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1616.828 ; gain = 727.570 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1616.828 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 4 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:05 ; elapsed = 00:00:07 . Memory (MB): peak = 1616.828 ; gain = 953.914 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.621 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.065 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1616.828 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi_ooc.xdc] for cell 'U0'
+Finished Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi_ooc.xdc] for cell 'U0'
+INFO: [Netlist 29-5289] Parse XDC File c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi_ooc.xdc complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.128 . Memory (MB): peak = 1669.750 ; gain = 0.266 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi.xdc] for cell 'U0'
+Finished Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi.xdc] for cell 'U0'
+INFO: [Netlist 29-5289] Parse XDC File c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi.xdc complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.009 . Memory (MB): peak = 1669.750 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.139 . Memory (MB): peak = 1669.750 ; gain = 0.266 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Parsing XDC File [C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1/dont_touch.xdc]
+INFO: [Netlist 29-5289] Parse XDC File C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1/dont_touch.xdc complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1669.750 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1669.750 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi_clocks.xdc] for cell 'U0'
+Finished Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi_clocks.xdc] for cell 'U0'
+INFO: [Netlist 29-5289] Parse XDC File c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_rgb2dvi_0_0/src/rgb2dvi_clocks.xdc complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1669.750 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1669.750 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Completed Processing XDC Constraints
+
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1669.750 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.226 . Memory (MB): peak = 1669.750 ; gain = 52.922 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1669.750 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1669.750 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Netlist 29-5289] Evaluating Saved Patterns Data complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1670.387 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 1670.387 ; gain = 0.000
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 1670.387 ; gain = 777.246
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:09 ; elapsed = 00:00:11 . Memory (MB): peak = 1670.387 ; gain = 777.246
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1670.387 ; gain = 777.246
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:11 . Memory (MB): peak = 1670.387 ; gain = 777.246
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   3 Input    5 Bit       Adders := 9     
+	   4 Input    5 Bit       Adders := 3     
+	   2 Input    5 Bit       Adders := 3     
+	   8 Input    4 Bit       Adders := 6     
+	   2 Input    4 Bit       Adders := 3     
++---XORs : 
+	   2 Input      1 Bit         XORs := 42    
++---Registers : 
+	               10 Bit    Registers := 3     
+	                9 Bit    Registers := 3     
+	                8 Bit    Registers := 3     
+	                5 Bit    Registers := 3     
+	                4 Bit    Registers := 9     
+	                2 Bit    Registers := 1     
+	                1 Bit    Registers := 18    
++---Muxes : 
+	   4 Input   10 Bit        Muxes := 3     
+	   2 Input    9 Bit        Muxes := 3     
+	   2 Input    5 Bit        Muxes := 9     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port aRst in module rgb2dvi is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/d57c/src/rgb2dvi.vhd:62]
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:14 . Memory (MB): peak = 1723.777 ; gain = 830.637
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:15 ; elapsed = 00:00:18 . Memory (MB): peak = 1848.387 ; gain = 955.246
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:18 . Memory (MB): peak = 1885.172 ; gain = 992.031
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:15 ; elapsed = 00:00:18 . Memory (MB): peak = 1885.398 ; gain = 992.258
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+----------+------+
+|      |Cell      |Count |
++------+----------+------+
+|1     |LUT1      |     5|
+|2     |LUT2      |    22|
+|3     |LUT3      |    34|
+|4     |LUT4      |    23|
+|5     |LUT5      |    43|
+|6     |LUT6      |    72|
+|7     |OSERDESE2 |     8|
+|9     |FDPE      |     2|
+|10    |FDRE      |   117|
+|11    |FDSE      |    15|
+|12    |OBUFDS    |     4|
++------+----------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:12 ; elapsed = 00:00:19 . Memory (MB): peak = 2145.004 ; gain = 1198.305
+Synthesis Optimization Complete : Time (s): cpu = 00:00:18 ; elapsed = 00:00:21 . Memory (MB): peak = 2145.004 ; gain = 1251.863
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.003 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.026 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2145.004 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 4 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2145.004 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.016 . Memory (MB): peak = 2150.098 ; gain = 5.094 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.047 . Memory (MB): peak = 2150.098 ; gain = 5.094 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2150.098 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.558 . Memory (MB): peak = 2150.117 ; gain = 0.020 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2150.117 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.325 . Memory (MB): peak = 2157.777 ; gain = 7.660 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.010 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.012 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2157.777 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.019 . Memory (MB): peak = 2157.809 ; gain = 0.031 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.373 . Memory (MB): peak = 2157.809 ; gain = 7.691 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2157.809 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2157.809 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 280d7115
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+92 Infos, 4 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:20 ; elapsed = 00:00:24 . Memory (MB): peak = 2157.816 ; gain = 1494.902
+INFO: [Vivado 12-29895] Writing design checkpoint to DCP format
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2157.816 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1/Camera2HDMI_rgb2dvi_0_0.dcp' has been generated.
+INFO: [Ipptcl 7-1612] Added synthesis output to IP cache for IP Camera2HDMI_rgb2dvi_0_0, cache-ID = 95daccd3453fb10d
+INFO: [Coretcl 2-1174] Renamed 10 cell refs.
+INFO: [Vivado 12-29895] Writing design checkpoint to DCP format
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2157.816 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_rgb2dvi_0_0_synth_1/Camera2HDMI_rgb2dvi_0_0.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file Camera2HDMI_rgb2dvi_0_0_utilization_synth.rpt -pb Camera2HDMI_rgb2dvi_0_0_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Sun Nov 29 17:51:14 2026...

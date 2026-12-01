@@ -1,0 +1,31 @@
+verilog xil_defaultlib -i "../../../../../../../../AMDDesignTools/2026.2/Vivado/data/rsb/busdef" --include "C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/include" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/4ee0/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/c730/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ac2f/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ec67/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/7629" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/434f/hdl" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_processing_system7_0_0/sim/Camera2HDMI_processing_system7_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/sim/Camera2HDMI_v_axi4s_vid_out_0_1.v" \
+
+sv xil_defaultlib -i "../../../../../../../../AMDDesignTools/2026.2/Vivado/data/rsb/busdef" --include "C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/include" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/4ee0/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/c730/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ac2f/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ec67/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/7629" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/434f/hdl" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_OV7670ToVideoStream_0_0/sim/Camera2HDMI_OV7670ToVideoStream_0_0.sv" \
+
+verilog xil_defaultlib -i "../../../../../../../../AMDDesignTools/2026.2/Vivado/data/rsb/busdef" --include "C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/include" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/4ee0/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/c730/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ac2f/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ec67/hdl" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/7629" --include "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/434f/hdl" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/2a7c/src/mmcme2_drp.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_xbar_0/sim/Camera2HDMI_axi_interconnect_0_imp_xbar_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_protocol_convert_0_2/sim/Camera2HDMI_axi_protocol_convert_0_2.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_protocol_convert_0_3/sim/Camera2HDMI_axi_protocol_convert_0_3.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_clk_wiz.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/tdata_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/tuser_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/tstrb_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/tkeep_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/tid_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/tdest_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/tlast_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/hdl/top_Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/sim/Camera2HDMI_axis_subset_converter_0_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/sim/rtl/Camera2HDMI.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0/sim/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0.v" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_auto_pc_0/sim/Camera2HDMI_axi_interconnect_0_imp_auto_pc_0.v" \
+
+verilog xil_defaultlib "glbl.v"
+
+# Do not sort compile order
+nosort

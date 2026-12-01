@@ -1,0 +1,529 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 21-nov-2027.
+#-----------------------------------------------------------
+# Vivado v2026.2 (64-bit)
+# SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
+# IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
+# SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
+# Start of session at: Fri Nov 27 22:27:32 2026
+# Process ID         : 18724
+# Current directory  : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1
+# Command line       : vivado.exe -log Camera2HDMI_v_axi4s_vid_out_0_1.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Camera2HDMI_v_axi4s_vid_out_0_1.tcl
+# Log file           : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1/Camera2HDMI_v_axi4s_vid_out_0_1.vds
+# Journal file       : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1\vivado.jou
+# Running On         : HL
+# Platform           : Windows 11
+# Operating System   : 26200
+# Processor Detail   : Intel(R) Core(TM) Ultra 9 285H
+# CPU Frequency      : 3686 MHz
+# CPU Physical cores : 16
+# CPU Logical cores  : 16
+# Host memory        : 33752 MB
+# Swap memory        : 5368 MB
+# Total Virtual      : 39121 MB
+# Available Virtual  : 8841 MB
+#-----------------------------------------------------------
+source Camera2HDMI_v_axi4s_vid_out_0_1.tcl -notrace
+create_project: Time (s): cpu = 00:00:09 ; elapsed = 00:00:07 . Memory (MB): peak = 588.344 ; gain = 302.055
+INFO: [IP_Flow 19-234] Refreshing IP repositories
+INFO: [IP_Flow 19-1700] Loaded user IP repository 'c:/Learn/FPGA/vivado-library'.
+INFO: [IP_Flow 19-2313] Loaded Vivado IP repository 'C:/AMDDesignTools/2026.2/Vivado/data/ip'.
+Command: synth_design -top Camera2HDMI_v_axi4s_vid_out_0_1 -part xc7z020clg400-1 -incremental_mode off -mode out_of_context
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xc7z020'
+INFO: [Device 21-403] Loading part xc7z020clg400-1
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:02 ; elapsed = 00:00:03 . Memory (MB): peak = 891.316 ; gain = 226.461 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 31024
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1488.473 ; gain = 593.516
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'Camera2HDMI_v_axi4s_vid_out_0_1' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/synth/Camera2HDMI_v_axi4s_vid_out_0_1.v:53]
+INFO: [Synth 8-6157] synthesizing module 'v_axi4s_vid_out_v4_0_22' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-6157] synthesizing module 'v_axi4s_vid_out_v4_0_22_cdc_single' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:215]
+INFO: [Synth 8-6157] synthesizing module 'xpm_cdc_single' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_cdc_single' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Synth 8-6155] done synthesizing module 'v_axi4s_vid_out_v4_0_22_cdc_single' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:215]
+INFO: [Synth 8-6157] synthesizing module 'v_axi4s_vid_out_v4_0_22_coupler' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:299]
+INFO: [Synth 8-6157] synthesizing module 'v_axi4s_vid_out_v4_0_22_fifo_sync' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:139]
+INFO: [Synth 8-6157] synthesizing module 'xpm_fifo_sync' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1975]
+INFO: [Synth 8-6157] synthesizing module 'xpm_fifo_base' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:53]
+INFO: [Synth 8-6157] synthesizing module 'xpm_memory_base' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+INFO: [Synth 8-6059] Synth Info: [XPM_MEMORY 20-1] MEMORY_PRIMITIVE (0) instructs Vivado Synthesis to choose the memory primitive type. Depending on their values, other XPM_MEMORY parameters may preclude the choice of certain memory primitive types. Review XPM_MEMORY documentation and parameter values to understand any limitations, or set MEMORY_PRIMITIVE to a different value.   [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:534]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_memory_base' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+INFO: [Synth 8-226] default block is never used [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1220]
+INFO: [Synth 8-226] default block is never used [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1287]
+INFO: [Synth 8-226] default block is never used [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1309]
+INFO: [Synth 8-6157] synthesizing module 'xpm_fifo_reg_bit' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1927]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_fifo_reg_bit' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1927]
+INFO: [Synth 8-6157] synthesizing module 'xpm_counter_updn' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_counter_updn' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6157] synthesizing module 'xpm_fifo_rst' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1639]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_fifo_rst' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1639]
+INFO: [Synth 8-6157] synthesizing module 'xpm_counter_updn__parameterized0' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_counter_updn__parameterized0' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6157] synthesizing module 'xpm_counter_updn__parameterized1' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_counter_updn__parameterized1' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6157] synthesizing module 'xpm_counter_updn__parameterized2' [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_counter_updn__parameterized2' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1879]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_fifo_base' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:53]
+INFO: [Synth 8-6155] done synthesizing module 'xpm_fifo_sync' (0#1) [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1975]
+INFO: [Synth 8-6155] done synthesizing module 'v_axi4s_vid_out_v4_0_22_fifo_sync' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:139]
+INFO: [Synth 8-6155] done synthesizing module 'v_axi4s_vid_out_v4_0_22_coupler' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:299]
+INFO: [Synth 8-6157] synthesizing module 'v_axi4s_vid_out_v4_0_22_sync' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:510]
+INFO: [Synth 8-6155] done synthesizing module 'v_axi4s_vid_out_v4_0_22_sync' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:510]
+INFO: [Synth 8-6157] synthesizing module 'v_axi4s_vid_out_v4_0_22_formatter' [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:1195]
+INFO: [Synth 8-6155] done synthesizing module 'v_axi4s_vid_out_v4_0_22_formatter' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:1195]
+INFO: [Synth 8-6155] done synthesizing module 'v_axi4s_vid_out_v4_0_22' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-6155] done synthesizing module 'Camera2HDMI_v_axi4s_vid_out_0_1' (0#1) [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/synth/Camera2HDMI_v_axi4s_vid_out_0_1.v:53]
+WARNING: [Synth 8-6014] Unused sequential element gen_rd_b.gen_doutb_pipe.enb_pipe_reg[0] was removed.  [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:3104]
+WARNING: [Synth 8-6014] Unused sequential element gen_fwft.empty_fwft_fb_reg was removed.  [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1404]
+INFO: [Synth 8-6014] Unused sequential element fifo_fid_dly_reg was removed.  [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:725]
+INFO: [Synth 8-6014] Unused sequential element vtg_fid_dly_reg was removed.  [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:752]
+INFO: [Synth 8-7129] Port VIDEO_FORMAT[1] in module v_axi4s_vid_out_v4_0_22_formatter is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:1195]
+INFO: [Synth 8-7129] Port VIDEO_FORMAT[0] in module v_axi4s_vid_out_v4_0_22_formatter is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:1195]
+INFO: [Synth 8-7129] Port VTG_HSYNC[0] in module v_axi4s_vid_out_v4_0_22_sync is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:510]
+WARNING: [Synth 8-7129] Port rd_clk in module xpm_fifo_rst is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/hdl/xpm_fifo.sv:1639]
+WARNING: [Synth 8-7129] Port sleep in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port rsta in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port regcea in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectsbiterra in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectdbiterra in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port clkb in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[26] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[25] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[24] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[23] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[22] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[21] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[20] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[19] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[18] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[17] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[16] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[15] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[14] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[13] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[12] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[11] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[10] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[9] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[8] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[7] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[6] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[5] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[4] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[3] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[2] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[1] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[0] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectsbiterrb in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectdbiterrb in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+INFO: [Synth 8-7129] Port VIDEO_OUT_CLK in module v_axi4s_vid_out_v4_0_22_coupler is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:299]
+INFO: [Synth 8-7129] Port VID_RESET in module v_axi4s_vid_out_v4_0_22_coupler is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:299]
+WARNING: [Synth 8-7129] Port src_clk in module xpm_cdc_single is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Synth 8-7129] Port vid_io_out_clk in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vid_io_out_reset in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_hsync_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_hblank_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_vsync_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_vblank_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_active_video_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_field_id_arb in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port repeat_en in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port remap_420_en in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1624.973 ; gain = 730.016
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1624.973 ; gain = 730.016
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1624.973 ; gain = 730.016
+---------------------------------------------------------------------------------
+INFO: [Netlist 29-5289] Open Elaborated Results complete. Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1624.973 ; gain = 733.656 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:07 ; elapsed = 00:00:08 . Memory (MB): peak = 1624.973 ; gain = 733.656 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Constraints 18-14654] Skipping HD inserted LUT1 Buffers
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.005 . Memory (MB): peak = 1624.973 ; gain = 0.000
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.030 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:09 ; elapsed = 00:00:10 . Memory (MB): peak = 1624.973 ; gain = 960.117 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.830 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1624.973 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_ooc.xdc] for cell 'inst'
+Finished Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_ooc.xdc] for cell 'inst'
+INFO: [Netlist 29-5289] Parse XDC File c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_ooc.xdc complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.153 . Memory (MB): peak = 1668.730 ; gain = 1.020 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.154 . Memory (MB): peak = 1668.730 ; gain = 1.020 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Parsing XDC File [C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1/dont_touch.xdc]
+Finished Parsing XDC File [C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1/dont_touch.xdc]
+INFO: [Netlist 29-5289] Parse XDC File C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1/dont_touch.xdc complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1668.730 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 1668.730 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_clocks.xdc] for cell 'inst'
+Finished Parsing XDC File [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_clocks.xdc] for cell 'inst'
+INFO: [Netlist 29-5289] Parse XDC File c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_clocks.xdc complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1668.730 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Parse XDC File C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.007 . Memory (MB): peak = 1668.730 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Parse XDC File C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1668.730 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/tcl/xpm_cdc_single.tcl]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/Camera2HDMI_v_axi4s_vid_out_0_1_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/Camera2HDMI_v_axi4s_vid_out_0_1_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Netlist 29-5289] Parse XDC File C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/tcl/xpm_fifo_rst.tcl complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1668.730 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_fifo/tcl/xpm_fifo_rst.tcl]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/Camera2HDMI_v_axi4s_vid_out_0_1_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/Camera2HDMI_v_axi4s_vid_out_0_1_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
+INFO: [Project 1-1714] 3 XPM XDC files have been applied to the design.
+INFO: [Netlist 29-5289] Evaluating Saved Patterns Data complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1668.730 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.092 . Memory (MB): peak = 1670.746 ; gain = 2.016 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Completed Processing XDC Constraints
+
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1670.746 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.294 . Memory (MB): peak = 1670.746 ; gain = 45.773 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1670.746 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1670.746 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+INFO: [Netlist 29-5289] Evaluating Saved Patterns Data complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1673.074 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.024 . Memory (MB): peak = 1673.074 ; gain = 0.000
+INFO: [Designutils 20-5008] Incremental synthesis strategy off
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1673.074 ; gain = 778.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xc7z020clg400-1
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1673.074 ; gain = 778.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:16 . Memory (MB): peak = 1673.074 ; gain = 778.117
+---------------------------------------------------------------------------------
+INFO: [Synth 8-802] inferred FSM for state register 'gen_fwft.curr_fwft_state_reg' in module 'xpm_fifo_base'
+INFO: [Synth 8-802] inferred FSM for state register 'state_reg' in module 'v_axi4s_vid_out_v4_0_22_sync'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+                 invalid |                               00 |                               00
+            stage1_valid |                               01 |                               10
+       both_stages_valid |                               10 |                               11
+            stage2_valid |                               11 |                               01
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'gen_fwft.curr_fwft_state_reg' using encoding 'sequential' in module 'xpm_fifo_base'
+---------------------------------------------------------------------------------------------------
+                   State |                     New Encoding |                Previous Encoding 
+---------------------------------------------------------------------------------------------------
+             C_SYNC_IDLE |                    0000000000010 |                             0000
+     C_SYNC_CALN_SOF_VTG |                    0000100000000 |                             0001
+    C_SYNC_CALN_SOF_FIFO |                    0000000010000 |                             0010
+      C_SYNC_FALN_ACTIVE |                    0000000000100 |                             0111
+ C_SYNC_FALN_EOL_LEADING |                    0000000000001 |                             0011
+ C_SYNC_FALN_EOL_LAGGING |                    0000000001000 |                             0100
+ C_SYNC_FALN_SOF_LEADING |                    0001000000000 |                             0101
+ C_SYNC_FALN_SOF_LAGGING |                    0010000000000 |                             0110
+        C_SYNC_FALN_LOCK |                    0100000000000 |                             1000
+ C_SYNC_LALN_EOL_LEADING |                    1000000000000 |                             1001
+ C_SYNC_LALN_EOL_LAGGING |                    0000010000000 |                             1010
+ C_SYNC_LALN_SOF_LEADING |                    0000001000000 |                             1011
+ C_SYNC_LALN_SOF_LAGGING |                    0000000100000 |                             1100
+---------------------------------------------------------------------------------------------------
+INFO: [Synth 8-3354] encoded FSM with state register 'state_reg' using encoding 'one-hot' in module 'v_axi4s_vid_out_v4_0_22_sync'
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 1673.074 ; gain = 778.117
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   4 Input   11 Bit       Adders := 4     
+	   2 Input   11 Bit       Adders := 1     
+	   4 Input   10 Bit       Adders := 3     
+	   3 Input   10 Bit       Adders := 1     
+	   2 Input    8 Bit       Adders := 2     
+	   4 Input    2 Bit       Adders := 1     
++---Registers : 
+	               32 Bit    Registers := 1     
+	               27 Bit    Registers := 2     
+	               24 Bit    Registers := 1     
+	               13 Bit    Registers := 2     
+	               11 Bit    Registers := 5     
+	               10 Bit    Registers := 4     
+	                8 Bit    Registers := 2     
+	                4 Bit    Registers := 4     
+	                3 Bit    Registers := 1     
+	                2 Bit    Registers := 2     
+	                1 Bit    Registers := 41    
++---RAMs : 
+	              27K Bit	(1024 X 27 bit)          RAMs := 1     
++---Muxes : 
+	  13 Input   32 Bit        Muxes := 1     
+	   2 Input   32 Bit        Muxes := 2     
+	  30 Input   13 Bit        Muxes := 1     
+	  13 Input    4 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 31    
+	   4 Input    2 Bit        Muxes := 7     
+	   4 Input    1 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 12    
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 220 (col length:60)
+BRAMs: 280 (col length: RAMB18 60 RAMB36 30)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-7129] Port rsta in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port regcea in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectsbiterra in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectdbiterra in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port clkb in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[26] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[25] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[24] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[23] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[22] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[21] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[20] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[19] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[18] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[17] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[16] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[15] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[14] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[13] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[12] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[11] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[10] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[9] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[8] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[7] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[6] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[5] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[4] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[3] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[2] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[1] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port dinb[0] in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectsbiterrb in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port injectdbiterrb in module xpm_memory_base is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_memory/hdl/xpm_memory.sv:54]
+WARNING: [Synth 8-7129] Port src_clk in module xpm_cdc_single is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+WARNING: [Synth 8-7129] Port src_clk in module xpm_cdc_single__1 is either unconnected or has no load [C:/AMDDesignTools/2026.2/Vivado/data/ip/xpm/xpm_cdc/hdl/xpm_cdc.sv:152]
+INFO: [Synth 8-7129] Port vid_io_out_clk in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vid_io_out_reset in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_hsync_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_hblank_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_vsync_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_vblank_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_active_video_arb[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port vtg_field_id_arb in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port video_format[1] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port video_format[0] in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port repeat_en in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Synth 8-7129] Port remap_420_en in module v_axi4s_vid_out_v4_0_22 is either unconnected or has no load [c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/b625/hdl/v_axi4s_vid_out_v4_0_rfs.v:2392]
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:17 ; elapsed = 00:00:18 . Memory (MB): peak = 1709.758 ; gain = 814.801
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Preliminary Mapping Report (see note below)
++-------------------------------------------------------------------------------------------------------------------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name                                                                                                              | RTL Object                       | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-------------------------------------------------------------------------------------------------------------------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|inst/\COUPLER_INST/generate_sync_fifo.FIFO_INST/XPM_FIFO_SYNC_INST /xpm_fifo_base_inst/\gen_sdpram.xpm_memory_base_inst  | gen_wr_a.gen_word_narrow.mem_reg | 1 K x 27(READ_FIRST)   | W |   | 1 K x 27(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++-------------------------------------------------------------------------------------------------------------------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+Note: The table above is a preliminary report that shows the Block RAMs at the current stage of the synthesis flow. Some Block RAMs may be reimplemented as non Block RAM primitives later in the synthesis flow. Multiple instantiated Block RAMs are reported only once. 
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:21 ; elapsed = 00:00:23 . Memory (MB): peak = 1853.172 ; gain = 958.215
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1891.359 ; gain = 996.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+Block RAM: Final Mapping Report
++-------------------------------------------------------------------------------------------------------------------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|Module Name                                                                                                              | RTL Object                       | PORT A (Depth x Width) | W | R | PORT B (Depth x Width) | W | R | Ports driving FF | RAMB18 | RAMB36 | 
++-------------------------------------------------------------------------------------------------------------------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+|inst/\COUPLER_INST/generate_sync_fifo.FIFO_INST/XPM_FIFO_SYNC_INST /xpm_fifo_base_inst/\gen_sdpram.xpm_memory_base_inst  | gen_wr_a.gen_word_narrow.mem_reg | 1 K x 27(READ_FIRST)   | W |   | 1 K x 27(WRITE_FIRST)  |   | R | Port A and B     | 0      | 1      | 
++-------------------------------------------------------------------------------------------------------------------------+----------------------------------+------------------------+---+---+------------------------+---+---+------------------+--------+--------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:22 ; elapsed = 00:00:23 . Memory (MB): peak = 1891.359 ; gain = 996.402
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Flattening Before IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 2153.879 ; gain = 1258.922
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 2153.879 ; gain = 1258.922
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Rebuilding User Hierarchy
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 2153.879 ; gain = 1258.922
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Ports
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 2153.879 ; gain = 1258.922
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 2153.906 ; gain = 1258.949
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Nets
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 2153.906 ; gain = 1258.949
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+---------+------+
+|      |Cell     |Count |
++------+---------+------+
+|1     |CARRY4   |    32|
+|2     |LUT1     |     7|
+|3     |LUT2     |    30|
+|4     |LUT3     |    35|
+|5     |LUT4     |    42|
+|6     |LUT5     |    38|
+|7     |LUT6     |    64|
+|8     |RAMB36E1 |     1|
+|9     |FDRE     |   254|
+|10    |FDSE     |    11|
++------+---------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 2153.906 ; gain = 1258.949
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 36 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:16 ; elapsed = 00:00:25 . Memory (MB): peak = 2153.906 ; gain = 1210.848
+Synthesis Optimization Complete : Time (s): cpu = 00:00:25 ; elapsed = 00:00:27 . Memory (MB): peak = 2153.906 ; gain = 1258.949
+INFO: [Netlist 29-5289] Load Part complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2153.906 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-571] Translating synthesized netlist
+INFO: [Netlist 29-5289] Open Synthesis Results complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.063 . Memory (MB): peak = 2163.012 ; gain = 9.105 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Setting Enhanced DCP Attributes complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.063 . Memory (MB): peak = 2163.012 ; gain = 9.105 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] DCP Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Edif Stitching complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2163.012 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 33 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Netlist 29-5289] Process Internal Macro Cells complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Netlist Setup complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Post Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Open And Process Netlist complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.087 . Memory (MB): peak = 2163.012 ; gain = 9.105 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Extract Resynth RTDs complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Create Floor Plan complete. Time (s): cpu = 00:00:01 ; elapsed = 00:00:00.574 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Netlist 29-5289] Process Design Block Model complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2163.012 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Initializing Timer complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.317 . Memory (MB): peak = 2166.648 ; gain = 3.637 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Update AIE/NOC connections complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (early) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Shape Building complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.020 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.018 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Early XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Normal XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Late XDC complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints -> Read Chipscope complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2166.648 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+INFO: [Netlist 29-5289] Read Constraints -> Run MLO (late) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.021 . Memory (MB): peak = 2166.664 ; gain = 0.016 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Read Constraints (total) complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.384 . Memory (MB): peak = 2166.664 ; gain = 3.652 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+INFO: [Netlist 29-5289] Finish Opening Design complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 2166.664 ; gain = 0.000 . Actual Allocated Memory (MB) = 0.00 ; Actual Memory Gain (MB) = 0.00 .
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 2166.664 ; gain = 0.000
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 3c692467
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+152 Infos, 75 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:29 ; elapsed = 00:00:31 . Memory (MB): peak = 2166.672 ; gain = 1501.816
+INFO: [Vivado 12-29895] Writing design checkpoint to DCP format
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1/Camera2HDMI_v_axi4s_vid_out_0_1.dcp' has been generated.
+INFO: [Ipptcl 7-1612] Added synthesis output to IP cache for IP Camera2HDMI_v_axi4s_vid_out_0_1, cache-ID = 03ee2d6f4fd72fa8
+INFO: [Coretcl 2-1174] Renamed 19 cell refs.
+INFO: [Vivado 12-29895] Writing design checkpoint to DCP format
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.002 . Memory (MB): peak = 2166.672 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_axi4s_vid_out_0_1_synth_1/Camera2HDMI_v_axi4s_vid_out_0_1.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file Camera2HDMI_v_axi4s_vid_out_0_1_utilization_synth.rpt -pb Camera2HDMI_v_axi4s_vid_out_0_1_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Fri Nov 27 22:28:17 2026...

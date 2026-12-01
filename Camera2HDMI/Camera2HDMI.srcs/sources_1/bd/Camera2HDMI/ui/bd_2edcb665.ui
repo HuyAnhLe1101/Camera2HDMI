@@ -1,74 +1,96 @@
 {
    "ActiveEmotionalView":"Default View",
-   "Default View_ScaleFactor":"0.89623",
-   "Default View_TopLeft":"-280,172",
+   "Default View_ScaleFactor":"0.914979",
+   "Default View_TopLeft":"922,23",
    "ExpandedHierarchyInLayout":"",
    "HierExpandStatus_comment_0":"false",
    "HierExpandStatus_comment_1":"false",
+   "HierExpandStatus_comment_2":"false",
    "comment_0":"For camera Control through SCCB",
    "comment_1":"OV7670 camera input",
-   "commentid":"comment_0|comment_1|",
+   "comment_2":"HDMI output pins",
+   "commentid":"comment_0|comment_1|comment_2|",
    "font_comment_0":"6",
    "font_comment_1":"6",
+   "font_comment_2":"6",
    "guistr":"# # String gsaved with Nlview 7.8.0 2024-04-26 e1825d835c VDI=44 GEI=38 GUI=JA:24.0
 #  -string -flagsOSRD
-preplace port port-id_cam_pclk -pg 1 -lvl 0 -x -40 -y 660 -defaultsOSRD
-preplace port port-id_cam_href -pg 1 -lvl 0 -x -40 -y 680 -defaultsOSRD
-preplace port port-id_cam_vsync -pg 1 -lvl 0 -x -40 -y 700 -defaultsOSRD
-preplace port port-id_SIO_C -pg 1 -lvl 7 -x 2190 -y 610 -defaultsOSRD
-preplace port port-id_SIO_D -pg 1 -lvl 7 -x 2190 -y 580 -defaultsOSRD
-preplace port port-id_TMDS_Clk_p -pg 1 -lvl 7 -x 2190 -y 460 -defaultsOSRD
-preplace port port-id_TMDS_Clk_n -pg 1 -lvl 7 -x 2190 -y 480 -defaultsOSRD
-preplace portBus cam_data -pg 1 -lvl 0 -x -40 -y 720 -defaultsOSRD
-preplace portBus TMDS_Data_p -pg 1 -lvl 7 -x 2190 -y 500 -defaultsOSRD
-preplace portBus TMDS_Data_n -pg 1 -lvl 7 -x 2190 -y 520 -defaultsOSRD
-preplace inst axi_vdma_0 -pg 1 -lvl 4 -x 1340 -y 490 -defaultsOSRD
-preplace inst processing_system7_0 -pg 1 -lvl 2 -x 580 -y 490 -defaultsOSRD
-preplace inst v_tc_0 -pg 1 -lvl 4 -x 1340 -y 770 -defaultsOSRD
-preplace inst v_axi4s_vid_out_0 -pg 1 -lvl 5 -x 1680 -y 530 -defaultsOSRD
-preplace inst rgb2dvi_0 -pg 1 -lvl 6 -x 1990 -y 480 -defaultsOSRD
-preplace inst OV7670ToVideoStream_0 -pg 1 -lvl 3 -x 960 -y 690 -defaultsOSRD
-preplace inst axi_dynclk_0 -pg 1 -lvl 4 -x 1340 -y 160 -defaultsOSRD
-preplace inst axi_interconnect_0 -pg 1 -lvl 3 -x 960 -y 150 -defaultsOSRD
-preplace inst axi_protocol_convert_0 -pg 1 -lvl 1 -x 180 -y 580 -defaultsOSRD
-preplace inst axi_protocol_convert_1 -pg 1 -lvl 1 -x 180 -y 420 -defaultsOSRD
-preplace inst clk_wiz_0 -pg 1 -lvl 1 -x 180 -y 260 -defaultsOSRD
-preplace inst proc_sys_reset_0 -pg 1 -lvl 2 -x 580 -y 850 -defaultsOSRD
-preplace netloc OV7670ToVideoStream_0_axi_aclk 1 3 1 1160 540n
-preplace netloc cam_pclk_1 1 0 3 -20J 670 NJ 670 810J
-preplace netloc cam_href_1 1 0 3 NJ 680 NJ 680 NJ
-preplace netloc cam_vsync_1 1 0 3 NJ 700 NJ 700 NJ
-preplace netloc cam_data_1 1 0 3 NJ 720 NJ 720 NJ
-preplace netloc processing_system7_0_I2C0_SCL_O 1 2 5 NJ 470 1120J 620 1520J 660 NJ 660 2120J
-preplace netloc processing_system7_0_I2C0_SDA_O 1 2 5 NJ 490 1100J 930 NJ 930 1830J 580 NJ
-preplace netloc processing_system7_0_FCLK_CLK1 1 0 4 30 660 370J 630 810 520 1160
-preplace netloc axi_dynclk_0_PXL_CLK_O 1 3 3 1170 920 1530 670 1820J
-preplace netloc processing_system7_0_FCLK_CLK0 1 0 4 20 330 NJ 330 790 -10 1170J
-preplace netloc clk_wiz_0_clk_out1 1 1 3 370 230 820 -20 1150
-preplace netloc rgb2dvi_0_TMDS_Clk_p 1 6 1 NJ 460
-preplace netloc rgb2dvi_0_TMDS_Clk_n 1 6 1 NJ 480
-preplace netloc rgb2dvi_0_TMDS_Data_p 1 6 1 NJ 500
-preplace netloc rgb2dvi_0_TMDS_Data_n 1 6 1 NJ 520
-preplace netloc OV7670ToVideoStream_0_axi 1 3 1 1110 440n
-preplace netloc v_axi4s_vid_out_0_vid_io_out 1 5 1 N 460
-preplace netloc v_tc_0_vtiming_out 1 4 1 1540 490n
-preplace netloc axi_vdma_0_M_AXI_S2MM 1 0 5 20 340 NJ 340 NJ 340 NJ 340 1510
-preplace netloc axi_protocol_convert_0_M_AXI 1 1 1 330 470n
-preplace netloc axi_vdma_0_M_AXIS_MM2S 1 4 1 N 470
-preplace netloc axi_vdma_0_M_AXI_MM2S 1 0 5 30 320 NJ 320 NJ 320 NJ 320 1520
-preplace netloc axi_protocol_convert_1_M_AXI 1 1 1 340 420n
-preplace netloc processing_system7_0_M_AXI_GP0 1 2 1 800 50n
-preplace netloc axi_interconnect_0_M00_AXI 1 3 1 N 130
-preplace netloc axi_interconnect_0_M01_AXI 1 3 1 1160 150n
-preplace netloc axi_interconnect_0_M02_AXI 1 3 1 1130 170n
-preplace cgraphic comment_1 place left 46 626 textcolor 4 linecolor 3 linewidth 2
-preplace cgraphic comment_0 place right -156 546 textcolor 4 linecolor 3 linewidth 2
-levelinfo -pg 1 -40 180 580 960 1340 1680 1990 2190
-pagesize -pg 1 -db -bbox -sgen -180 -30 2360 940
+preplace port DDR -pg 1 -lvl 9 -x 2960 -y 320 -defaultsOSRD
+preplace port FIXED_IO -pg 1 -lvl 9 -x 2960 -y 360 -defaultsOSRD
+preplace port IIC_0_0 -pg 1 -lvl 9 -x 2960 -y 340 -defaultsOSRD
+preplace port port-id_cam_pclk -pg 1 -lvl 0 -x 0 -y 670 -defaultsOSRD
+preplace port port-id_cam_href -pg 1 -lvl 0 -x 0 -y 690 -defaultsOSRD
+preplace port port-id_cam_vsync -pg 1 -lvl 0 -x 0 -y 710 -defaultsOSRD
+preplace port port-id_TMDS_Clk_p -pg 1 -lvl 9 -x 2960 -y 470 -defaultsOSRD
+preplace port port-id_TMDS_Clk_n -pg 1 -lvl 9 -x 2960 -y 490 -defaultsOSRD
+preplace port port-id_cam_xclk -pg 1 -lvl 9 -x 2960 -y 590 -defaultsOSRD
+preplace portBus cam_data -pg 1 -lvl 0 -x 0 -y 730 -defaultsOSRD
+preplace portBus TMDS_Data_p -pg 1 -lvl 9 -x 2960 -y 510 -defaultsOSRD
+preplace portBus TMDS_Data_n -pg 1 -lvl 9 -x 2960 -y 530 -defaultsOSRD
+preplace inst axi_vdma_0 -pg 1 -lvl 5 -x 1750 -y 740 -defaultsOSRD
+preplace inst processing_system7_0 -pg 1 -lvl 3 -x 950 -y 390 -defaultsOSRD
+preplace inst v_tc_0 -pg 1 -lvl 6 -x 2170 -y 510 -defaultsOSRD
+preplace inst v_axi4s_vid_out_0 -pg 1 -lvl 7 -x 2510 -y 530 -defaultsOSRD
+preplace inst rgb2dvi_0 -pg 1 -lvl 8 -x 2800 -y 490 -defaultsOSRD
+preplace inst OV7670ToVideoStream_0 -pg 1 -lvl 4 -x 1380 -y 700 -defaultsOSRD
+preplace inst axi_dynclk_0 -pg 1 -lvl 5 -x 1750 -y 230 -defaultsOSRD
+preplace inst axi_interconnect_0 -pg 1 -lvl 4 -x 1380 -y 150 -defaultsOSRD
+preplace inst axi_protocol_convert_0 -pg 1 -lvl 2 -x 550 -y 350 -defaultsOSRD
+preplace inst axi_protocol_convert_1 -pg 1 -lvl 2 -x 550 -y 520 -defaultsOSRD
+preplace inst clk_wiz_0 -pg 1 -lvl 2 -x 550 -y 210 -defaultsOSRD
+preplace inst sys_reset_50MHz -pg 1 -lvl 3 -x 950 -y 170 -defaultsOSRD
+preplace inst sys_reset_150MHz -pg 1 -lvl 1 -x 200 -y 540 -defaultsOSRD
+preplace inst sys_reset_DynamicCLK -pg 1 -lvl 5 -x 1750 -y 480 -defaultsOSRD
+preplace inst axis_subset_converter_0 -pg 1 -lvl 6 -x 2170 -y 750 -defaultsOSRD
+preplace netloc OV7670ToVideoStream_0_axi_aclk 1 4 1 1520 710n
+preplace netloc axi_dynclk_0_LOCKED_O 1 4 2 1580 580 1920
+preplace netloc axi_dynclk_0_PXL_CLK_5X_O 1 5 3 NJ 230 NJ 230 2660
+preplace netloc axi_dynclk_0_PXL_CLK_O 1 4 4 1570 610 1970 670 2360 670 2670
+preplace netloc cam_data_1 1 0 4 NJ 730 NJ 730 NJ 730 NJ
+preplace netloc cam_href_1 1 0 4 NJ 690 NJ 690 NJ 690 NJ
+preplace netloc cam_pclk_1 1 0 4 NJ 670 NJ 670 NJ 670 NJ
+preplace netloc cam_vsync_1 1 0 4 NJ 710 NJ 710 NJ 710 NJ
+preplace netloc clk_wiz_0_clk_out1 1 2 4 730 60 1210 380 1560 590 1980J
+preplace netloc clk_wiz_0_clk_out2 1 2 7 700J 70 1190J 340 NJ 340 NJ 340 NJ 340 NJ 340 2930J
+preplace netloc clk_wiz_0_locked 1 2 1 710 210n
+preplace netloc processing_system7_0_FCLK_CLK0 1 1 4 390 50 NJ 50 1170 310 1530
+preplace netloc processing_system7_0_FCLK_CLK1 1 0 5 20 430 370 430 720 520 1240 520 1530
+preplace netloc processing_system7_0_FCLK_RESET0_N 1 0 5 30 440 NJ 440 740 510 1160 460 N
+preplace netloc rgb2dvi_0_TMDS_Clk_n 1 8 1 NJ 490
+preplace netloc rgb2dvi_0_TMDS_Clk_p 1 8 1 NJ 470
+preplace netloc rgb2dvi_0_TMDS_Data_n 1 8 1 NJ 530
+preplace netloc rgb2dvi_0_TMDS_Data_p 1 8 1 NJ 510
+preplace netloc sys_reset_100MHz_interconnect_aresetn 1 1 1 380 370n
+preplace netloc sys_reset_50MHz_interconnect_aresetn 1 3 1 1200 90n
+preplace netloc sys_reset_50MHz_peripheral_aresetn 1 3 3 1230 390 1550 600 1990J
+preplace netloc sys_reset_DynamicCLK_interconnect_aresetn 1 5 1 1950 500n
+preplace netloc sys_reset_DynamicCLK_peripheral_aresetn 1 5 3 1960 660 2370 660 2650
+preplace netloc OV7670ToVideoStream_0_axi 1 4 1 N 690
+preplace netloc axi_interconnect_0_M00_AXI 1 4 1 1560 130n
+preplace netloc axi_interconnect_0_M01_AXI 1 4 1 1540 150n
+preplace netloc axi_interconnect_0_M02_AXI 1 4 2 1530J 140 1980
+preplace netloc axi_protocol_convert_0_M_AXI 1 2 1 700 350n
+preplace netloc axi_protocol_convert_1_M_AXI 1 2 1 700 390n
+preplace netloc axi_vdma_0_M_AXIS_MM2S 1 5 1 1930 720n
+preplace netloc axi_vdma_0_M_AXI_MM2S 1 1 5 400 130 720J 270 1220J 320 NJ 320 1930
+preplace netloc axi_vdma_0_M_AXI_S2MM 1 1 5 370 40 NJ 40 1240J 330 NJ 330 1940
+preplace netloc axis_subset_converter_0_M_AXIS 1 6 1 2350 470n
+preplace netloc processing_system7_0_DDR 1 3 6 1200J 350 NJ 350 1950J 320 NJ 320 NJ 320 NJ
+preplace netloc processing_system7_0_FIXED_IO 1 3 6 1160J 360 NJ 360 NJ 360 NJ 360 NJ 360 NJ
+preplace netloc processing_system7_0_IIC_0 1 3 6 NJ 370 NJ 370 1960J 350 NJ 350 NJ 350 2940J
+preplace netloc processing_system7_0_M_AXI_GP0 1 3 1 1180 50n
+preplace netloc v_axi4s_vid_out_0_vid_io_out 1 7 1 N 460
+preplace netloc v_tc_0_vtiming_out 1 6 1 N 490
+preplace cgraphic comment_2 place right -143 385 textcolor 4 linecolor 3 linewidth 2
+preplace cgraphic comment_1 place left 78 862 textcolor 4 linecolor 3 linewidth 2
+preplace cgraphic comment_0 place right -47 127 textcolor 4 linecolor 3 linewidth 2
+levelinfo -pg 1 0 200 550 950 1380 1750 2170 2510 2800 2960
+pagesize -pg 1 -db -bbox -sgen -140 0 3130 860
 "
 }
 0
 {
    "/comment_0":"comment_0",
-   "/comment_1":"comment_1"
+   "/comment_1":"comment_1",
+   "/comment_2":"comment_2"
 }

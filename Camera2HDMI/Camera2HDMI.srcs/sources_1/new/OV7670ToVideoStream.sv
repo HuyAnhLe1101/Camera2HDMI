@@ -29,7 +29,7 @@ module OV7670ToVideoStream #(parameter H_ACTIVE = 640, parameter V_ACTIVE = 480)
     
     
     // AXI4 video stream 
-    output logic [23:0] axi_tdata, 
+    output logic [31:0] axi_tdata, 
     output logic axi_tvalid, 
     output logic axi_tlast, // End of line
     output logic axi_tuser,  // start of frame
@@ -85,13 +85,21 @@ module OV7670ToVideoStream #(parameter H_ACTIVE = 640, parameter V_ACTIVE = 480)
 
     end  
 
+    // Warning: cannot replicate data for axi_data, since it will create fanout error where 1 output has to drive 2 ports. 
+    // if we want data replicate, we have to add flipflops then we can replicate data 
+    //logic [3:0] r, g, b; 
+    //assign r = cam_data_packed[11:8]; 
+    //assign g = cam_data_packed[7:4]; 
+    //assign b = cam_data_packed[3:0]; 
+    //assign axi_tdata = {r, r, b, b, g, g}; // data replication 
 
+    // 0s padding instead
     logic [3:0] r, g, b; 
     assign r = cam_data_packed[11:8]; 
     assign g = cam_data_packed[7:4]; 
     assign b = cam_data_packed[3:0]; 
+    assign axi_tdata = {8'b0, 4'b0, r, 4'b0, b, 4'b0, g}; // 0s padding 
 
-    assign axi_tdata = {r, r, b, b, g, g}; // data replication 
     assign axi_tlast = eol; 
     assign axi_tuser = sof; 
     assign axi_tvalid = we_reg; // since every 2 bytes creates 1 valid pixel data, so use we_reg to set tvalid high every 2 bytes 
