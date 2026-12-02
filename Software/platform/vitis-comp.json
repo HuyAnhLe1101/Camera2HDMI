@@ -3,8 +3,8 @@
   "type": "PLATFORM",
   "configuration": {
     "description": "",
-    "xsa": "../../Camera2HDMI/Camera2HDMI_wrapper.xsa",
-    "xsaPathInPlatform": "platform/hw/Camera2HDMI_wrapper.xsa",
+    "xsa": "../../Camera2HDMI/Camera2HDMI_wrapper_VDMA.xsa",
+    "xsaPathInPlatform": "platform/hw/Camera2HDMI_wrapper_VDMA.xsa",
     "emulationXsa": "",
     "emulationXsaPathInPlatform": "",
     "isCustomFSBL": false,

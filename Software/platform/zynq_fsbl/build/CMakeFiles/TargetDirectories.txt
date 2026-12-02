@@ -1,0 +1,4 @@
+C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/build/CMakeFiles/fsbl.elf.dir
+C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/build/CMakeFiles/print_build_info.dir
+C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/build/CMakeFiles/edit_cache.dir
+C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/build/CMakeFiles/rebuild_cache.dir

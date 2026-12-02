@@ -39,12 +39,17 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/xiltimer/src/cmake_install.cmake")
+  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/cmake_install.cmake")
 endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
-  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/cmake_install.cmake")
+  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/xiltimer/src/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT

@@ -1,1 +1,1 @@
-set(DRIVER_LIST axivdma;common;coresightps_dcc;devcfg;dmaps;iicps;scugic;scutimer;scuwdt;video_common;vtc;xadcps)
+set(DRIVER_LIST axivdma;common;coresightps_dcc;devcfg;dmaps;gpiops;iicps;qspips;scugic;scutimer;scuwdt;sdps;uartps;video_common;vtc;xadcps)

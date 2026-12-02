@@ -56,8 +56,11 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param checkpoint.writeSynthRtdsInDcp 1
 set_param general.usePosixSpawnForFork 1
 set_param chipscope.maxJobs 4
+set_msg_config -id {Synth 8-256} -limit 10000
+set_msg_config -id {Synth 8-638} -limit 10000
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7z020clg400-1
 
@@ -82,8 +85,6 @@ add_files C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.srcs/sources_1/bd/Ca
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_vdma_0_0/Camera2HDMI_axi_vdma_0_0.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_vdma_0_0/Camera2HDMI_axi_vdma_0_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_vdma_0_0/Camera2HDMI_axi_vdma_0_0_ooc.xdc]
-set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_processing_system7_0_0/Camera2HDMI_processing_system7_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_processing_system7_0_0/processing_system7_ooc.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_tc_0_0/Camera2HDMI_v_tc_0_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_tc_0_0/Camera2HDMI_v_tc_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_clocks.xdc]
@@ -106,6 +107,8 @@ set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2H
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_sys_reset_50MHz_0/Camera2HDMI_sys_reset_50MHz_0_board.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_sys_reset_50MHz_0/Camera2HDMI_sys_reset_50MHz_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axis_subset_converter_0_0/Camera2HDMI_axis_subset_converter_0_0_ooc.xdc]
+set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_processing_system7_0_1/Camera2HDMI_processing_system7_0_1.xdc]
+set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_processing_system7_0_1/processing_system7_ooc.xdc]
 set_property used_in_synthesis false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0_clocks.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0_ooc.xdc]

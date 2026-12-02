@@ -3,16 +3,6 @@
 	"modules": {
 		"Camera2HDMI": {
 			"proto_instances": {
-				"/OV7670ToVideoStream_0/axi": {
-					"interface": "xilinx.com:interface:axis:1.0",
-					"ports": {
-						"ACLK": { "actual": "axi_aclk"},
-						"TDATA": { "actual": "axi_tdata[31:0]"},
-						"TLAST": { "actual": "axi_tlast"},
-						"TUSER": { "actual": "axi_tuser"},
-						"TVALID": { "actual": "axi_tvalid"}
-					}
-				},
 				"/axi_dynclk_0/S_AXI_LITE": {
 					"interface": "xilinx.com:interface:aximm:1.0",
 					"ports": {
@@ -748,18 +738,6 @@
 						"WREADY": { "actual": "m_axi_s2mm_wready"},
 						"WSTRB": { "actual": "m_axi_s2mm_wstrb[3:0]"},
 						"WVALID": { "actual": "m_axi_s2mm_wvalid"}
-					}
-				},
-				"/axi_vdma_0/S_AXIS_S2MM": {
-					"interface": "xilinx.com:interface:axis:1.0",
-					"ports": {
-						"ACLK": { "actual": "s_axis_s2mm_aclk"},
-						"TDATA": { "actual": "s_axis_s2mm_tdata[31:0]"},
-						"TKEEP": { "actual": "s_axis_s2mm_tkeep[3:0]"},
-						"TLAST": { "actual": "s_axis_s2mm_tlast"},
-						"TREADY": { "actual": "s_axis_s2mm_tready"},
-						"TUSER": { "actual": "s_axis_s2mm_tuser[0:0]"},
-						"TVALID": { "actual": "s_axis_s2mm_tvalid"}
 					}
 				},
 				"/axi_vdma_0/S_AXI_LITE": {

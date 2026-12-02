@@ -53,42 +53,40 @@
 -- COMP_TAG     ------ Begin cut for COMPONENT Declaration ------
 COMPONENT Camera2HDMI
   PORT (
-    DDR_addr : INOUT STD_LOGIC_VECTOR(14 DOWNTO 0);
-    DDR_ba : INOUT STD_LOGIC_VECTOR(2 DOWNTO 0);
-    DDR_cas_n : INOUT STD_LOGIC;
-    DDR_cke : INOUT STD_LOGIC;
-    DDR_ck_n : INOUT STD_LOGIC;
-    DDR_ck_p : INOUT STD_LOGIC;
-    DDR_cs_n : INOUT STD_LOGIC;
-    DDR_dm : INOUT STD_LOGIC_VECTOR(3 DOWNTO 0);
-    DDR_dq : INOUT STD_LOGIC_VECTOR(31 DOWNTO 0);
-    DDR_dqs_n : INOUT STD_LOGIC_VECTOR(3 DOWNTO 0);
-    DDR_dqs_p : INOUT STD_LOGIC_VECTOR(3 DOWNTO 0);
-    DDR_odt : INOUT STD_LOGIC;
-    DDR_ras_n : INOUT STD_LOGIC;
-    DDR_reset_n : INOUT STD_LOGIC;
-    DDR_we_n : INOUT STD_LOGIC;
-    FIXED_IO_ddr_vrn : INOUT STD_LOGIC;
-    FIXED_IO_ddr_vrp : INOUT STD_LOGIC;
-    FIXED_IO_mio : INOUT STD_LOGIC_VECTOR(53 DOWNTO 0);
-    FIXED_IO_ps_clk : INOUT STD_LOGIC;
-    FIXED_IO_ps_porb : INOUT STD_LOGIC;
-    FIXED_IO_ps_srstb : INOUT STD_LOGIC;
+    DDR_0_addr : INOUT STD_LOGIC_VECTOR(14 DOWNTO 0);
+    DDR_0_ba : INOUT STD_LOGIC_VECTOR(2 DOWNTO 0);
+    DDR_0_cas_n : INOUT STD_LOGIC;
+    DDR_0_cke : INOUT STD_LOGIC;
+    DDR_0_ck_n : INOUT STD_LOGIC;
+    DDR_0_ck_p : INOUT STD_LOGIC;
+    DDR_0_cs_n : INOUT STD_LOGIC;
+    DDR_0_dm : INOUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+    DDR_0_dq : INOUT STD_LOGIC_VECTOR(31 DOWNTO 0);
+    DDR_0_dqs_n : INOUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+    DDR_0_dqs_p : INOUT STD_LOGIC_VECTOR(3 DOWNTO 0);
+    DDR_0_odt : INOUT STD_LOGIC;
+    DDR_0_ras_n : INOUT STD_LOGIC;
+    DDR_0_reset_n : INOUT STD_LOGIC;
+    DDR_0_we_n : INOUT STD_LOGIC;
+    FIXED_IO_0_ddr_vrn : INOUT STD_LOGIC;
+    FIXED_IO_0_ddr_vrp : INOUT STD_LOGIC;
+    FIXED_IO_0_mio : INOUT STD_LOGIC_VECTOR(53 DOWNTO 0);
+    FIXED_IO_0_ps_clk : INOUT STD_LOGIC;
+    FIXED_IO_0_ps_porb : INOUT STD_LOGIC;
+    FIXED_IO_0_ps_srstb : INOUT STD_LOGIC;
     IIC_0_0_scl_i : IN STD_LOGIC;
     IIC_0_0_scl_o : OUT STD_LOGIC;
     IIC_0_0_scl_t : OUT STD_LOGIC;
     IIC_0_0_sda_i : IN STD_LOGIC;
     IIC_0_0_sda_o : OUT STD_LOGIC;
     IIC_0_0_sda_t : OUT STD_LOGIC;
-    cam_pclk : IN STD_LOGIC;
-    cam_href : IN STD_LOGIC;
-    cam_vsync : IN STD_LOGIC;
-    cam_data : IN STD_LOGIC_VECTOR(7 DOWNTO 0);
     TMDS_Clk_p : OUT STD_LOGIC;
     TMDS_Clk_n : OUT STD_LOGIC;
     TMDS_Data_p : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
     TMDS_Data_n : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
-    cam_xclk : OUT STD_LOGIC
+    cam_xclk : OUT STD_LOGIC;
+    DynamicCLk_locked : OUT STD_LOGIC;
+    ClkWiz_locked : OUT STD_LOGIC
   );
 END COMPONENT;
 -- COMP_TAG_END ------  End cut for COMPONENT Declaration  ------
@@ -99,42 +97,40 @@ END COMPONENT;
 -- INST_TAG     ------ Begin cut for INSTANTIATION Template ------
 your_instance_name : Camera2HDMI
   PORT MAP (
-    DDR_addr => DDR_addr,
-    DDR_ba => DDR_ba,
-    DDR_cas_n => DDR_cas_n,
-    DDR_cke => DDR_cke,
-    DDR_ck_n => DDR_ck_n,
-    DDR_ck_p => DDR_ck_p,
-    DDR_cs_n => DDR_cs_n,
-    DDR_dm => DDR_dm,
-    DDR_dq => DDR_dq,
-    DDR_dqs_n => DDR_dqs_n,
-    DDR_dqs_p => DDR_dqs_p,
-    DDR_odt => DDR_odt,
-    DDR_ras_n => DDR_ras_n,
-    DDR_reset_n => DDR_reset_n,
-    DDR_we_n => DDR_we_n,
-    FIXED_IO_ddr_vrn => FIXED_IO_ddr_vrn,
-    FIXED_IO_ddr_vrp => FIXED_IO_ddr_vrp,
-    FIXED_IO_mio => FIXED_IO_mio,
-    FIXED_IO_ps_clk => FIXED_IO_ps_clk,
-    FIXED_IO_ps_porb => FIXED_IO_ps_porb,
-    FIXED_IO_ps_srstb => FIXED_IO_ps_srstb,
+    DDR_0_addr => DDR_0_addr,
+    DDR_0_ba => DDR_0_ba,
+    DDR_0_cas_n => DDR_0_cas_n,
+    DDR_0_cke => DDR_0_cke,
+    DDR_0_ck_n => DDR_0_ck_n,
+    DDR_0_ck_p => DDR_0_ck_p,
+    DDR_0_cs_n => DDR_0_cs_n,
+    DDR_0_dm => DDR_0_dm,
+    DDR_0_dq => DDR_0_dq,
+    DDR_0_dqs_n => DDR_0_dqs_n,
+    DDR_0_dqs_p => DDR_0_dqs_p,
+    DDR_0_odt => DDR_0_odt,
+    DDR_0_ras_n => DDR_0_ras_n,
+    DDR_0_reset_n => DDR_0_reset_n,
+    DDR_0_we_n => DDR_0_we_n,
+    FIXED_IO_0_ddr_vrn => FIXED_IO_0_ddr_vrn,
+    FIXED_IO_0_ddr_vrp => FIXED_IO_0_ddr_vrp,
+    FIXED_IO_0_mio => FIXED_IO_0_mio,
+    FIXED_IO_0_ps_clk => FIXED_IO_0_ps_clk,
+    FIXED_IO_0_ps_porb => FIXED_IO_0_ps_porb,
+    FIXED_IO_0_ps_srstb => FIXED_IO_0_ps_srstb,
     IIC_0_0_scl_i => IIC_0_0_scl_i,
     IIC_0_0_scl_o => IIC_0_0_scl_o,
     IIC_0_0_scl_t => IIC_0_0_scl_t,
     IIC_0_0_sda_i => IIC_0_0_sda_i,
     IIC_0_0_sda_o => IIC_0_0_sda_o,
     IIC_0_0_sda_t => IIC_0_0_sda_t,
-    cam_pclk => cam_pclk,
-    cam_href => cam_href,
-    cam_vsync => cam_vsync,
-    cam_data => cam_data,
     TMDS_Clk_p => TMDS_Clk_p,
     TMDS_Clk_n => TMDS_Clk_n,
     TMDS_Data_p => TMDS_Data_p,
     TMDS_Data_n => TMDS_Data_n,
-    cam_xclk => cam_xclk
+    cam_xclk => cam_xclk,
+    DynamicCLk_locked => DynamicCLk_locked,
+    ClkWiz_locked => ClkWiz_locked
   );
 -- INST_TAG_END ------  End cut for INSTANTIATION Template  ------
 

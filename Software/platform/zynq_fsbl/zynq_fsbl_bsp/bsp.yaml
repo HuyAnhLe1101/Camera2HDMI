@@ -1,7 +1,7 @@
 sdt: hw_artifacts/ps7_cortexa9_0_baremetal.dts
 family: Zynq
-path: C:\Learn\FPGA\Camera2HDMI\Software\platform\zynq_fsbl\zynq_fsbl_bsp
-config: default
+path: C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/zynq_fsbl_bsp
+config: None
 os: standalone
 os_info:
   standalone:
@@ -59,20 +59,22 @@ os_config:
       name: standalone_stdin
       permission: read_write
       type: string
-      value: ps7_coresight_comp_0
-      default: ps7_coresight_comp_0
+      value: ps7_uart_0
+      default: ps7_uart_0
       options:
       - None
+      - ps7_uart_0
       - ps7_coresight_comp_0
       description: stdin peripheral
     standalone_stdout:
       name: standalone_stdout
       permission: read_write
       type: string
-      value: ps7_coresight_comp_0
-      default: ps7_coresight_comp_0
+      value: ps7_uart_0
+      default: ps7_uart_0
       options:
       - None
+      - ps7_uart_0
       - ps7_coresight_comp_0
       description: stdout peripheral
     standalone_ttc_select_cntr:
@@ -174,6 +176,10 @@ drv_info:
     ip_name: ps7_dma
     path: C:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\dmaps_v2_13
   ps7_globaltimer_0: None
+  ps7_gpio_0:
+    driver: gpiops
+    ip_name: ps7_gpio
+    path: C:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\gpiops_v3_16
   ps7_gpv_0: None
   ps7_i2c_0:
     driver: iicps
@@ -187,6 +193,10 @@ drv_info:
   ps7_ocmc_0: None
   ps7_pl310_0: None
   ps7_pmu_0: None
+  ps7_qspi_0:
+    driver: qspips
+    ip_name: ps7_qspi
+    path: C:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\qspips_v3_16
   ps7_scuc_0: None
   ps7_scutimer_0:
     driver: scutimer
@@ -196,7 +206,15 @@ drv_info:
     driver: scuwdt
     ip_name: ps7_scuwdt
     path: C:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\scuwdt_v2_8
+  ps7_sd_0:
+    driver: sdps
+    ip_name: ps7_sdio
+    path: C:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\sdps_v4_7
   ps7_slcr_0: None
+  ps7_uart_0:
+    driver: uartps
+    ip_name: ps7_uart
+    path: C:\AMDDesignTools\2026.2\Vitis\data\embeddedsw\XilinxProcessorIPLib\drivers\uartps_v3_19
   ps7_xadc_0:
     driver: xadcps
     ip_name: ps7_xadc

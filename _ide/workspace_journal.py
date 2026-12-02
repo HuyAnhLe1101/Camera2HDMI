@@ -4,3 +4,7 @@ import vitis
 client = vitis.create_client()
 client.set_workspace(path="Camera2HDMI")
 
+vitis.dispose()
+
+vitis.dispose()
+

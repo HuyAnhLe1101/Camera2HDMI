@@ -4,7 +4,7 @@
 		compatible = "simple-bus";
 		#address-cells = <1>;
 		#size-cells = <1>;
-		firmware-name = "Camera2HDMI_wrapper.bit.bin";
+		firmware-name = "Camera2HDMI_wrapper_VDMA.bit.bin";
 		clocking1: clocking1 {
 			compatible = "xlnx,fclk";
 			assigned-clocks = <&clkc 16>;

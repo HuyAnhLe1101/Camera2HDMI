@@ -54,42 +54,40 @@
 
 // INST_TAG     ------ Begin cut for INSTANTIATION Template ------
 Camera2HDMI your_instance_name (
-  .DDR_addr(DDR_addr), // inout wire [14:0] DDR_addr
-  .DDR_ba(DDR_ba), // inout wire [2:0] DDR_ba
-  .DDR_cas_n(DDR_cas_n), // inout wire DDR_cas_n
-  .DDR_cke(DDR_cke), // inout wire DDR_cke
-  .DDR_ck_n(DDR_ck_n), // inout wire DDR_ck_n
-  .DDR_ck_p(DDR_ck_p), // inout wire DDR_ck_p
-  .DDR_cs_n(DDR_cs_n), // inout wire DDR_cs_n
-  .DDR_dm(DDR_dm), // inout wire [3:0] DDR_dm
-  .DDR_dq(DDR_dq), // inout wire [31:0] DDR_dq
-  .DDR_dqs_n(DDR_dqs_n), // inout wire [3:0] DDR_dqs_n
-  .DDR_dqs_p(DDR_dqs_p), // inout wire [3:0] DDR_dqs_p
-  .DDR_odt(DDR_odt), // inout wire DDR_odt
-  .DDR_ras_n(DDR_ras_n), // inout wire DDR_ras_n
-  .DDR_reset_n(DDR_reset_n), // inout wire DDR_reset_n
-  .DDR_we_n(DDR_we_n), // inout wire DDR_we_n
-  .FIXED_IO_ddr_vrn(FIXED_IO_ddr_vrn), // inout wire FIXED_IO_ddr_vrn
-  .FIXED_IO_ddr_vrp(FIXED_IO_ddr_vrp), // inout wire FIXED_IO_ddr_vrp
-  .FIXED_IO_mio(FIXED_IO_mio), // inout wire [53:0] FIXED_IO_mio
-  .FIXED_IO_ps_clk(FIXED_IO_ps_clk), // inout wire FIXED_IO_ps_clk
-  .FIXED_IO_ps_porb(FIXED_IO_ps_porb), // inout wire FIXED_IO_ps_porb
-  .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb), // inout wire FIXED_IO_ps_srstb
+  .DDR_0_addr(DDR_0_addr), // inout wire [14:0] DDR_0_addr
+  .DDR_0_ba(DDR_0_ba), // inout wire [2:0] DDR_0_ba
+  .DDR_0_cas_n(DDR_0_cas_n), // inout wire DDR_0_cas_n
+  .DDR_0_cke(DDR_0_cke), // inout wire DDR_0_cke
+  .DDR_0_ck_n(DDR_0_ck_n), // inout wire DDR_0_ck_n
+  .DDR_0_ck_p(DDR_0_ck_p), // inout wire DDR_0_ck_p
+  .DDR_0_cs_n(DDR_0_cs_n), // inout wire DDR_0_cs_n
+  .DDR_0_dm(DDR_0_dm), // inout wire [3:0] DDR_0_dm
+  .DDR_0_dq(DDR_0_dq), // inout wire [31:0] DDR_0_dq
+  .DDR_0_dqs_n(DDR_0_dqs_n), // inout wire [3:0] DDR_0_dqs_n
+  .DDR_0_dqs_p(DDR_0_dqs_p), // inout wire [3:0] DDR_0_dqs_p
+  .DDR_0_odt(DDR_0_odt), // inout wire DDR_0_odt
+  .DDR_0_ras_n(DDR_0_ras_n), // inout wire DDR_0_ras_n
+  .DDR_0_reset_n(DDR_0_reset_n), // inout wire DDR_0_reset_n
+  .DDR_0_we_n(DDR_0_we_n), // inout wire DDR_0_we_n
+  .FIXED_IO_0_ddr_vrn(FIXED_IO_0_ddr_vrn), // inout wire FIXED_IO_0_ddr_vrn
+  .FIXED_IO_0_ddr_vrp(FIXED_IO_0_ddr_vrp), // inout wire FIXED_IO_0_ddr_vrp
+  .FIXED_IO_0_mio(FIXED_IO_0_mio), // inout wire [53:0] FIXED_IO_0_mio
+  .FIXED_IO_0_ps_clk(FIXED_IO_0_ps_clk), // inout wire FIXED_IO_0_ps_clk
+  .FIXED_IO_0_ps_porb(FIXED_IO_0_ps_porb), // inout wire FIXED_IO_0_ps_porb
+  .FIXED_IO_0_ps_srstb(FIXED_IO_0_ps_srstb), // inout wire FIXED_IO_0_ps_srstb
   .IIC_0_0_scl_i(IIC_0_0_scl_i), // input wire IIC_0_0_scl_i
   .IIC_0_0_scl_o(IIC_0_0_scl_o), // output wire IIC_0_0_scl_o
   .IIC_0_0_scl_t(IIC_0_0_scl_t), // output wire IIC_0_0_scl_t
   .IIC_0_0_sda_i(IIC_0_0_sda_i), // input wire IIC_0_0_sda_i
   .IIC_0_0_sda_o(IIC_0_0_sda_o), // output wire IIC_0_0_sda_o
   .IIC_0_0_sda_t(IIC_0_0_sda_t), // output wire IIC_0_0_sda_t
-  .cam_pclk(cam_pclk), // input wire cam_pclk
-  .cam_href(cam_href), // input wire cam_href
-  .cam_vsync(cam_vsync), // input wire cam_vsync
-  .cam_data(cam_data), // input wire [7:0] cam_data
   .TMDS_Clk_p(TMDS_Clk_p), // output wire TMDS_Clk_p
   .TMDS_Clk_n(TMDS_Clk_n), // output wire TMDS_Clk_n
   .TMDS_Data_p(TMDS_Data_p), // output wire [2:0] TMDS_Data_p
   .TMDS_Data_n(TMDS_Data_n), // output wire [2:0] TMDS_Data_n
-  .cam_xclk(cam_xclk) // output wire cam_xclk
+  .cam_xclk(cam_xclk), // output wire cam_xclk
+  .DynamicCLk_locked(DynamicCLk_locked), // output wire DynamicCLk_locked
+  .ClkWiz_locked(ClkWiz_locked) // output wire ClkWiz_locked
 );
 // INST_TAG_END ------  End cut for INSTANTIATION Template  ------
 

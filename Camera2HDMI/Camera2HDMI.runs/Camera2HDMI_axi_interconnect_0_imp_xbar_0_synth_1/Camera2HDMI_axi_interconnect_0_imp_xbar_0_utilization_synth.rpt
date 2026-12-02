@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date         : Fri Nov 27 22:27:26 2026
+| Date         : Tue Dec  1 13:43:44 2026
 | Host         : HL running 64-bit major release  (build 9200)
 | Command      : report_utilization -file Camera2HDMI_axi_interconnect_0_imp_xbar_0_utilization_synth.rpt -pb Camera2HDMI_axi_interconnect_0_imp_xbar_0_utilization_synth.pb
 | Design       : Camera2HDMI_axi_interconnect_0_imp_xbar_0
@@ -31,15 +31,15 @@ Table of Contents
 +-------------------------+------+-------+------------+-----------+-------+
 |        Site Type        | Used | Fixed | Prohibited | Available | Util% |
 +-------------------------+------+-------+------------+-----------+-------+
-| Slice LUTs*             |  140 |     0 |          0 |     53200 |  0.26 |
-|   LUT as Logic          |  140 |     0 |          0 |     53200 |  0.26 |
+| Slice LUTs*             |  120 |     0 |          0 |     53200 |  0.23 |
+|   LUT as Logic          |  120 |     0 |          0 |     53200 |  0.23 |
 |   LUT as Memory         |    0 |     0 |          0 |     17400 |  0.00 |
-| Slice Registers         |  131 |     0 |          0 |    106400 |  0.12 |
-|   Register as Flip Flop |  131 |     0 |          0 |    106400 |  0.12 |
+| Slice Registers         |   57 |     0 |          0 |    106400 |  0.05 |
+|   Register as Flip Flop |   57 |     0 |          0 |    106400 |  0.05 |
 |   Register as Latch     |    0 |     0 |          0 |    106400 |  0.00 |
 | F7 Muxes                |    0 |     0 |          0 |     26600 |  0.00 |
 | F8 Muxes                |    0 |     0 |          0 |     13300 |  0.00 |
-| Unique Control Sets     |    5 |       |          0 |     13300 |  0.04 |
+| Unique Control Sets     |    3 |       |          0 |     13300 |  0.02 |
 +-------------------------+------+-------+------------+-----------+-------+
 * Warning! The Final LUT count, after physical optimizations and full implementation, is typically lower. Run opt_design after synthesis, if not already completed, for a more realistic count.
 Warning! LUT value is adjusted to account for LUT combining.
@@ -62,7 +62,7 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
 | 0     |          Yes |         Set |            - |
-| 131   |          Yes |       Reset |            - |
+| 57    |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -151,12 +151,12 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     |  131 |        Flop & Latch |
-| LUT4     |   48 |                 LUT |
-| LUT6     |   42 |                 LUT |
-| LUT3     |   37 |                 LUT |
-| LUT5     |   34 |                 LUT |
-| LUT2     |    9 |                 LUT |
+| FDRE     |   57 |        Flop & Latch |
+| LUT5     |   56 |                 LUT |
+| LUT4     |   50 |                 LUT |
+| LUT6     |   21 |                 LUT |
+| LUT2     |    5 |                 LUT |
+| LUT3     |    1 |                 LUT |
 | LUT1     |    1 |                 LUT |
 +----------+------+---------------------+
 

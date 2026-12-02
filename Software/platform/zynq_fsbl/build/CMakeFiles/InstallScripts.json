@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/build/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

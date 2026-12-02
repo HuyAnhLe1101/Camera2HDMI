@@ -243,7 +243,7 @@
 *
 * Defined when the selected standard input device is a UART PS instance.
 */
-/* #undef XPAR_STDIN_IS_UARTPS */
+#define XPAR_STDIN_IS_UARTPS  
 
 /**
 * @brief Indicates that standard input is connected to a UART PS device.
@@ -259,7 +259,7 @@
 * Defined when the selected standard input device is a CoreSight PS DCC
 * instance.
 */
-#define XPAR_STDIN_IS_CORESIGHTPS_DCC  
+/* #undef XPAR_STDIN_IS_CORESIGHTPS_DCC */
 
 /**
 * @brief Indicates that standard input is connected to an I/O module.
@@ -273,14 +273,14 @@
 *
 * Defined when a standard input device is selected.
 */
-#define STDIN_BASEADDRESS 0xf8800000
+#define STDIN_BASEADDRESS 0xe0000000
 
 /**
 * @brief Defines the base address used for standard output.
 *
 * Defined when a standard output device is selected.
 */
-#define STDOUT_BASEADDRESS 0xf8800000
+#define STDOUT_BASEADDRESS 0xe0000000
 
 /**
 * @brief Defines one or more macros for hardware platform variants.

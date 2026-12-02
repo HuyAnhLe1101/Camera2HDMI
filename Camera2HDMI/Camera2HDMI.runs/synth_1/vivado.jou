@@ -3,8 +3,8 @@
 # SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
 # IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
 # SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
-# Start of session at: Mon Nov 30 17:29:39 2026
-# Process ID         : 22548
+# Start of session at: Tue Dec  1 20:02:02 2026
+# Process ID         : 15556
 # Current directory  : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/synth_1
 # Command line       : vivado.exe -log Camera2HDMI_wrapper.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Camera2HDMI_wrapper.tcl
 # Log file           : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/synth_1/Camera2HDMI_wrapper.vds
@@ -19,6 +19,6 @@
 # Host memory        : 33752 MB
 # Swap memory        : 5368 MB
 # Total Virtual      : 39121 MB
-# Available Virtual  : 13963 MB
+# Available Virtual  : 8977 MB
 #-----------------------------------------------------------
 source Camera2HDMI_wrapper.tcl -notrace

@@ -74,7 +74,7 @@ Camera2HDMI_axi_interconnect_0_imp_xbar_0_sc::Camera2HDMI_axi_interconnect_0_imp
     model_param_props.addLong("C_AXI_WUSER_WIDTH", "1");
     model_param_props.addLong("C_AXI_RUSER_WIDTH", "1");
     model_param_props.addLong("C_AXI_BUSER_WIDTH", "1");
-    model_param_props.addLong("C_R_REGISTER", "1");
+    model_param_props.addLong("C_R_REGISTER", "0");
     model_param_props.addLong("C_CONNECTIVITY_MODE", "0");
     model_param_props.addString("C_FAMILY", "zynq");
     model_param_props.addBitString("C_M_AXI_BASE_ADDR", "000000000000000000000000000000000100001111000001000000000000000000000000000000000000000000000000010000110000000000000000000000000000000000000000000000000000000001000011110000000000000000000000", 192);

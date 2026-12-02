@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date         : Mon Nov 30 17:51:02 2026
+| Date         : Tue Dec  1 20:04:27 2026
 | Host         : HL running 64-bit major release  (build 9200)
 | Command      : report_clock_utilization -file Camera2HDMI_wrapper_clock_utilization_routed.rpt
 | Design       : Camera2HDMI_wrapper
@@ -25,13 +25,12 @@ Table of Contents
 9. Device Cell Placement Summary for Global Clock g3
 10. Device Cell Placement Summary for Global Clock g4
 11. Device Cell Placement Summary for Global Clock g5
-12. Device Cell Placement Summary for Global Clock g6
-13. Clock Region Cell Placement per Global Clock: Region X0Y0
-14. Clock Region Cell Placement per Global Clock: Region X1Y0
-15. Clock Region Cell Placement per Global Clock: Region X0Y1
-16. Clock Region Cell Placement per Global Clock: Region X1Y1
-17. Clock Region Cell Placement per Global Clock: Region X0Y2
-18. Clock Region Cell Placement per Global Clock: Region X1Y2
+12. Clock Region Cell Placement per Global Clock: Region X0Y0
+13. Clock Region Cell Placement per Global Clock: Region X1Y0
+14. Clock Region Cell Placement per Global Clock: Region X0Y1
+15. Clock Region Cell Placement per Global Clock: Region X1Y1
+16. Clock Region Cell Placement per Global Clock: Region X0Y2
+17. Clock Region Cell Placement per Global Clock: Region X1Y2
 
 1. Clock Primitive Utilization
 ------------------------------
@@ -39,7 +38,7 @@ Table of Contents
 +----------+------+-----------+-----+--------------+--------+
 | Type     | Used | Available | LOC | Clock Region | Pblock |
 +----------+------+-----------+-----+--------------+--------+
-| BUFGCTRL |    6 |        32 |   0 |            0 |      0 |
+| BUFGCTRL |    5 |        32 |   0 |            0 |      0 |
 | BUFH     |    0 |        72 |   0 |            0 |      0 |
 | BUFIO    |    1 |        16 |   0 |            0 |      0 |
 | BUFMR    |    0 |         8 |   0 |            0 |      0 |
@@ -55,13 +54,12 @@ Table of Contents
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+----------------------------------+-----------------------------------------------------------------------------+-------------------------------------------------------------------+
 | Global Id | Source Id | Driver Type/Pin | Constraint | Site           | Clock Region | Load Clock Region | Clock Loads | Non-Clock Loads | Clock Period | Clock                            | Driver Pin                                                                  | Net                                                               |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+----------------------------------+-----------------------------------------------------------------------------+-------------------------------------------------------------------+
-| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                 5 |        3062 |               0 |       10.000 | clk_fpga_1                       | Camera2HDMI_i/processing_system7_0/inst/buffer_fclk_clk_1.FCLK_CLK_1_BUFG/O | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1                 |
+| g0        | src0      | BUFG/O          | None       | BUFGCTRL_X0Y16 | n/a          |                 5 |        3061 |               0 |       10.000 | clk_fpga_1                       | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG_inst/O               | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG            |
 | g1        | src1      | BUFR/O          | None       | BUFR_X1Y9      | X1Y2         |                 1 |        2948 |               0 |       10.000 | axi_dynclk_0_PXL_CLK_O           | Camera2HDMI_i/axi_dynclk_0/U0/BUFR_inst/O                                   | Camera2HDMI_i/axi_dynclk_0/U0/PXL_CLK_O                           |
-| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 4 |        1566 |               0 |       20.000 | clk_out1_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/clkout1_buf/O                                  | Camera2HDMI_i/clk_wiz_0/inst/clk_out1                             |
-| g3        | src3      | BUFG/O          | None       | BUFGCTRL_X0Y17 | n/a          |                 2 |         210 |               0 |       41.667 | cam_pclk                         | cam_pclk_IBUF_BUFG_inst/O                                                   | cam_pclk_IBUF_BUFG                                                |
-| g4        | src4      | BUFG/O          | None       | BUFGCTRL_X0Y18 | n/a          |                 2 |           2 |               0 |       10.000 | clk_fpga_0                       | Camera2HDMI_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK0                 |
+| g2        | src2      | BUFG/O          | None       | BUFGCTRL_X0Y0  | n/a          |                 4 |        1492 |               0 |       20.000 | clk_out1_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/clkout1_buf/O                                  | Camera2HDMI_i/clk_wiz_0/inst/clk_out1                             |
+| g3        | src3      | BUFG/O          | None       | BUFGCTRL_X0Y1  | n/a          |                 2 |          98 |               1 |       41.667 | clk_out2_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/clkout2_buf/O                                  | Camera2HDMI_i/clk_wiz_0/inst/clk_out2                             |
+| g4        | src4      | BUFG/O          | None       | BUFGCTRL_X0Y17 | n/a          |                 2 |           2 |               0 |       10.000 | clk_fpga_0                       | Camera2HDMI_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG/O | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK0                 |
 | g5        | src5      | BUFG/O          | None       | BUFGCTRL_X0Y2  | n/a          |                 1 |           1 |               0 |       10.000 | clkfbout_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/clkf_buf/O                                     | Camera2HDMI_i/clk_wiz_0/inst/clkfbout_buf_Camera2HDMI_clk_wiz_0_0 |
-| g6        | src6      | BUFG/O          | None       | BUFGCTRL_X0Y1  | n/a          |                 1 |           0 |               1 |       41.667 | clk_out2_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/clkout2_buf/O                                  | Camera2HDMI_i/clk_wiz_0/inst/clk_out2                             |
 +-----------+-----------+-----------------+------------+----------------+--------------+-------------------+-------------+-----------------+--------------+----------------------------------+-----------------------------------------------------------------------------+-------------------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
@@ -73,13 +71,12 @@ Table of Contents
 +-----------+-----------+--------------------+------------+-----------------+--------------+-------------+-----------------+---------------------+----------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------+
 | Source Id | Global Id | Driver Type/Pin    | Constraint | Site            | Clock Region | Clock Loads | Non-Clock Loads | Source Clock Period | Source Clock                     | Driver Pin                                                          | Net                                                            |
 +-----------+-----------+--------------------+------------+-----------------+--------------+-------------+-----------------+---------------------+----------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------+
-| src0      | g0        | PS7/FCLKCLK[1]     | PS7_X0Y0   | PS7_X0Y0        | X0Y2         |           1 |               0 |              10.000 | clk_fpga_1                       | Camera2HDMI_i/processing_system7_0/inst/PS7_i/FCLKCLK[1]            | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK_unbuffered[1] |
+| src0      | g0        | PS7/FCLKCLK[1]     | PS7_X0Y0   | PS7_X0Y0        | X0Y2         |           1 |               0 |              10.000 | clk_fpga_1                       | Camera2HDMI_i/processing_system7_0/inst/PS7_i/FCLKCLK[1]            | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1              |
 | src1      | g1        | MMCME2_ADV/CLKOUT0 | None       | MMCME2_ADV_X1Y2 | X1Y2         |           2 |               0 |               2.000 | I                                | Camera2HDMI_i/axi_dynclk_0/U0/Inst_mmcme2_drp/mmcm_adv_inst/CLKOUT0 | Camera2HDMI_i/axi_dynclk_0/U0/Inst_mmcme2_drp/I                |
 | src2      | g2        | PLLE2_ADV/CLKOUT0  | None       | PLLE2_ADV_X1Y0  | X1Y0         |           1 |               0 |              20.000 | clk_out1_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/plle2_adv_inst/CLKOUT0                 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1_Camera2HDMI_clk_wiz_0_0  |
-| src3      | g3        | IBUF/O             | IOB_X1Y76  | IOB_X1Y76       | X1Y1         |           1 |               0 |              41.667 | cam_pclk                         | cam_pclk_IBUF_inst/O                                                | cam_pclk_IBUF                                                  |
+| src3      | g3        | PLLE2_ADV/CLKOUT1  | None       | PLLE2_ADV_X1Y0  | X1Y0         |           1 |               0 |              41.667 | clk_out2_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/plle2_adv_inst/CLKOUT1                 | Camera2HDMI_i/clk_wiz_0/inst/clk_out2_Camera2HDMI_clk_wiz_0_0  |
 | src4      | g4        | PS7/FCLKCLK[0]     | PS7_X0Y0   | PS7_X0Y0        | X0Y2         |           1 |               0 |              10.000 | clk_fpga_0                       | Camera2HDMI_i/processing_system7_0/inst/PS7_i/FCLKCLK[0]            | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0] |
 | src5      | g5        | PLLE2_ADV/CLKFBOUT | None       | PLLE2_ADV_X1Y0  | X1Y0         |           1 |               0 |              10.000 | clkfbout_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/plle2_adv_inst/CLKFBOUT                | Camera2HDMI_i/clk_wiz_0/inst/clkfbout_Camera2HDMI_clk_wiz_0_0  |
-| src6      | g6        | PLLE2_ADV/CLKOUT1  | None       | PLLE2_ADV_X1Y0  | X1Y0         |           1 |               0 |              41.667 | clk_out2_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/plle2_adv_inst/CLKOUT1                 | Camera2HDMI_i/clk_wiz_0/inst/clk_out2_Camera2HDMI_clk_wiz_0_0  |
 +-----------+-----------+--------------------+------------+-----------------+--------------+-------------+-----------------+---------------------+----------------------------------+---------------------------------------------------------------------+----------------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
@@ -93,12 +90,12 @@ Table of Contents
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
 | Clock Region Name | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail | Used | Avail |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
-| X0Y0              |    1 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |   97 |  2500 |   37 |  1000 |    0 |    60 |    0 |    30 |    0 |    60 |
+| X0Y0              |    1 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |  107 |  2500 |   46 |  1000 |    0 |    60 |    0 |    30 |    0 |    60 |
 | X1Y0              |    2 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    1 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |    0 |  3200 |    0 |   850 |    0 |    60 |    0 |    30 |    0 |    40 |
-| X0Y1              |    3 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 | 2737 |  1200 | 1102 |   400 |    0 |    20 |    1 |    10 |    0 |    20 |
-| X1Y1              |    4 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 | 1306 |  2600 |  467 |   850 |    0 |    60 |    0 |    30 |    0 |    40 |
-| X0Y2              |    2 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |  277 |  1200 |  106 |   400 |    0 |    20 |    0 |    10 |    0 |    20 |
-| X1Y2              |    5 |    12 |    1 |     4 |    0 |     2 |    1 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    8 |    50 | 3016 |  2600 |  981 |   850 |    0 |    60 |    2 |    30 |    0 |    40 |
+| X0Y1              |    3 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 | 2743 |  1200 | 1199 |   400 |    0 |    20 |    1 |    10 |    0 |    20 |
+| X1Y1              |    3 |    12 |    0 |     4 |    0 |     2 |    0 |     4 |    0 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    0 |    50 |  918 |  2600 |  283 |   850 |    0 |    60 |    0 |    30 |    0 |    40 |
+| X0Y2              |    2 |    12 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |    0 |     0 |  419 |  1200 |  143 |   400 |    0 |    20 |    0 |    10 |    0 |    20 |
+| X1Y2              |    5 |    12 |    1 |     4 |    0 |     2 |    1 |     4 |    1 |     1 |    0 |     1 |    0 |     0 |    0 |     0 |    0 |    50 |    8 |    50 | 3059 |  2600 |  948 |   850 |    0 |    60 |    2 |    30 |    0 |    40 |
 +-------------------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+------+-------+
 * Global Clock column represents track count; while other columns represents cell counts
 
@@ -119,24 +116,24 @@ All Modules
 6. Device Cell Placement Summary for Global Clock g0
 ----------------------------------------------------
 
-+-----------+-----------------+-------------------+------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock      | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                               |
-+-----------+-----------------+-------------------+------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------+
-| g0        | BUFG/O          | n/a               | clk_fpga_1 |      10.000 | {0.000 5.000} |        3058 |        0 |              0 |        0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1 |
-+-----------+-----------------+-------------------+------------+-------------+---------------+-------------+----------+----------------+----------+---------------------------------------------------+
++-----------+-----------------+-------------------+------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock      | Period (ns) | Waveform (ns) | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                                    |
++-----------+-----------------+-------------------+------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------+
+| g0        | BUFG/O          | n/a               | clk_fpga_1 |      10.000 | {0.000 5.000} |        3057 |        0 |              0 |        0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG |
++-----------+-----------------+-------------------+------------+-------------+---------------+-------------+----------+----------------+----------+--------------------------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
 *** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
 **** GT Loads column represents load cell count of GT types
 
 
-+----+-------+-------+-----------------------+
-|    | X0    | X1    | HORIZONTAL PROG DELAY |
-+----+-------+-------+-----------------------+
-| Y2 |     1 |     1 |                     0 |
-| Y1 |  1903 |  1056 |                     0 |
-| Y0 |    97 |     0 |                     0 |
-+----+-------+-------+-----------------------+
++----+-------+------+-----------------------+
+|    | X0    | X1   | HORIZONTAL PROG DELAY |
++----+-------+------+-----------------------+
+| Y2 |     1 |    1 |                     0 |
+| Y1 |  2108 |  839 |                     0 |
+| Y0 |   108 |    0 |                     0 |
++----+-------+------+-----------------------+
 
 
 7. Device Cell Placement Summary for Global Clock g1
@@ -168,7 +165,7 @@ All Modules
 +-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
 | Global Id | Driver Type/Pin | Driver Region (D) | Clock                            | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                   |
 +-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
-| g2        | BUFG/O          | n/a               | clk_out1_Camera2HDMI_clk_wiz_0_0 |      20.000 | {0.000 10.000} |        1565 |        0 |              1 |        0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1 |
+| g2        | BUFG/O          | n/a               | clk_out1_Camera2HDMI_clk_wiz_0_0 |      20.000 | {0.000 10.000} |        1491 |        0 |              1 |        0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1 |
 +-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
@@ -179,8 +176,8 @@ All Modules
 +----+------+------+-----------------------+
 |    | X0   | X1   | HORIZONTAL PROG DELAY |
 +----+------+------+-----------------------+
-| Y2 |  297 |   86 |                     0 |
-| Y1 |  848 |  335 |                     0 |
+| Y2 |  439 |  129 |                     0 |
+| Y1 |  809 |  115 |                     0 |
 | Y0 |    0 |    0 |                     - |
 +----+------+------+-----------------------+
 
@@ -188,24 +185,24 @@ All Modules
 9. Device Cell Placement Summary for Global Clock g3
 ----------------------------------------------------
 
-+-----------+-----------------+-------------------+----------+-------------+----------------+-------------+----------+----------------+----------+--------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock    | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                |
-+-----------+-----------------+-------------------+----------+-------------+----------------+-------------+----------+----------------+----------+--------------------+
-| g3        | BUFG/O          | n/a               | cam_pclk |      41.667 | {0.000 20.833} |         210 |        0 |              0 |        0 | cam_pclk_IBUF_BUFG |
-+-----------+-----------------+-------------------+----------+-------------+----------------+-------------+----------+----------------+----------+--------------------+
++-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
+| Global Id | Driver Type/Pin | Driver Region (D) | Clock                            | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                   |
++-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
+| g3        | BUFG/O          | n/a               | clk_out2_Camera2HDMI_clk_wiz_0_0 |      41.667 | {0.000 20.833} |          98 |        1 |              0 |        0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out2 |
++-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
 * Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
 ** IO Loads column represents load cell count of IO types
 *** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
 **** GT Loads column represents load cell count of GT types
 
 
-+----+------+-----+-----------------------+
-|    | X0   | X1  | HORIZONTAL PROG DELAY |
-+----+------+-----+-----------------------+
-| Y2 |    0 |   0 |                     - |
-| Y1 |  197 |  13 |                     0 |
-| Y0 |    0 |   0 |                     - |
-+----+------+-----+-----------------------+
++----+-----+----+-----------------------+
+|    | X0  | X1 | HORIZONTAL PROG DELAY |
++----+-----+----+-----------------------+
+| Y2 |   0 |  0 |                     - |
+| Y1 |  98 |  1 |                     0 |
+| Y0 |   0 |  0 |                     - |
++----+-----+----+-----------------------+
 
 
 10. Device Cell Placement Summary for Global Clock g4
@@ -254,43 +251,20 @@ All Modules
 +----+----+----+-----------------------+
 
 
-12. Device Cell Placement Summary for Global Clock g6
------------------------------------------------------
-
-+-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
-| Global Id | Driver Type/Pin | Driver Region (D) | Clock                            | Period (ns) | Waveform (ns)  | Slice Loads | IO Loads | Clocking Loads | GT Loads | Net                                   |
-+-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
-| g6        | BUFG/O          | n/a               | clk_out2_Camera2HDMI_clk_wiz_0_0 |      41.667 | {0.000 20.833} |           0 |        1 |              0 |        0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out2 |
-+-----------+-----------------+-------------------+----------------------------------+-------------+----------------+-------------+----------+----------------+----------+---------------------------------------+
-* Slice Loads column represents load cell count of all cell types other than IO, GT and clock resources
-** IO Loads column represents load cell count of IO types
-*** Clocking Loads column represents load cell count that are clock resources (global clock buffer, MMCM, PLL, etc)
-**** GT Loads column represents load cell count of GT types
-
-
-+----+----+----+-----------------------+
-|    | X0 | X1 | HORIZONTAL PROG DELAY |
-+----+----+----+-----------------------+
-| Y2 |  0 |  0 |                     - |
-| Y1 |  0 |  1 |                     0 |
-| Y0 |  0 |  0 |                     - |
-+----+----+----+-----------------------+
-
-
-13. Clock Region Cell Placement per Global Clock: Region X0Y0
+12. Clock Region Cell Placement per Global Clock: Region X0Y0
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                               |
-+-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |          97 |               0 | 97 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1 |
-+-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                    |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |         108 |               0 | 107 |           1 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
 
 
-14. Clock Region Cell Placement per Global Clock: Region X1Y0
+13. Clock Region Cell Placement per Global Clock: Region X1Y0
 -------------------------------------------------------------
 
 +-----------+-------+-----------------+------------+-------------+-----------------+----+-------------+------+-----+----+------+-----+---------+-------------------------------------------------------------------+
@@ -304,62 +278,61 @@ All Modules
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
 
 
-15. Clock Region Cell Placement per Global Clock: Region X0Y1
+14. Clock Region Cell Placement per Global Clock: Region X0Y1
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                               |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        1903 |               0 | 1743 |         158 |    1 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1 |
-| g2        | n/a   | BUFG/O          | None       |         848 |               0 |  799 |          49 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1             |
-| g3        | n/a   | BUFG/O          | None       |         197 |               0 |  195 |           1 |    1 |   0 |  0 |    0 |   0 |       0 | cam_pclk_IBUF_BUFG                                |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                    |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |        2108 |               0 | 1887 |         219 |    1 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG |
+| g2        | n/a   | BUFG/O          | None       |         809 |               0 |  760 |          49 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1                  |
+| g3        | n/a   | BUFG/O          | None       |          98 |               0 |   96 |           1 |    1 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out2                  |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
 
 
-16. Clock Region Cell Placement per Global Clock: Region X1Y1
+15. Clock Region Cell Placement per Global Clock: Region X1Y1
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                               |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |        1056 |               0 | 958 |          98 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1 |
-| g2        | n/a   | BUFG/O          | None       |         335 |               0 | 335 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1             |
-| g3        | n/a   | BUFG/O          | None       |          13 |               0 |  13 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | cam_pclk_IBUF_BUFG                                |
-| g6        | n/a   | BUFG/O          | None       |           0 |               1 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out2             |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                    |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |         839 |               0 | 803 |          36 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG |
+| g2        | n/a   | BUFG/O          | None       |         115 |               0 | 115 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1                  |
+| g3        | n/a   | BUFG/O          | None       |           0 |               1 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out2                  |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
 
 
-17. Clock Region Cell Placement per Global Clock: Region X0Y2
+16. Clock Region Cell Placement per Global Clock: Region X0Y2
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                               |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1 |
-| g2        | n/a   | BUFG/O          | None       |         297 |               0 | 277 |          19 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1             |
-+-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF  | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                    |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |           1 |               0 |   0 |           0 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG |
+| g2        | n/a   | BUFG/O          | None       |         439 |               0 | 419 |          19 |    0 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1                  |
++-----------+-------+-----------------+------------+-------------+-----------------+-----+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
 
 
-18. Clock Region Cell Placement per Global Clock: Region X1Y2
+17. Clock Region Cell Placement per Global Clock: Region X1Y2
 -------------------------------------------------------------
 
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                               |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
-| g0        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1 |
-| g1        | n/a   | BUFR/O          | None       |        2948 |               0 | 2931 |           7 |    2 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/axi_dynclk_0/U0/PXL_CLK_O           |
-| g2        | n/a   | BUFG/O          | None       |          86 |               0 |   85 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1             |
-| g4        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK0 |
-+-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+---------------------------------------------------+
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| Global Id | Track | Driver Type/Pin | Constraint | Clock Loads | Non-Clock Loads | FF   | Memory LUTs | RAMB | DSP | GT | MMCM | PLL | Hard IP | Net                                                    |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
+| g0        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    1 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG |
+| g1        | n/a   | BUFR/O          | None       |        2948 |               0 | 2931 |           7 |    2 |   0 |  0 |    0 |   0 |       0 | Camera2HDMI_i/axi_dynclk_0/U0/PXL_CLK_O                |
+| g2        | n/a   | BUFG/O          | None       |         129 |               0 |  128 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1                  |
+| g4        | n/a   | BUFG/O          | None       |           1 |               0 |    0 |           0 |    0 |   0 |  0 |    1 |   0 |       0 | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK0      |
++-----------+-------+-----------------+------------+-------------+-----------------+------+-------------+------+-----+----+------+-----+---------+--------------------------------------------------------+
 * Clock Loads column represents cell count of net connects that connect to a clock pin. Internal cell leaf pins are not considered
 ** Non-Clock Loads column represents cell count of non-clock pin loads
 *** Columns FF, LUTRAM, RAMB through 'Hard IP' represents load cell counts
@@ -370,9 +343,8 @@ All Modules
 set_property LOC BUFGCTRL_X0Y0 [get_cells Camera2HDMI_i/clk_wiz_0/inst/clkout1_buf]
 set_property LOC BUFGCTRL_X0Y1 [get_cells Camera2HDMI_i/clk_wiz_0/inst/clkout2_buf]
 set_property LOC BUFGCTRL_X0Y2 [get_cells Camera2HDMI_i/clk_wiz_0/inst/clkf_buf]
-set_property LOC BUFGCTRL_X0Y18 [get_cells Camera2HDMI_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG]
-set_property LOC BUFGCTRL_X0Y16 [get_cells Camera2HDMI_i/processing_system7_0/inst/buffer_fclk_clk_1.FCLK_CLK_1_BUFG]
-set_property LOC BUFGCTRL_X0Y17 [get_cells cam_pclk_IBUF_BUFG_inst]
+set_property LOC BUFGCTRL_X0Y17 [get_cells Camera2HDMI_i/processing_system7_0/inst/buffer_fclk_clk_0.FCLK_CLK_0_BUFG]
+set_property LOC BUFGCTRL_X0Y16 [get_cells Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG_inst]
 
 # Location of BUFIO Primitives 
 set_property LOC BUFIO_X1Y9 [get_cells Camera2HDMI_i/axi_dynclk_0/U0/BUFIO_inst]
@@ -384,7 +356,6 @@ set_property LOC BUFR_X1Y9 [get_cells Camera2HDMI_i/axi_dynclk_0/U0/BUFR_inst]
 set_property LOC IOB_X1Y85 [get_cells cam_xclk_OBUF_inst]
 
 # Location of clock ports
-set_property LOC IOB_X1Y76 [get_ports cam_pclk]
 
 # Clock net "Camera2HDMI_i/axi_dynclk_0/U0/PXL_CLK_O" driven by instance "Camera2HDMI_i/axi_dynclk_0/U0/BUFR_inst" located at site "BUFR_X1Y9"
 #startgroup
@@ -400,16 +371,16 @@ add_cells_to_pblock [get_pblocks  {CLKAG_Camera2HDMI_i/clk_wiz_0/inst/clk_out1}]
 resize_pblock [get_pblocks {CLKAG_Camera2HDMI_i/clk_wiz_0/inst/clk_out1}] -add {CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2}
 #endgroup
 
-# Clock net "Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1" driven by instance "Camera2HDMI_i/processing_system7_0/inst/buffer_fclk_clk_1.FCLK_CLK_1_BUFG" located at site "BUFGCTRL_X0Y16"
+# Clock net "Camera2HDMI_i/clk_wiz_0/inst/clk_out2" driven by instance "Camera2HDMI_i/clk_wiz_0/inst/clkout2_buf" located at site "BUFGCTRL_X0Y1"
 #startgroup
-create_pblock {CLKAG_Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1}
-add_cells_to_pblock [get_pblocks  {CLKAG_Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1"}]]]
-resize_pblock [get_pblocks {CLKAG_Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2}
+create_pblock {CLKAG_Camera2HDMI_i/clk_wiz_0/inst/clk_out2}
+add_cells_to_pblock [get_pblocks  {CLKAG_Camera2HDMI_i/clk_wiz_0/inst/clk_out2}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL && NAME!=cam_xclk_OBUF_inst} -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="Camera2HDMI_i/clk_wiz_0/inst/clk_out2"}]]]
+resize_pblock [get_pblocks {CLKAG_Camera2HDMI_i/clk_wiz_0/inst/clk_out2}] -add {CLOCKREGION_X0Y1:CLOCKREGION_X0Y1}
 #endgroup
 
-# Clock net "cam_pclk_IBUF_BUFG" driven by instance "cam_pclk_IBUF_BUFG_inst" located at site "BUFGCTRL_X0Y17"
+# Clock net "Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG" driven by instance "Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG_inst" located at site "BUFGCTRL_X0Y16"
 #startgroup
-create_pblock {CLKAG_cam_pclk_IBUF_BUFG}
-add_cells_to_pblock [get_pblocks  {CLKAG_cam_pclk_IBUF_BUFG}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="cam_pclk_IBUF_BUFG"}]]]
-resize_pblock [get_pblocks {CLKAG_cam_pclk_IBUF_BUFG}] -add {CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1}
+create_pblock {CLKAG_Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG}
+add_cells_to_pblock [get_pblocks  {CLKAG_Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG}] [get_cells -filter { PRIMITIVE_GROUP != I/O && IS_PRIMITIVE==1 && PRIMITIVE_LEVEL !=INTERNAL } -of_object [get_pins -filter {DIRECTION==IN} -of_objects [get_nets -hierarchical -filter {PARENT=="Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG"}]]]
+resize_pblock [get_pblocks {CLKAG_Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1_BUFG}] -add {CLOCKREGION_X0Y0:CLOCKREGION_X0Y0 CLOCKREGION_X0Y1:CLOCKREGION_X0Y1 CLOCKREGION_X0Y2:CLOCKREGION_X0Y2 CLOCKREGION_X1Y1:CLOCKREGION_X1Y1 CLOCKREGION_X1Y2:CLOCKREGION_X1Y2}
 #endgroup

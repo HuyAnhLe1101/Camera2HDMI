@@ -34,6 +34,9 @@ ps7_dma_s:
 ps7_globaltimer_0:
 - ps7_globaltimer
 - None
+ps7_gpio_0:
+- ps7_gpio
+- gpiops
 ps7_gpv_0:
 - ps7_gpv
 - None
@@ -55,6 +58,9 @@ ps7_pl310_0:
 ps7_pmu_0:
 - ps7_pmu
 - None
+ps7_qspi_0:
+- ps7_qspi
+- qspips
 ps7_scuc_0:
 - ps7_scuc
 - None
@@ -64,9 +70,15 @@ ps7_scutimer_0:
 ps7_scuwdt_0:
 - ps7_scuwdt
 - scuwdt
+ps7_sd_0:
+- ps7_sdio
+- sdps
 ps7_slcr_0:
 - ps7_slcr
 - None
+ps7_uart_0:
+- ps7_uart
+- uartps
 ps7_xadc_0:
 - ps7_xadc
 - xadcps

@@ -2,7 +2,7 @@
 //Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-//Date        : Mon Nov 30 11:10:25 2026
+//Date        : Tue Dec  1 19:48:19 2026
 //Host        : HL running 64-bit major release  (build 9200)
 //Command     : generate_target Camera2HDMI.bd
 //Design      : Camera2HDMI
@@ -15,27 +15,29 @@ OV7670 camera input
 HDMI output pins */
 (* CORE_GENERATION_INFO = "Camera2HDMI,IP_Integrator,{x_ipVendor=xilinx.com,x_ipLibrary=BlockDiagram,x_ipName=Camera2HDMI,x_ipVersion=1.00.a,x_ipLanguage=VERILOG}" *) (* HW_HANDOFF = "Camera2HDMI.hwdef" *) 
 module Camera2HDMI
-   (DDR_addr,
-    DDR_ba,
-    DDR_cas_n,
-    DDR_ck_n,
-    DDR_ck_p,
-    DDR_cke,
-    DDR_cs_n,
-    DDR_dm,
-    DDR_dq,
-    DDR_dqs_n,
-    DDR_dqs_p,
-    DDR_odt,
-    DDR_ras_n,
-    DDR_reset_n,
-    DDR_we_n,
-    FIXED_IO_ddr_vrn,
-    FIXED_IO_ddr_vrp,
-    FIXED_IO_mio,
-    FIXED_IO_ps_clk,
-    FIXED_IO_ps_porb,
-    FIXED_IO_ps_srstb,
+   (ClkWiz_locked,
+    DDR_0_addr,
+    DDR_0_ba,
+    DDR_0_cas_n,
+    DDR_0_ck_n,
+    DDR_0_ck_p,
+    DDR_0_cke,
+    DDR_0_cs_n,
+    DDR_0_dm,
+    DDR_0_dq,
+    DDR_0_dqs_n,
+    DDR_0_dqs_p,
+    DDR_0_odt,
+    DDR_0_ras_n,
+    DDR_0_reset_n,
+    DDR_0_we_n,
+    DynamicCLk_locked,
+    FIXED_IO_0_ddr_vrn,
+    FIXED_IO_0_ddr_vrp,
+    FIXED_IO_0_mio,
+    FIXED_IO_0_ps_clk,
+    FIXED_IO_0_ps_porb,
+    FIXED_IO_0_ps_srstb,
     IIC_0_0_scl_i,
     IIC_0_0_scl_o,
     IIC_0_0_scl_t,
@@ -46,32 +48,30 @@ module Camera2HDMI
     TMDS_Clk_p,
     TMDS_Data_n,
     TMDS_Data_p,
-    cam_data,
-    cam_href,
-    cam_pclk,
-    cam_vsync,
     cam_xclk);
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR ADDR" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DDR, AXI_ARBITRATION_SCHEME TDM, BURST_LENGTH 8, CAN_DEBUG false, CAS_LATENCY 11, CAS_WRITE_LATENCY 11, CS_ENABLED true, DATA_MASK_ENABLED true, DATA_WIDTH 8, MEMORY_TYPE COMPONENTS, MEM_ADDR_MAP ROW_COLUMN_BANK, SLOT Single, TIMEPERIOD_PS 1250" *) inout [14:0]DDR_addr;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR BA" *) inout [2:0]DDR_ba;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR CAS_N" *) inout DDR_cas_n;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR CK_N" *) inout DDR_ck_n;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR CK_P" *) inout DDR_ck_p;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR CKE" *) inout DDR_cke;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR CS_N" *) inout DDR_cs_n;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR DM" *) inout [3:0]DDR_dm;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR DQ" *) inout [31:0]DDR_dq;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR DQS_N" *) inout [3:0]DDR_dqs_n;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR DQS_P" *) inout [3:0]DDR_dqs_p;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR ODT" *) inout DDR_odt;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR RAS_N" *) inout DDR_ras_n;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR RESET_N" *) inout DDR_reset_n;
-  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR WE_N" *) inout DDR_we_n;
-  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO DDR_VRN" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME FIXED_IO, CAN_DEBUG false" *) inout FIXED_IO_ddr_vrn;
-  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO DDR_VRP" *) inout FIXED_IO_ddr_vrp;
-  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO MIO" *) inout [53:0]FIXED_IO_mio;
-  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO PS_CLK" *) inout FIXED_IO_ps_clk;
-  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO PS_PORB" *) inout FIXED_IO_ps_porb;
-  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO PS_SRSTB" *) inout FIXED_IO_ps_srstb;
+  output ClkWiz_locked;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 ADDR" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DDR_0, AXI_ARBITRATION_SCHEME TDM, BURST_LENGTH 8, CAN_DEBUG false, CAS_LATENCY 11, CAS_WRITE_LATENCY 11, CS_ENABLED true, DATA_MASK_ENABLED true, DATA_WIDTH 8, MEMORY_TYPE COMPONENTS, MEM_ADDR_MAP ROW_COLUMN_BANK, SLOT Single, TIMEPERIOD_PS 1250" *) inout [14:0]DDR_0_addr;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 BA" *) inout [2:0]DDR_0_ba;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 CAS_N" *) inout DDR_0_cas_n;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 CK_N" *) inout DDR_0_ck_n;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 CK_P" *) inout DDR_0_ck_p;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 CKE" *) inout DDR_0_cke;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 CS_N" *) inout DDR_0_cs_n;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 DM" *) inout [3:0]DDR_0_dm;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 DQ" *) inout [31:0]DDR_0_dq;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 DQS_N" *) inout [3:0]DDR_0_dqs_n;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 DQS_P" *) inout [3:0]DDR_0_dqs_p;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 ODT" *) inout DDR_0_odt;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 RAS_N" *) inout DDR_0_ras_n;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 RESET_N" *) inout DDR_0_reset_n;
+  (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 WE_N" *) inout DDR_0_we_n;
+  output DynamicCLk_locked;
+  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO_0 DDR_VRN" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME FIXED_IO_0, CAN_DEBUG false" *) inout FIXED_IO_0_ddr_vrn;
+  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO_0 DDR_VRP" *) inout FIXED_IO_0_ddr_vrp;
+  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO_0 MIO" *) inout [53:0]FIXED_IO_0_mio;
+  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO_0 PS_CLK" *) inout FIXED_IO_0_ps_clk;
+  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO_0 PS_PORB" *) inout FIXED_IO_0_ps_porb;
+  (* X_INTERFACE_INFO = "xilinx.com:display_processing_system7:fixedio:1.0 FIXED_IO_0 PS_SRSTB" *) inout FIXED_IO_0_ps_srstb;
   (* X_INTERFACE_INFO = "xilinx.com:interface:iic:1.0 IIC_0_0 SCL_I" *) (* X_INTERFACE_MODE = "Master" *) input IIC_0_0_scl_i;
   (* X_INTERFACE_INFO = "xilinx.com:interface:iic:1.0 IIC_0_0 SCL_O" *) output IIC_0_0_scl_o;
   (* X_INTERFACE_INFO = "xilinx.com:interface:iic:1.0 IIC_0_0 SCL_T" *) output IIC_0_0_scl_t;
@@ -82,49 +82,41 @@ module Camera2HDMI
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.TMDS_CLK_P CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.TMDS_CLK_P, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) output TMDS_Clk_p;
   output [2:0]TMDS_Data_n;
   output [2:0]TMDS_Data_p;
-  input [7:0]cam_data;
-  input cam_href;
-  input cam_pclk;
-  input cam_vsync;
-  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CAM_XCLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CAM_XCLK, CLK_DOMAIN Camera2HDMI_processing_system7_0_0_FCLK_CLK0, FREQ_HZ 24000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) output cam_xclk;
+  (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CAM_XCLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CAM_XCLK, CLK_DOMAIN Camera2HDMI_processing_system7_0_1_FCLK_CLK0, FREQ_HZ 24000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) output cam_xclk;
 
-  wire [14:0]DDR_addr;
-  wire [2:0]DDR_ba;
-  wire DDR_cas_n;
-  wire DDR_ck_n;
-  wire DDR_ck_p;
-  wire DDR_cke;
-  wire DDR_cs_n;
-  wire [3:0]DDR_dm;
-  wire [31:0]DDR_dq;
-  wire [3:0]DDR_dqs_n;
-  wire [3:0]DDR_dqs_p;
-  wire DDR_odt;
-  wire DDR_ras_n;
-  wire DDR_reset_n;
-  wire DDR_we_n;
-  wire FIXED_IO_ddr_vrn;
-  wire FIXED_IO_ddr_vrp;
-  wire [53:0]FIXED_IO_mio;
-  wire FIXED_IO_ps_clk;
-  wire FIXED_IO_ps_porb;
-  wire FIXED_IO_ps_srstb;
+  wire ClkWiz_locked;
+  wire [14:0]DDR_0_addr;
+  wire [2:0]DDR_0_ba;
+  wire DDR_0_cas_n;
+  wire DDR_0_ck_n;
+  wire DDR_0_ck_p;
+  wire DDR_0_cke;
+  wire DDR_0_cs_n;
+  wire [3:0]DDR_0_dm;
+  wire [31:0]DDR_0_dq;
+  wire [3:0]DDR_0_dqs_n;
+  wire [3:0]DDR_0_dqs_p;
+  wire DDR_0_odt;
+  wire DDR_0_ras_n;
+  wire DDR_0_reset_n;
+  wire DDR_0_we_n;
+  wire DynamicCLk_locked;
+  wire FIXED_IO_0_ddr_vrn;
+  wire FIXED_IO_0_ddr_vrp;
+  wire [53:0]FIXED_IO_0_mio;
+  wire FIXED_IO_0_ps_clk;
+  wire FIXED_IO_0_ps_porb;
+  wire FIXED_IO_0_ps_srstb;
   wire IIC_0_0_scl_i;
   wire IIC_0_0_scl_o;
   wire IIC_0_0_scl_t;
   wire IIC_0_0_sda_i;
   wire IIC_0_0_sda_o;
   wire IIC_0_0_sda_t;
-  wire [31:0]OV7670ToVideoStream_0_axi_TDATA;
-  wire OV7670ToVideoStream_0_axi_TLAST;
-  wire OV7670ToVideoStream_0_axi_TUSER;
-  wire OV7670ToVideoStream_0_axi_TVALID;
-  wire OV7670ToVideoStream_0_axi_aclk;
   wire TMDS_Clk_n;
   wire TMDS_Clk_p;
   wire [2:0]TMDS_Data_n;
   wire [2:0]TMDS_Data_p;
-  wire axi_dynclk_0_LOCKED_O;
   wire axi_dynclk_0_PXL_CLK_5X_O;
   wire axi_dynclk_0_PXL_CLK_O;
   wire [31:0]axi_interconnect_0_M00_AXI_ARADDR;
@@ -252,13 +244,8 @@ module Camera2HDMI
   wire axis_subset_converter_0_M_AXIS_TREADY;
   wire [0:0]axis_subset_converter_0_M_AXIS_TUSER;
   wire axis_subset_converter_0_M_AXIS_TVALID;
-  wire [7:0]cam_data;
-  wire cam_href;
-  wire cam_pclk;
-  wire cam_vsync;
   wire cam_xclk;
   wire clk_wiz_0_clk_out1;
-  wire clk_wiz_0_locked;
   wire processing_system7_0_FCLK_CLK0;
   wire processing_system7_0_FCLK_CLK1;
   wire processing_system7_0_FCLK_RESET0_N;
@@ -315,18 +302,8 @@ module Camera2HDMI
   wire v_tc_0_vtiming_out_VBLANK;
   wire v_tc_0_vtiming_out_VSYNC;
 
-  Camera2HDMI_OV7670ToVideoStream_0_0 OV7670ToVideoStream_0
-       (.axi_aclk(OV7670ToVideoStream_0_axi_aclk),
-        .axi_tdata(OV7670ToVideoStream_0_axi_TDATA),
-        .axi_tlast(OV7670ToVideoStream_0_axi_TLAST),
-        .axi_tuser(OV7670ToVideoStream_0_axi_TUSER),
-        .axi_tvalid(OV7670ToVideoStream_0_axi_TVALID),
-        .cam_data(cam_data),
-        .cam_href(cam_href),
-        .cam_pclk(cam_pclk),
-        .cam_vsync(cam_vsync));
   Camera2HDMI_axi_dynclk_0_0 axi_dynclk_0
-       (.LOCKED_O(axi_dynclk_0_LOCKED_O),
+       (.LOCKED_O(DynamicCLk_locked),
         .PXL_CLK_5X_O(axi_dynclk_0_PXL_CLK_5X_O),
         .PXL_CLK_O(axi_dynclk_0_PXL_CLK_O),
         .REF_CLK_I(processing_system7_0_FCLK_CLK0),
@@ -583,12 +560,12 @@ module Camera2HDMI
         .s_axi_lite_wdata(axi_interconnect_0_M01_AXI_WDATA),
         .s_axi_lite_wready(axi_interconnect_0_M01_AXI_WREADY),
         .s_axi_lite_wvalid(axi_interconnect_0_M01_AXI_WVALID),
-        .s_axis_s2mm_aclk(OV7670ToVideoStream_0_axi_aclk),
-        .s_axis_s2mm_tdata(OV7670ToVideoStream_0_axi_TDATA),
+        .s_axis_s2mm_aclk(cam_xclk),
+        .s_axis_s2mm_tdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .s_axis_s2mm_tkeep({1'b1,1'b1,1'b1,1'b1}),
-        .s_axis_s2mm_tlast(OV7670ToVideoStream_0_axi_TLAST),
-        .s_axis_s2mm_tuser(OV7670ToVideoStream_0_axi_TUSER),
-        .s_axis_s2mm_tvalid(OV7670ToVideoStream_0_axi_TVALID));
+        .s_axis_s2mm_tlast(1'b0),
+        .s_axis_s2mm_tuser(1'b0),
+        .s_axis_s2mm_tvalid(1'b0));
   Camera2HDMI_axis_subset_converter_0_0 axis_subset_converter_0
        (.aclk(axi_dynclk_0_PXL_CLK_O),
         .aresetn(sys_reset_DynamicCLK_interconnect_aresetn),
@@ -607,25 +584,25 @@ module Camera2HDMI
        (.clk_in1(processing_system7_0_FCLK_CLK0),
         .clk_out1(clk_wiz_0_clk_out1),
         .clk_out2(cam_xclk),
-        .locked(clk_wiz_0_locked));
-  Camera2HDMI_processing_system7_0_0 processing_system7_0
-       (.DDR_Addr(DDR_addr),
-        .DDR_BankAddr(DDR_ba),
-        .DDR_CAS_n(DDR_cas_n),
-        .DDR_CKE(DDR_cke),
-        .DDR_CS_n(DDR_cs_n),
-        .DDR_Clk(DDR_ck_p),
-        .DDR_Clk_n(DDR_ck_n),
-        .DDR_DM(DDR_dm),
-        .DDR_DQ(DDR_dq),
-        .DDR_DQS(DDR_dqs_p),
-        .DDR_DQS_n(DDR_dqs_n),
-        .DDR_DRSTB(DDR_reset_n),
-        .DDR_ODT(DDR_odt),
-        .DDR_RAS_n(DDR_ras_n),
-        .DDR_VRN(FIXED_IO_ddr_vrn),
-        .DDR_VRP(FIXED_IO_ddr_vrp),
-        .DDR_WEB(DDR_we_n),
+        .locked(ClkWiz_locked));
+  Camera2HDMI_processing_system7_0_1 processing_system7_0
+       (.DDR_Addr(DDR_0_addr),
+        .DDR_BankAddr(DDR_0_ba),
+        .DDR_CAS_n(DDR_0_cas_n),
+        .DDR_CKE(DDR_0_cke),
+        .DDR_CS_n(DDR_0_cs_n),
+        .DDR_Clk(DDR_0_ck_p),
+        .DDR_Clk_n(DDR_0_ck_n),
+        .DDR_DM(DDR_0_dm),
+        .DDR_DQ(DDR_0_dq),
+        .DDR_DQS(DDR_0_dqs_p),
+        .DDR_DQS_n(DDR_0_dqs_n),
+        .DDR_DRSTB(DDR_0_reset_n),
+        .DDR_ODT(DDR_0_odt),
+        .DDR_RAS_n(DDR_0_ras_n),
+        .DDR_VRN(FIXED_IO_0_ddr_vrn),
+        .DDR_VRP(FIXED_IO_0_ddr_vrp),
+        .DDR_WEB(DDR_0_we_n),
         .FCLK_CLK0(processing_system7_0_FCLK_CLK0),
         .FCLK_CLK1(processing_system7_0_FCLK_CLK1),
         .FCLK_RESET0_N(processing_system7_0_FCLK_RESET0_N),
@@ -635,7 +612,7 @@ module Camera2HDMI
         .I2C0_SDA_I(IIC_0_0_sda_i),
         .I2C0_SDA_O(IIC_0_0_sda_o),
         .I2C0_SDA_T(IIC_0_0_sda_t),
-        .MIO(FIXED_IO_mio),
+        .MIO(FIXED_IO_0_mio),
         .M_AXI_GP0_ACLK(clk_wiz_0_clk_out1),
         .M_AXI_GP0_ARADDR(processing_system7_0_M_AXI_GP0_ARADDR),
         .M_AXI_GP0_ARBURST(processing_system7_0_M_AXI_GP0_ARBURST),
@@ -675,9 +652,9 @@ module Camera2HDMI
         .M_AXI_GP0_WREADY(processing_system7_0_M_AXI_GP0_WREADY),
         .M_AXI_GP0_WSTRB(processing_system7_0_M_AXI_GP0_WSTRB),
         .M_AXI_GP0_WVALID(processing_system7_0_M_AXI_GP0_WVALID),
-        .PS_CLK(FIXED_IO_ps_clk),
-        .PS_PORB(FIXED_IO_ps_porb),
-        .PS_SRSTB(FIXED_IO_ps_srstb),
+        .PS_CLK(FIXED_IO_0_ps_clk),
+        .PS_PORB(FIXED_IO_0_ps_porb),
+        .PS_SRSTB(FIXED_IO_0_ps_srstb),
         .S_AXI_HP0_ACLK(processing_system7_0_FCLK_CLK1),
         .S_AXI_HP0_ARADDR({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
         .S_AXI_HP0_ARBURST({1'b0,1'b1}),
@@ -768,7 +745,7 @@ module Camera2HDMI
         .slowest_sync_clk(processing_system7_0_FCLK_CLK1));
   Camera2HDMI_proc_sys_reset_0_1 sys_reset_50MHz
        (.aux_reset_in(1'b1),
-        .dcm_locked(clk_wiz_0_locked),
+        .dcm_locked(ClkWiz_locked),
         .ext_reset_in(processing_system7_0_FCLK_RESET0_N),
         .interconnect_aresetn(sys_reset_50MHz_interconnect_aresetn),
         .mb_debug_sys_rst(1'b0),
@@ -776,7 +753,7 @@ module Camera2HDMI
         .slowest_sync_clk(clk_wiz_0_clk_out1));
   Camera2HDMI_sys_reset_50MHz_0 sys_reset_DynamicCLK
        (.aux_reset_in(1'b1),
-        .dcm_locked(axi_dynclk_0_LOCKED_O),
+        .dcm_locked(DynamicCLk_locked),
         .ext_reset_in(processing_system7_0_FCLK_RESET0_N),
         .interconnect_aresetn(sys_reset_DynamicCLK_interconnect_aresetn),
         .mb_debug_sys_rst(1'b0),

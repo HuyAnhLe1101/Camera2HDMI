@@ -54,47 +54,47 @@
 
 module Camera2HDMI_sv (
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [14:0] DDR_addr,
+  inout wire [14:0] DDR_0_addr,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [2:0] DDR_ba,
+  inout wire [2:0] DDR_0_ba,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_cas_n,
+  inout wire DDR_0_cas_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_cke,
+  inout wire DDR_0_cke,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_ck_n,
+  inout wire DDR_0_ck_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_ck_p,
+  inout wire DDR_0_ck_p,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_cs_n,
+  inout wire DDR_0_cs_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [3:0] DDR_dm,
+  inout wire [3:0] DDR_0_dm,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [31:0] DDR_dq,
+  inout wire [31:0] DDR_0_dq,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [3:0] DDR_dqs_n,
+  inout wire [3:0] DDR_0_dqs_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [3:0] DDR_dqs_p,
+  inout wire [3:0] DDR_0_dqs_p,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_odt,
+  inout wire DDR_0_odt,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_ras_n,
+  inout wire DDR_0_ras_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_reset_n,
+  inout wire DDR_0_reset_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire DDR_we_n,
+  inout wire DDR_0_we_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ddr_vrn,
+  inout wire FIXED_IO_0_ddr_vrn,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ddr_vrp,
+  inout wire FIXED_IO_0_ddr_vrp,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire [53:0] FIXED_IO_mio,
+  inout wire [53:0] FIXED_IO_0_mio,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ps_clk,
+  inout wire FIXED_IO_0_ps_clk,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ps_porb,
+  inout wire FIXED_IO_0_ps_porb,
   (* X_INTERFACE_IGNORE = "true" *)
-  inout wire FIXED_IO_ps_srstb,
+  inout wire FIXED_IO_0_ps_srstb,
   (* X_INTERFACE_IGNORE = "true" *)
   input wire IIC_0_0_scl_i,
   (* X_INTERFACE_IGNORE = "true" *)
@@ -108,14 +108,6 @@ module Camera2HDMI_sv (
   (* X_INTERFACE_IGNORE = "true" *)
   output wire IIC_0_0_sda_t,
   (* X_INTERFACE_IGNORE = "true" *)
-  input wire cam_pclk,
-  (* X_INTERFACE_IGNORE = "true" *)
-  input wire cam_href,
-  (* X_INTERFACE_IGNORE = "true" *)
-  input wire cam_vsync,
-  (* X_INTERFACE_IGNORE = "true" *)
-  input wire [7:0] cam_data,
-  (* X_INTERFACE_IGNORE = "true" *)
   output wire TMDS_Clk_p,
   (* X_INTERFACE_IGNORE = "true" *)
   output wire TMDS_Clk_n,
@@ -124,46 +116,48 @@ module Camera2HDMI_sv (
   (* X_INTERFACE_IGNORE = "true" *)
   output wire [2:0] TMDS_Data_n,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire cam_xclk
+  output wire cam_xclk,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire DynamicCLk_locked,
+  (* X_INTERFACE_IGNORE = "true" *)
+  output wire ClkWiz_locked
 );
 
   Camera2HDMI inst (
-    .DDR_addr(DDR_addr),
-    .DDR_ba(DDR_ba),
-    .DDR_cas_n(DDR_cas_n),
-    .DDR_cke(DDR_cke),
-    .DDR_ck_n(DDR_ck_n),
-    .DDR_ck_p(DDR_ck_p),
-    .DDR_cs_n(DDR_cs_n),
-    .DDR_dm(DDR_dm),
-    .DDR_dq(DDR_dq),
-    .DDR_dqs_n(DDR_dqs_n),
-    .DDR_dqs_p(DDR_dqs_p),
-    .DDR_odt(DDR_odt),
-    .DDR_ras_n(DDR_ras_n),
-    .DDR_reset_n(DDR_reset_n),
-    .DDR_we_n(DDR_we_n),
-    .FIXED_IO_ddr_vrn(FIXED_IO_ddr_vrn),
-    .FIXED_IO_ddr_vrp(FIXED_IO_ddr_vrp),
-    .FIXED_IO_mio(FIXED_IO_mio),
-    .FIXED_IO_ps_clk(FIXED_IO_ps_clk),
-    .FIXED_IO_ps_porb(FIXED_IO_ps_porb),
-    .FIXED_IO_ps_srstb(FIXED_IO_ps_srstb),
+    .DDR_0_addr(DDR_0_addr),
+    .DDR_0_ba(DDR_0_ba),
+    .DDR_0_cas_n(DDR_0_cas_n),
+    .DDR_0_cke(DDR_0_cke),
+    .DDR_0_ck_n(DDR_0_ck_n),
+    .DDR_0_ck_p(DDR_0_ck_p),
+    .DDR_0_cs_n(DDR_0_cs_n),
+    .DDR_0_dm(DDR_0_dm),
+    .DDR_0_dq(DDR_0_dq),
+    .DDR_0_dqs_n(DDR_0_dqs_n),
+    .DDR_0_dqs_p(DDR_0_dqs_p),
+    .DDR_0_odt(DDR_0_odt),
+    .DDR_0_ras_n(DDR_0_ras_n),
+    .DDR_0_reset_n(DDR_0_reset_n),
+    .DDR_0_we_n(DDR_0_we_n),
+    .FIXED_IO_0_ddr_vrn(FIXED_IO_0_ddr_vrn),
+    .FIXED_IO_0_ddr_vrp(FIXED_IO_0_ddr_vrp),
+    .FIXED_IO_0_mio(FIXED_IO_0_mio),
+    .FIXED_IO_0_ps_clk(FIXED_IO_0_ps_clk),
+    .FIXED_IO_0_ps_porb(FIXED_IO_0_ps_porb),
+    .FIXED_IO_0_ps_srstb(FIXED_IO_0_ps_srstb),
     .IIC_0_0_scl_i(IIC_0_0_scl_i),
     .IIC_0_0_scl_o(IIC_0_0_scl_o),
     .IIC_0_0_scl_t(IIC_0_0_scl_t),
     .IIC_0_0_sda_i(IIC_0_0_sda_i),
     .IIC_0_0_sda_o(IIC_0_0_sda_o),
     .IIC_0_0_sda_t(IIC_0_0_sda_t),
-    .cam_pclk(cam_pclk),
-    .cam_href(cam_href),
-    .cam_vsync(cam_vsync),
-    .cam_data(cam_data),
     .TMDS_Clk_p(TMDS_Clk_p),
     .TMDS_Clk_n(TMDS_Clk_n),
     .TMDS_Data_p(TMDS_Data_p),
     .TMDS_Data_n(TMDS_Data_n),
-    .cam_xclk(cam_xclk)
+    .cam_xclk(cam_xclk),
+    .DynamicCLk_locked(DynamicCLk_locked),
+    .ClkWiz_locked(ClkWiz_locked)
   );
 
 endmodule

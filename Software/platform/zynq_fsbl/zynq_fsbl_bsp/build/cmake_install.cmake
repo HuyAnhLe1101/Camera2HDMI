@@ -39,6 +39,16 @@ endif()
 
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
+  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/zynq_fsbl_bsp/build/libsrc/standalone/src/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
+  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/zynq_fsbl_bsp/build/libsrc/cmake_install.cmake")
+endif()
+
+if(NOT CMAKE_INSTALL_LOCAL_ONLY)
+  # Include the install script for the subdirectory.
   include("C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/zynq_fsbl_bsp/build/libsrc/xiltimer/src/cmake_install.cmake")
 endif()
 
@@ -50,11 +60,6 @@ endif()
 if(NOT CMAKE_INSTALL_LOCAL_ONLY)
   # Include the install script for the subdirectory.
   include("C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/zynq_fsbl_bsp/build/libsrc/xilrsa/src/cmake_install.cmake")
-endif()
-
-if(NOT CMAKE_INSTALL_LOCAL_ONLY)
-  # Include the install script for the subdirectory.
-  include("C:/Learn/FPGA/Camera2HDMI/Software/platform/zynq_fsbl/zynq_fsbl_bsp/build/libsrc/standalone/src/cmake_install.cmake")
 endif()
 
 string(REPLACE ";" "\n" CMAKE_INSTALL_MANIFEST_CONTENT
