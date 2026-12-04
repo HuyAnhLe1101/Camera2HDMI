@@ -120,7 +120,15 @@ module Camera2HDMI_sv (
   (* X_INTERFACE_IGNORE = "true" *)
   output wire DynamicCLk_locked,
   (* X_INTERFACE_IGNORE = "true" *)
-  output wire ClkWiz_locked
+  output wire ClkWiz_locked,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire cam_pclk,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire cam_href,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire cam_vsync,
+  (* X_INTERFACE_IGNORE = "true" *)
+  input wire [7:0] cam_data
 );
 
   Camera2HDMI inst (
@@ -157,7 +165,11 @@ module Camera2HDMI_sv (
     .TMDS_Data_n(TMDS_Data_n),
     .cam_xclk(cam_xclk),
     .DynamicCLk_locked(DynamicCLk_locked),
-    .ClkWiz_locked(ClkWiz_locked)
+    .ClkWiz_locked(ClkWiz_locked),
+    .cam_pclk(cam_pclk),
+    .cam_href(cam_href),
+    .cam_vsync(cam_vsync),
+    .cam_data(cam_data)
   );
 
 endmodule

@@ -252,7 +252,7 @@ void Camera2HDMI_processing_system7_0_1::before_end_of_elaboration()
     S_AXI_HP0_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP0_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP0_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -359,7 +359,7 @@ void Camera2HDMI_processing_system7_0_1::before_end_of_elaboration()
     S_AXI_HP1_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP1_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP1_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP1_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -654,7 +654,7 @@ void Camera2HDMI_processing_system7_0_1::before_end_of_elaboration()
     S_AXI_HP0_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP0_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP0_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -761,7 +761,7 @@ void Camera2HDMI_processing_system7_0_1::before_end_of_elaboration()
     S_AXI_HP1_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP1_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP1_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP1_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -1056,7 +1056,7 @@ void Camera2HDMI_processing_system7_0_1::before_end_of_elaboration()
     S_AXI_HP0_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP0_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP0_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -1163,7 +1163,7 @@ void Camera2HDMI_processing_system7_0_1::before_end_of_elaboration()
     S_AXI_HP1_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP1_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP1_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP1_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -1428,7 +1428,7 @@ Camera2HDMI_processing_system7_0_1::Camera2HDMI_processing_system7_0_1(const sc_
     S_AXI_HP0_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP0_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP0_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -1516,7 +1516,7 @@ Camera2HDMI_processing_system7_0_1::Camera2HDMI_processing_system7_0_1(const sc_
     S_AXI_HP1_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP1_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP1_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP1_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -1829,7 +1829,7 @@ Camera2HDMI_processing_system7_0_1::Camera2HDMI_processing_system7_0_1(const sc_
     S_AXI_HP0_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP0_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP0_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP0_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP0_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP0_transactor_param_props.addLong("AWUSER_WIDTH", "0");
@@ -1917,7 +1917,7 @@ Camera2HDMI_processing_system7_0_1::Camera2HDMI_processing_system7_0_1(const sc_
     S_AXI_HP1_transactor_param_props.addLong("NUM_WRITE_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("NUM_READ_OUTSTANDING", "8");
     S_AXI_HP1_transactor_param_props.addLong("DATA_WIDTH", "32");
-    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "100000000");
+    S_AXI_HP1_transactor_param_props.addLong("FREQ_HZ", "1e+08");
     S_AXI_HP1_transactor_param_props.addLong("ID_WIDTH", "6");
     S_AXI_HP1_transactor_param_props.addLong("ADDR_WIDTH", "32");
     S_AXI_HP1_transactor_param_props.addLong("AWUSER_WIDTH", "0");

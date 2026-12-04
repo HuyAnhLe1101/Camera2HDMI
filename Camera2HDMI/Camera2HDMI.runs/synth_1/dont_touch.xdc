@@ -51,6 +51,9 @@ set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Camera2HDMI
 # IP: bd/Camera2HDMI/ip/Camera2HDMI_processing_system7_0_1/Camera2HDMI_processing_system7_0_1.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Camera2HDMI_processing_system7_0_1 || ORIG_REF_NAME==Camera2HDMI_processing_system7_0_1} -quiet] -quiet
 
+# IP: bd/Camera2HDMI/ip/Camera2HDMI_OV7670ToVideoStream_0_0/Camera2HDMI_OV7670ToVideoStream_0_0.xci
+set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Camera2HDMI_OV7670ToVideoStream_0_0 || ORIG_REF_NAME==Camera2HDMI_OV7670ToVideoStream_0_0} -quiet] -quiet
+
 # IP: bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0.xci
 set_property KEEP_HIERARCHY SOFT [get_cells -hier -filter {REF_NAME==Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0 || ORIG_REF_NAME==Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0} -quiet] -quiet
 

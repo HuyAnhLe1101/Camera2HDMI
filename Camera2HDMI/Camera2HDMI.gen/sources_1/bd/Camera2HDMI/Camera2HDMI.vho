@@ -86,7 +86,11 @@ COMPONENT Camera2HDMI
     TMDS_Data_n : OUT STD_LOGIC_VECTOR(2 DOWNTO 0);
     cam_xclk : OUT STD_LOGIC;
     DynamicCLk_locked : OUT STD_LOGIC;
-    ClkWiz_locked : OUT STD_LOGIC
+    ClkWiz_locked : OUT STD_LOGIC;
+    cam_pclk : IN STD_LOGIC;
+    cam_href : IN STD_LOGIC;
+    cam_vsync : IN STD_LOGIC;
+    cam_data : IN STD_LOGIC_VECTOR(7 DOWNTO 0)
   );
 END COMPONENT;
 -- COMP_TAG_END ------  End cut for COMPONENT Declaration  ------
@@ -130,7 +134,11 @@ your_instance_name : Camera2HDMI
     TMDS_Data_n => TMDS_Data_n,
     cam_xclk => cam_xclk,
     DynamicCLk_locked => DynamicCLk_locked,
-    ClkWiz_locked => ClkWiz_locked
+    ClkWiz_locked => ClkWiz_locked,
+    cam_pclk => cam_pclk,
+    cam_href => cam_href,
+    cam_vsync => cam_vsync,
+    cam_data => cam_data
   );
 -- INST_TAG_END ------  End cut for INSTANTIATION Template  ------
 

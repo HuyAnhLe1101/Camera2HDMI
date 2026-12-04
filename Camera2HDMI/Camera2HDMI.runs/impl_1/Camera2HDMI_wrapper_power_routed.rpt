@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date             : Tue Dec  1 20:04:26 2026
+| Date             : Tue Dec  1 21:15:23 2026
 | Host             : HL running 64-bit major release  (build 9200)
 | Command          : report_power -file Camera2HDMI_wrapper_power_routed.rpt -pb Camera2HDMI_wrapper_power_summary_routed.pb -rpx Camera2HDMI_wrapper_power_routed.rpx
 | Design           : Camera2HDMI_wrapper
@@ -33,7 +33,7 @@ Table of Contents
 | Total On-Chip Power (W)  | 1.822        |
 | Design Power Budget (W)  | Unspecified* |
 | Power Budget Margin (W)  | NA           |
-| Dynamic (W)              | 1.673        |
+| Dynamic (W)              | 1.674        |
 | Device Static (W)        | 0.148        |
 | Effective TJA (C/W)      | 11.5         |
 | Max Ambient (C)          | 64.0         |
@@ -52,20 +52,20 @@ Table of Contents
 +--------------------------+-----------+----------+-----------+-----------------+
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
-| Clocks                   |     0.030 |       10 |       --- |             --- |
-| Slice Logic              |     0.004 |    13016 |       --- |             --- |
-|   LUT as Logic           |     0.003 |     3786 |     53200 |            7.12 |
-|   CARRY4                 |    <0.001 |      159 |     13300 |            1.20 |
-|   Register               |    <0.001 |     7246 |    106400 |            6.81 |
+| Clocks                   |     0.031 |       11 |       --- |             --- |
+| Slice Logic              |     0.004 |    13222 |       --- |             --- |
+|   LUT as Logic           |     0.003 |     3865 |     53200 |            7.27 |
+|   CARRY4                 |    <0.001 |      162 |     13300 |            1.22 |
+|   Register               |    <0.001 |     7359 |    106400 |            6.92 |
 |   F7/F8 Muxes            |    <0.001 |      146 |     53200 |            0.27 |
 |   LUT as Shift Register  |    <0.001 |      220 |     17400 |            1.26 |
 |   LUT as Distributed RAM |    <0.001 |       14 |     17400 |            0.08 |
-|   Others                 |     0.000 |      616 |       --- |             --- |
-| Signals                  |     0.006 |     9607 |       --- |             --- |
+|   Others                 |     0.000 |      618 |       --- |             --- |
+| Signals                  |     0.006 |     9761 |       --- |             --- |
 | Block RAM                |     0.002 |      3.5 |       140 |            2.50 |
 | MMCM                     |     0.107 |        1 |         4 |           25.00 |
 | PLL                      |     0.117 |        1 |         4 |           25.00 |
-| I/O                      |     0.143 |       13 |       125 |           10.40 |
+| I/O                      |     0.143 |       24 |       125 |           19.20 |
 | PS7                      |     1.264 |        1 |       --- |             --- |
 | Static Power             |     0.148 |          |           |                 |
 | Total                    |     1.822 |          |           |                 |
@@ -78,7 +78,7 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     0.071 |       0.055 |      0.016 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     0.072 |       0.056 |      0.016 |       NA    | Unspecified | NA         |
 | Vccaux    |       1.800 |     0.134 |       0.119 |      0.016 |       NA    | Unspecified | NA         |
 | Vcco33    |       3.300 |     0.043 |       0.042 |      0.001 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -143,6 +143,7 @@ Table of Contents
 +----------------------------------+----------------------------------------------------------------+-----------------+
 | I                                | Camera2HDMI_i/axi_dynclk_0/U0/Inst_mmcme2_drp/I                |             2.0 |
 | axi_dynclk_0_PXL_CLK_O           | Camera2HDMI_i/axi_dynclk_0/U0/PXL_CLK_O                        |            10.0 |
+| cam_pclk                         | cam_pclk                                                       |            41.7 |
 | clk_fpga_0                       | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK_unbuffered[0] |            10.0 |
 | clk_fpga_1                       | Camera2HDMI_i/processing_system7_0/inst/FCLK_CLK1              |            10.0 |
 | clk_out1_Camera2HDMI_clk_wiz_0_0 | Camera2HDMI_i/clk_wiz_0/inst/clk_out1_Camera2HDMI_clk_wiz_0_0  |            20.0 |
@@ -161,11 +162,11 @@ Table of Contents
 +--------------------------+-----------+
 | Name                     | Power (W) |
 +--------------------------+-----------+
-| Camera2HDMI_wrapper      |     1.673 |
+| Camera2HDMI_wrapper      |     1.674 |
 |   Camera2HDMI_i          |     1.663 |
 |     axi_dynclk_0         |     0.109 |
 |       U0                 |     0.109 |
-|     axi_interconnect_0   |     0.002 |
+|     axi_interconnect_0   |     0.003 |
 |       s00_couplers       |     0.002 |
 |     axi_vdma_0           |     0.016 |
 |       U0                 |     0.016 |

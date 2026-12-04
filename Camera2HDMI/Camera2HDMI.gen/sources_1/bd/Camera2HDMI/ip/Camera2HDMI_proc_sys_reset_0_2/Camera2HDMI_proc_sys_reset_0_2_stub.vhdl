@@ -2,11 +2,11 @@
 -- Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -- --------------------------------------------------------------------------------
 -- Tool Version: Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
--- Date        : Fri Nov 27 22:28:14 2026
+-- Date        : Tue Dec  1 20:55:05 2026
 -- Host        : HL running 64-bit major release  (build 9200)
--- Command     : write_vhdl -force -mode synth_stub -rename_top Camera2HDMI_proc_sys_reset_0_2 -prefix
---               Camera2HDMI_proc_sys_reset_0_2_ Camera2HDMI_sys_reset_50MHz_0_stub.vhdl
--- Design      : Camera2HDMI_sys_reset_50MHz_0
+-- Command     : write_vhdl -force -mode synth_stub
+--               c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_proc_sys_reset_0_2/Camera2HDMI_proc_sys_reset_0_2_stub.vhdl
+-- Design      : Camera2HDMI_proc_sys_reset_0_2
 -- Purpose     : Stub declaration of top-level module interface
 -- Device      : xc7z020clg400-1
 -- --------------------------------------------------------------------------------
@@ -28,9 +28,9 @@ entity Camera2HDMI_proc_sys_reset_0_2 is
   );
 
   attribute CHECK_LICENSE_TYPE : string;
-  attribute CHECK_LICENSE_TYPE of Camera2HDMI_proc_sys_reset_0_2 : entity is "Camera2HDMI_sys_reset_50MHz_0,proc_sys_reset,{}";
+  attribute CHECK_LICENSE_TYPE of Camera2HDMI_proc_sys_reset_0_2 : entity is "Camera2HDMI_proc_sys_reset_0_2,proc_sys_reset,{}";
   attribute core_generation_info : string;
-  attribute core_generation_info of Camera2HDMI_proc_sys_reset_0_2 : entity is "Camera2HDMI_sys_reset_50MHz_0,proc_sys_reset,{x_ipProduct=Vivado 2026.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=proc_sys_reset,x_ipVersion=5.0,x_ipCoreRevision=18,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynq,C_EXT_RST_WIDTH=4,C_AUX_RST_WIDTH=4,C_EXT_RESET_HIGH=0,C_AUX_RESET_HIGH=0,C_NUM_BUS_RST=1,C_NUM_PERP_RST=1,C_NUM_INTERCONNECT_ARESETN=1,C_NUM_PERP_ARESETN=1}";
+  attribute core_generation_info of Camera2HDMI_proc_sys_reset_0_2 : entity is "Camera2HDMI_proc_sys_reset_0_2,proc_sys_reset,{x_ipProduct=Vivado 2026.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=proc_sys_reset,x_ipVersion=5.0,x_ipCoreRevision=18,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynq,C_EXT_RST_WIDTH=4,C_AUX_RST_WIDTH=4,C_EXT_RESET_HIGH=0,C_AUX_RESET_HIGH=0,C_NUM_BUS_RST=1,C_NUM_PERP_RST=1,C_NUM_INTERCONNECT_ARESETN=1,C_NUM_PERP_ARESETN=1}";
   attribute downgradeipidentifiedwarnings : string;
   attribute downgradeipidentifiedwarnings of Camera2HDMI_proc_sys_reset_0_2 : entity is "yes";
 end Camera2HDMI_proc_sys_reset_0_2;
@@ -45,7 +45,7 @@ architecture stub of Camera2HDMI_proc_sys_reset_0_2 is
   attribute x_interface_mode : string;
   attribute x_interface_mode of slowest_sync_clk : signal is "slave clock";
   attribute x_interface_parameter : string;
-  attribute x_interface_parameter of slowest_sync_clk : signal is "XIL_INTERFACENAME clock, ASSOCIATED_RESET mb_reset:bus_struct_reset:interconnect_aresetn:peripheral_aresetn:peripheral_reset, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Camera2HDMI_axi_dynclk_0_0_PXL_CLK_O, INSERT_VIP 0";
+  attribute x_interface_parameter of slowest_sync_clk : signal is "XIL_INTERFACENAME clock, ASSOCIATED_RESET mb_reset:bus_struct_reset:interconnect_aresetn:peripheral_aresetn:peripheral_reset, FREQ_HZ 1e+08, FREQ_TOLERANCE_HZ 0, PHASE 0.0, CLK_DOMAIN Camera2HDMI_processing_system7_0_1_FCLK_CLK1, INSERT_VIP 0";
   attribute x_interface_info of ext_reset_in : signal is "xilinx.com:signal:reset:1.0 ext_reset RST";
   attribute x_interface_mode of ext_reset_in : signal is "slave ext_reset";
   attribute x_interface_parameter of ext_reset_in : signal is "XIL_INTERFACENAME ext_reset, BOARD.ASSOCIATED_PARAM RESET_BOARD_INTERFACE, POLARITY ACTIVE_LOW, INSERT_VIP 0";

@@ -2,7 +2,7 @@
 //Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-//Date        : Tue Dec  1 19:48:19 2026
+//Date        : Tue Dec  1 20:53:19 2026
 //Host        : HL running 64-bit major release  (build 9200)
 //Command     : generate_target Camera2HDMI.bd
 //Design      : Camera2HDMI
@@ -48,6 +48,10 @@ module Camera2HDMI
     TMDS_Clk_p,
     TMDS_Data_n,
     TMDS_Data_p,
+    cam_data,
+    cam_href,
+    cam_pclk,
+    cam_vsync,
     cam_xclk);
   output ClkWiz_locked;
   (* X_INTERFACE_INFO = "xilinx.com:interface:ddrx:1.0 DDR_0 ADDR" *) (* X_INTERFACE_MODE = "Master" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME DDR_0, AXI_ARBITRATION_SCHEME TDM, BURST_LENGTH 8, CAN_DEBUG false, CAS_LATENCY 11, CAS_WRITE_LATENCY 11, CS_ENABLED true, DATA_MASK_ENABLED true, DATA_WIDTH 8, MEMORY_TYPE COMPONENTS, MEM_ADDR_MAP ROW_COLUMN_BANK, SLOT Single, TIMEPERIOD_PS 1250" *) inout [14:0]DDR_0_addr;
@@ -82,6 +86,10 @@ module Camera2HDMI
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.TMDS_CLK_P CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.TMDS_CLK_P, FREQ_HZ 100000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) output TMDS_Clk_p;
   output [2:0]TMDS_Data_n;
   output [2:0]TMDS_Data_p;
+  input [7:0]cam_data;
+  input cam_href;
+  input cam_pclk;
+  input cam_vsync;
   (* X_INTERFACE_INFO = "xilinx.com:signal:clock:1.0 CLK.CAM_XCLK CLK" *) (* X_INTERFACE_PARAMETER = "XIL_INTERFACENAME CLK.CAM_XCLK, CLK_DOMAIN Camera2HDMI_processing_system7_0_1_FCLK_CLK0, FREQ_HZ 24000000, FREQ_TOLERANCE_HZ 0, INSERT_VIP 0, PHASE 0.0" *) output cam_xclk;
 
   wire ClkWiz_locked;
@@ -113,6 +121,11 @@ module Camera2HDMI
   wire IIC_0_0_sda_i;
   wire IIC_0_0_sda_o;
   wire IIC_0_0_sda_t;
+  wire [31:0]OV7670ToVideoStream_0_axi_TDATA;
+  wire OV7670ToVideoStream_0_axi_TLAST;
+  wire OV7670ToVideoStream_0_axi_TUSER;
+  wire OV7670ToVideoStream_0_axi_TVALID;
+  wire OV7670ToVideoStream_0_axi_aclk;
   wire TMDS_Clk_n;
   wire TMDS_Clk_p;
   wire [2:0]TMDS_Data_n;
@@ -244,6 +257,10 @@ module Camera2HDMI
   wire axis_subset_converter_0_M_AXIS_TREADY;
   wire [0:0]axis_subset_converter_0_M_AXIS_TUSER;
   wire axis_subset_converter_0_M_AXIS_TVALID;
+  wire [7:0]cam_data;
+  wire cam_href;
+  wire cam_pclk;
+  wire cam_vsync;
   wire cam_xclk;
   wire clk_wiz_0_clk_out1;
   wire processing_system7_0_FCLK_CLK0;
@@ -302,6 +319,16 @@ module Camera2HDMI
   wire v_tc_0_vtiming_out_VBLANK;
   wire v_tc_0_vtiming_out_VSYNC;
 
+  Camera2HDMI_OV7670ToVideoStream_0_0 OV7670ToVideoStream_0
+       (.axi_aclk(OV7670ToVideoStream_0_axi_aclk),
+        .axi_tdata(OV7670ToVideoStream_0_axi_TDATA),
+        .axi_tlast(OV7670ToVideoStream_0_axi_TLAST),
+        .axi_tuser(OV7670ToVideoStream_0_axi_TUSER),
+        .axi_tvalid(OV7670ToVideoStream_0_axi_TVALID),
+        .cam_data(cam_data),
+        .cam_href(cam_href),
+        .cam_pclk(cam_pclk),
+        .cam_vsync(cam_vsync));
   Camera2HDMI_axi_dynclk_0_0 axi_dynclk_0
        (.LOCKED_O(DynamicCLk_locked),
         .PXL_CLK_5X_O(axi_dynclk_0_PXL_CLK_5X_O),
@@ -560,12 +587,12 @@ module Camera2HDMI
         .s_axi_lite_wdata(axi_interconnect_0_M01_AXI_WDATA),
         .s_axi_lite_wready(axi_interconnect_0_M01_AXI_WREADY),
         .s_axi_lite_wvalid(axi_interconnect_0_M01_AXI_WVALID),
-        .s_axis_s2mm_aclk(cam_xclk),
-        .s_axis_s2mm_tdata({1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0,1'b0}),
+        .s_axis_s2mm_aclk(OV7670ToVideoStream_0_axi_aclk),
+        .s_axis_s2mm_tdata(OV7670ToVideoStream_0_axi_TDATA),
         .s_axis_s2mm_tkeep({1'b1,1'b1,1'b1,1'b1}),
-        .s_axis_s2mm_tlast(1'b0),
-        .s_axis_s2mm_tuser(1'b0),
-        .s_axis_s2mm_tvalid(1'b0));
+        .s_axis_s2mm_tlast(OV7670ToVideoStream_0_axi_TLAST),
+        .s_axis_s2mm_tuser(OV7670ToVideoStream_0_axi_TUSER),
+        .s_axis_s2mm_tvalid(OV7670ToVideoStream_0_axi_TVALID));
   Camera2HDMI_axis_subset_converter_0_0 axis_subset_converter_0
        (.aclk(axi_dynclk_0_PXL_CLK_O),
         .aresetn(sys_reset_DynamicCLK_interconnect_aresetn),
