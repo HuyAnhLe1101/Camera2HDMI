@@ -56,11 +56,7 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "Camera2HDMI_clk_wiz_0_0_synth_1" START { ROLLUP_AUTO }
-set_param checkpoint.writeSynthRtdsInDcp 1
 set_param general.usePosixSpawnForFork 1
-set_param chipscope.maxJobs 4
-set_msg_config -id {Synth 8-256} -limit 10000
-set_msg_config -id {Synth 8-638} -limit 10000
 set_param project.vivado.isBlockSynthRun true
 set_msg_config -msgmgr_mode ooc_run
 OPTRACE "Creating in-memory project" START { }
@@ -85,8 +81,8 @@ OPTRACE "Adding files" START { }
 read_ip -quiet C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.srcs/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0.xci
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_board.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0.xdc]
-set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_ooc.xdc]
 set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_late.xdc]
+set_property used_in_implementation false [get_files -all c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_ooc.xdc]
 
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being

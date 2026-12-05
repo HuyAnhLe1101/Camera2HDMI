@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date         : Fri Nov 27 22:28:45 2026
+| Date         : Fri Dec  4 22:53:29 2026
 | Host         : HL running 64-bit major release  (build 9200)
 | Command      : report_utilization -file Camera2HDMI_v_tc_0_0_utilization_synth.rpt -pb Camera2HDMI_v_tc_0_0_utilization_synth.pb
 | Design       : Camera2HDMI_v_tc_0_0
@@ -63,8 +63,8 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 | 0     |          Yes |           - |            - |
 | 0     |          Yes |           - |          Set |
 | 0     |          Yes |           - |        Reset |
-| 286   |          Yes |         Set |            - |
-| 3006  |          Yes |       Reset |            - |
+| 202   |          Yes |         Set |            - |
+| 3090  |          Yes |       Reset |            - |
 +-------+--------------+-------------+--------------+
 
 
@@ -153,10 +153,10 @@ Warning! For any ECO changes, please run place_design if there are unplaced inst
 +----------+------+---------------------+
 | Ref Name | Used | Functional Category |
 +----------+------+---------------------+
-| FDRE     | 3006 |        Flop & Latch |
+| FDRE     | 3090 |        Flop & Latch |
 | LUT3     |  591 |                 LUT |
 | LUT6     |  428 |                 LUT |
-| FDSE     |  286 |        Flop & Latch |
+| FDSE     |  202 |        Flop & Latch |
 | MUXF7    |  160 |               MuxFx |
 | LUT5     |  139 |                 LUT |
 | LUT4     |   89 |                 LUT |

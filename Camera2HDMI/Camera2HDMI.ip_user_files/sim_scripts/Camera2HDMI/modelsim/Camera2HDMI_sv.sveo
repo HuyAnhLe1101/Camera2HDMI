@@ -100,10 +100,7 @@ Camera2HDMI_sv your_instance_name (
   .cam_xclk(cam_xclk), // output wire cam_xclk
   .DynamicCLk_locked(DynamicCLk_locked), // output wire DynamicCLk_locked
   .ClkWiz_locked(ClkWiz_locked), // output wire ClkWiz_locked
-  .cam_pclk(cam_pclk), // input wire cam_pclk
-  .cam_href(cam_href), // input wire cam_href
-  .cam_vsync(cam_vsync), // input wire cam_vsync
-  .cam_data(cam_data) // input wire [7:0] cam_data
+  .Vidout_locked(Vidout_locked) // output wire Vidout_locked
 );
 // INST_TAG_END ------  End cut for WRAPPER INSTANTIATION Template  ------
 

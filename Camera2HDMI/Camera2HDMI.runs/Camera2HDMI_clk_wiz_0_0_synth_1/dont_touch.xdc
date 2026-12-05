@@ -12,11 +12,11 @@ set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 # XDC: The top module name and the constraint reference have the same name: 'Camera2HDMI_clk_wiz_0_0'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 
-# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_ooc.xdc
+# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_late.xdc
 # XDC: The top module name and the constraint reference have the same name: 'Camera2HDMI_clk_wiz_0_0'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 
-# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_late.xdc
+# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_ooc.xdc
 # XDC: The top module name and the constraint reference have the same name: 'Camera2HDMI_clk_wiz_0_0'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 
@@ -31,10 +31,10 @@ set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 # XDC: The top module name and the constraint reference have the same name: 'Camera2HDMI_clk_wiz_0_0'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 
-# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_ooc.xdc
+# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_late.xdc
 # XDC: The top module name and the constraint reference have the same name: 'Camera2HDMI_clk_wiz_0_0'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet
 
-# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_late.xdc
+# XDC: c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_clk_wiz_0_0/Camera2HDMI_clk_wiz_0_0_ooc.xdc
 # XDC: The top module name and the constraint reference have the same name: 'Camera2HDMI_clk_wiz_0_0'. Do not add the DONT_TOUCH constraint.
 #dup# set_property KEEP_HIERARCHY SOFT [get_cells inst -quiet] -quiet

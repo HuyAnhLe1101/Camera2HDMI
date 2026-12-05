@@ -2,7 +2,7 @@
 //Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 //--------------------------------------------------------------------------------
 //Tool Version: Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-//Date        : Tue Dec  1 20:53:19 2026
+//Date        : Fri Dec  4 22:52:08 2026
 //Host        : HL running 64-bit major release  (build 9200)
 //Command     : generate_target Camera2HDMI_wrapper.bd
 //Design      : Camera2HDMI_wrapper
@@ -40,10 +40,7 @@ module Camera2HDMI_wrapper
     TMDS_Clk_p,
     TMDS_Data_n,
     TMDS_Data_p,
-    cam_data,
-    cam_href,
-    cam_pclk,
-    cam_vsync,
+    Vidout_locked,
     cam_xclk);
   output ClkWiz_locked;
   inout [14:0]DDR_0_addr;
@@ -74,10 +71,7 @@ module Camera2HDMI_wrapper
   output TMDS_Clk_p;
   output [2:0]TMDS_Data_n;
   output [2:0]TMDS_Data_p;
-  input [7:0]cam_data;
-  input cam_href;
-  input cam_pclk;
-  input cam_vsync;
+  output Vidout_locked;
   output cam_xclk;
 
   wire ClkWiz_locked;
@@ -115,10 +109,7 @@ module Camera2HDMI_wrapper
   wire TMDS_Clk_p;
   wire [2:0]TMDS_Data_n;
   wire [2:0]TMDS_Data_p;
-  wire [7:0]cam_data;
-  wire cam_href;
-  wire cam_pclk;
-  wire cam_vsync;
+  wire Vidout_locked;
   wire cam_xclk;
 
   Camera2HDMI Camera2HDMI_i
@@ -155,10 +146,7 @@ module Camera2HDMI_wrapper
         .TMDS_Clk_p(TMDS_Clk_p),
         .TMDS_Data_n(TMDS_Data_n),
         .TMDS_Data_p(TMDS_Data_p),
-        .cam_data(cam_data),
-        .cam_href(cam_href),
-        .cam_pclk(cam_pclk),
-        .cam_vsync(cam_vsync),
+        .Vidout_locked(Vidout_locked),
         .cam_xclk(cam_xclk));
   IOBUF IIC_0_0_scl_iobuf
        (.I(IIC_0_0_scl_o),

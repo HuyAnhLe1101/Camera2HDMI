@@ -3,22 +3,22 @@
 # SW Build 6713330 on Sat Nov 07 01:26:36 MST 2026
 # IP Build 6713107 on Fri Nov 06 12:30:50 MST 2026
 # SharedData Build 6713030 on Mon Nov 09 13:08:47 MST 2026
-# Start of session at: Fri Nov 27 22:28:00 2026
-# Process ID         : 26092
+# Start of session at: Fri Dec  4 22:52:41 2026
+# Process ID         : 28372
 # Current directory  : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_tc_0_0_synth_1
 # Command line       : vivado.exe -log Camera2HDMI_v_tc_0_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source Camera2HDMI_v_tc_0_0.tcl
 # Log file           : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_tc_0_0_synth_1/Camera2HDMI_v_tc_0_0.vds
 # Journal file       : C:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.runs/Camera2HDMI_v_tc_0_0_synth_1\vivado.jou
 # Running On         : HL
 # Platform           : Windows 11
-# Operating System   : 26200
+# Operating System   : 26300
 # Processor Detail   : Intel(R) Core(TM) Ultra 9 285H
 # CPU Frequency      : 3686 MHz
 # CPU Physical cores : 16
 # CPU Logical cores  : 16
 # Host memory        : 33752 MB
-# Swap memory        : 7530 MB
-# Total Virtual      : 41283 MB
-# Available Virtual  : 2610 MB
+# Swap memory        : 5100 MB
+# Total Virtual      : 38853 MB
+# Available Virtual  : 8728 MB
 #-----------------------------------------------------------
 source Camera2HDMI_v_tc_0_0.tcl -notrace

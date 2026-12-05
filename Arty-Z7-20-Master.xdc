@@ -22,7 +22,7 @@
 ## LEDs
 set_property -dict { PACKAGE_PIN R14    IOSTANDARD LVCMOS33 } [get_ports { DynamicCLk_locked }]; #IO_L6N_T0_VREF_34 Sch=LED0
 set_property -dict { PACKAGE_PIN P14    IOSTANDARD LVCMOS33 } [get_ports { ClkWiz_locked }]; #IO_L6P_T0_34 Sch=LED1
-#set_property -dict { PACKAGE_PIN N16    IOSTANDARD LVCMOS33 } [get_ports { led[2] }]; #IO_L21N_T3_DQS_AD14N_35 Sch=LED2
+set_property -dict { PACKAGE_PIN N16    IOSTANDARD LVCMOS33 } [get_ports { Vidout_locked }]; #IO_L21N_T3_DQS_AD14N_35 Sch=LED2
 #set_property -dict { PACKAGE_PIN M14    IOSTANDARD LVCMOS33 } [get_ports { led[3] }]; #IO_L23P_T3_35 Sch=LED3
 
 ## Buttons
@@ -32,11 +32,11 @@ set_property -dict { PACKAGE_PIN P14    IOSTANDARD LVCMOS33 } [get_ports { ClkWi
 #set_property -dict { PACKAGE_PIN L19    IOSTANDARD LVCMOS33 } [get_ports { btn[3] }]; #IO_L9P_T1_DQS_AD3P_35 Sch=BTN3
 
 ## Pmod Header JA
-set_property -dict { PACKAGE_PIN Y18   IOSTANDARD LVCMOS33 } [get_ports { cam_pclk }]; #IO_L17P_T2_34 Sch=JA1_P (Pin 1)
-set_property -dict {PACKAGE_PIN Y19 IOSTANDARD LVCMOS33} [get_ports cam_href]
-set_property -dict {PACKAGE_PIN Y16 IOSTANDARD LVCMOS33} [get_ports cam_vsync]
+#set_property -dict { PACKAGE_PIN Y18   IOSTANDARD LVCMOS33 } [get_ports { cam_pclk }]; #IO_L17P_T2_34 Sch=JA1_P (Pin 1)
+#set_property -dict {PACKAGE_PIN Y19 IOSTANDARD LVCMOS33} [get_ports cam_href]
+#set_property -dict {PACKAGE_PIN Y16 IOSTANDARD LVCMOS33} [get_ports cam_vsync]
 set_property -dict {PACKAGE_PIN Y17 IOSTANDARD LVCMOS33} [get_ports cam_xclk]
-set_property -dict {PACKAGE_PIN U18 IOSTANDARD LVCMOS33} [get_ports cam_pclk]
+#set_property -dict {PACKAGE_PIN U18 IOSTANDARD LVCMOS33} [get_ports cam_pclk]
 #set_property -dict { PACKAGE_PIN U19   IOSTANDARD LVCMOS33 } [get_ports { ja_n[3] }]; #IO_L12N_T1_MRCC_34 Sch=JA3_N (Pin 8)
 set_property -dict {PACKAGE_PIN W18 IOSTANDARD LVCMOS33} [get_ports IIC_0_0_scl_io]
 set_property -dict {PACKAGE_PIN W19 IOSTANDARD LVCMOS33} [get_ports IIC_0_0_sda_io]
@@ -46,22 +46,22 @@ set_property PULLTYPE PULLUP [get_ports IIC_0_0_scl_io]
 set_property PULLTYPE PULLUP [get_ports IIC_0_0_sda_io]
 
 # Declare port constrants for camera interface
-create_clock -period 41.667 -name cam_pclk [get_ports cam_pclk]
+#create_clock -period 41.667 -name cam_pclk [get_ports cam_pclk]
 
 # OV7670: D/HREF change 0–5 ns after PCLK fall (tPDV, tPHH/tPHL)
 # expressed relative to the rising edge: T/2 + 0 … T/2 + 5
-set_input_delay -clock cam_pclk -max 25.833 [get_ports {{cam_data[*]} cam_href cam_vsync}]
-set_input_delay -clock cam_pclk -min 20.833 [get_ports {{cam_data[*]} cam_href cam_vsync}]
+#set_input_delay -clock cam_pclk -max 25.833 [get_ports {{cam_data[*]} cam_href cam_vsync}]
+#set_input_delay -clock cam_pclk -min 20.833 [get_ports {{cam_data[*]} cam_href cam_vsync}]
 
 ## Pmod Header JB
-set_property -dict {PACKAGE_PIN W14 IOSTANDARD LVCMOS33} [get_ports {cam_data[0]}]
-set_property -dict { PACKAGE_PIN Y14 IOSTANDARD LVCMOS33 } [get_ports {cam_data[1]}]; #IO_L8N_T1_34 Sch=JB1_N (Pin 2)
-set_property -dict {PACKAGE_PIN T11 IOSTANDARD LVCMOS33} [get_ports {cam_data[2]}]
-set_property -dict {PACKAGE_PIN T10 IOSTANDARD LVCMOS33} [get_ports {cam_data[3]}]
-set_property -dict {PACKAGE_PIN V16 IOSTANDARD LVCMOS33} [get_ports {cam_data[4]}]
-set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports {cam_data[5]}]
-set_property -dict {PACKAGE_PIN V12 IOSTANDARD LVCMOS33} [get_ports {cam_data[6]}]
-set_property -dict {PACKAGE_PIN W13 IOSTANDARD LVCMOS33} [get_ports {cam_data[7]}]
+#set_property -dict {PACKAGE_PIN W14 IOSTANDARD LVCMOS33} [get_ports {cam_data[0]}]
+#set_property -dict { PACKAGE_PIN Y14 IOSTANDARD LVCMOS33 } [get_ports {cam_data[1]}]; #IO_L8N_T1_34 Sch=JB1_N (Pin 2)
+#set_property -dict {PACKAGE_PIN T11 IOSTANDARD LVCMOS33} [get_ports {cam_data[2]}]
+#set_property -dict {PACKAGE_PIN T10 IOSTANDARD LVCMOS33} [get_ports {cam_data[3]}]
+#set_property -dict {PACKAGE_PIN V16 IOSTANDARD LVCMOS33} [get_ports {cam_data[4]}]
+#set_property -dict {PACKAGE_PIN W16 IOSTANDARD LVCMOS33} [get_ports {cam_data[5]}]
+#set_property -dict {PACKAGE_PIN V12 IOSTANDARD LVCMOS33} [get_ports {cam_data[6]}]
+#set_property -dict {PACKAGE_PIN W13 IOSTANDARD LVCMOS33} [get_ports {cam_data[7]}]
 
 ## Audio Out
 #set_property -dict { PACKAGE_PIN R18   IOSTANDARD LVCMOS33 } [get_ports { aud_pwm }]; #IO_L20N_T3_34 Sch=AUD_PWM

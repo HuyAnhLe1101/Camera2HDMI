@@ -2,7 +2,7 @@
   "schema": "xilinx.com:schema:json_instance:1.0",
   "ip_inst": {
     "xci_name": "Camera2HDMI_proc_sys_reset_0_2",
-    "cell_name": "sys_reset_150MHz",
+    "cell_name": "sys_reset_100MHz",
     "component_reference": "xilinx.com:ip:proc_sys_reset:5.0",
     "ip_revision": "18",
     "gen_directory": "../../../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_proc_sys_reset_0_2",
@@ -193,5 +193,5 @@
       }
     }
   },
-  "checksum": "ea9edda1"
+  "checksum": "6fafbe3e"
 }

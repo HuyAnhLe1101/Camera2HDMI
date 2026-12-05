@@ -24,6 +24,7 @@ vlib questa_lib/msim/axis_register_slice_v1_1_36
 vlib questa_lib/msim/axis_subset_converter_v1_1_38
 vlib questa_lib/msim/axi_vip_v1_1_24
 vlib questa_lib/msim/processing_system7_vip_v1_0_26
+vlib questa_lib/msim/xlconstant_v1_1_12
 
 vmap xilinx_vip questa_lib/msim/xilinx_vip
 vmap xpm questa_lib/msim/xpm
@@ -48,6 +49,7 @@ vmap axis_register_slice_v1_1_36 questa_lib/msim/axis_register_slice_v1_1_36
 vmap axis_subset_converter_v1_1_38 questa_lib/msim/axis_subset_converter_v1_1_38
 vmap axi_vip_v1_1_24 questa_lib/msim/axi_vip_v1_1_24
 vmap processing_system7_vip_v1_0_26 questa_lib/msim/processing_system7_vip_v1_0_26
+vmap xlconstant_v1_1_12 questa_lib/msim/xlconstant_v1_1_12
 
 vlog -work xilinx_vip  -incr -mfcu  -sv -L axi_vip_v1_1_24 -L processing_system7_vip_v1_0_26 -L xilinx_vip "+incdir+C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/include" \
 "C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/hdl/axi4stream_vip_axi4streampc.sv" \
@@ -196,10 +198,11 @@ vlog -work xil_defaultlib  -incr -mfcu  "+incdir+../../../../Camera2HDMI.gen/sou
 "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_processing_system7_0_1/sim/Camera2HDMI_processing_system7_0_1.v" \
 "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/sim/rtl/Camera2HDMI.v" \
 
-vlog -work xil_defaultlib  -incr -mfcu  -sv -L axi_vip_v1_1_24 -L processing_system7_vip_v1_0_26 -L xilinx_vip "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/4ee0/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ec67/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/c730/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/7629" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/434f/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ac2f/hdl" "+incdir+../../../../../../../../AMDDesignTools/2026.2/Vivado/data/rsb/busdef" "+incdir+C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/include" \
-"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_OV7670ToVideoStream_0_0/sim/Camera2HDMI_OV7670ToVideoStream_0_0.sv" \
+vlog -work xlconstant_v1_1_12  -incr -mfcu  "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/4ee0/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ec67/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/c730/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/7629" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/434f/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ac2f/hdl" "+incdir+../../../../../../../../AMDDesignTools/2026.2/Vivado/data/rsb/busdef" "+incdir+C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/include" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/713c/hdl/xlconstant_v1_1_rfs.v" \
 
 vlog -work xil_defaultlib  -incr -mfcu  "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/4ee0/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ec67/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/c730/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/7629" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/434f/hdl" "+incdir+../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ipshared/ac2f/hdl" "+incdir+../../../../../../../../AMDDesignTools/2026.2/Vivado/data/rsb/busdef" "+incdir+C:/AMDDesignTools/2026.2/Vivado/data/xilinx_vip/include" \
+"../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_xlconstant_0_0/sim/Camera2HDMI_xlconstant_0_0.v" \
 "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0/sim/Camera2HDMI_axi_interconnect_0_imp_s00_data_fifo_0.v" \
 "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_axi_interconnect_0_imp_auto_pc_0/sim/Camera2HDMI_axi_interconnect_0_imp_auto_pc_0.v" \
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z020clg400-1" LaunchTime="1796177326">
+<GenRun Id="synth_1" LaunchPart="xc7z020clg400-1" LaunchTime="1796442942">
   <File Type="PA-TCL" Name="Camera2HDMI_wrapper.tcl"/>
   <File Type="REPORTS-TCL" Name="Camera2HDMI_wrapper_reports.tcl"/>
   <File Type="RDS-RDS" Name="Camera2HDMI_wrapper.vds"/>
@@ -11,13 +11,6 @@
   <File Type="VDS-TIMING-PB" Name="Camera2HDMI_wrapper_timing_summary_synth.pb"/>
   <FileSet Name="sources" Type="DesignSrcs" RelSrcDir="$PSRCDIR/sources_1" RelGenDir="$PGENDIR/sources_1">
     <Filter Type="Srcs"/>
-    <File Path="$PSRCDIR/sources_1/new/OV7670ToVideoStream.sv">
-      <FileInfo>
-        <Attr Name="UsedIn" Val="synthesis"/>
-        <Attr Name="UsedIn" Val="implementation"/>
-        <Attr Name="UsedIn" Val="simulation"/>
-      </FileInfo>
-    </File>
     <File Path="$PSRCDIR/sources_1/bd/Camera2HDMI/Camera2HDMI.bd">
       <FileInfo>
         <Attr Name="UsedIn" Val="synthesis"/>
@@ -27,6 +20,14 @@
     </File>
     <File Path="$PGENDIR/sources_1/bd/Camera2HDMI/hdl/Camera2HDMI_wrapper.v">
       <FileInfo>
+        <Attr Name="UsedIn" Val="synthesis"/>
+        <Attr Name="UsedIn" Val="implementation"/>
+        <Attr Name="UsedIn" Val="simulation"/>
+      </FileInfo>
+    </File>
+    <File Path="$PSRCDIR/sources_1/new/OV7670ToVideoStream.sv">
+      <FileInfo>
+        <Attr Name="AutoDisabled" Val="1"/>
         <Attr Name="UsedIn" Val="synthesis"/>
         <Attr Name="UsedIn" Val="implementation"/>
         <Attr Name="UsedIn" Val="simulation"/>
@@ -73,7 +74,6 @@
   <BlockFileSet Type="BlockSrcs" Name="Camera2HDMI_proc_sys_reset_0_1"/>
   <BlockFileSet Type="BlockSrcs" Name="Camera2HDMI_processing_system7_0_1"/>
   <BlockFileSet Type="BlockSrcs" Name="Camera2HDMI_sys_reset_50MHz_0"/>
-  <BlockFileSet Type="BlockSrcs" Name="Camera2HDMI_OV7670ToVideoStream_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Camera2HDMI_axis_subset_converter_0_0"/>
   <BlockFileSet Type="BlockSrcs" Name="Camera2HDMI_proc_sys_reset_0_2"/>
 </GenRun>
