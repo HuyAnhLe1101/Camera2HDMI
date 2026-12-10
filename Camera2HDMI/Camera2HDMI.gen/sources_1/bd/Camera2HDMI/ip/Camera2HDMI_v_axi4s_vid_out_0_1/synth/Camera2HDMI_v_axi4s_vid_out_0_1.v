@@ -52,7 +52,7 @@
 
 (* X_CORE_INFO = "v_axi4s_vid_out_v4_0_22,Vivado 2026.2" *)
 (* CHECK_LICENSE_TYPE = "Camera2HDMI_v_axi4s_vid_out_0_1,v_axi4s_vid_out_v4_0_22,{}" *)
-(* CORE_GENERATION_INFO = "Camera2HDMI_v_axi4s_vid_out_0_1,v_axi4s_vid_out_v4_0_22,{x_ipProduct=Vivado 2026.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=v_axi4s_vid_out,x_ipVersion=4.0,x_ipCoreRevision=22,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynq,C_PIXELS_PER_CLOCK=1,C_COMPONENTS_PER_PIXEL=3,C_S_AXIS_COMPONENT_WIDTH=8,C_NATIVE_COMPONENT_WIDTH=8,C_NATIVE_DATA_WIDTH=24,C_S_AXIS_TDATA_WIDTH=24,C_HAS_ASYNC_CLK=0,C_ADDR_WIDTH=10,C_VTG_MASTER_SLAVE=0,C_HYSTERESIS_LEVEL=12,C_SYNC_LOCK_THRESHOLD=4,C_INCLUDE_PIXE\
+(* CORE_GENERATION_INFO = "Camera2HDMI_v_axi4s_vid_out_0_1,v_axi4s_vid_out_v4_0_22,{x_ipProduct=Vivado 2026.2,x_ipVendor=xilinx.com,x_ipLibrary=ip,x_ipName=v_axi4s_vid_out,x_ipVersion=4.0,x_ipCoreRevision=22,x_ipLanguage=VERILOG,x_ipSimLanguage=MIXED,C_FAMILY=zynq,C_PIXELS_PER_CLOCK=1,C_COMPONENTS_PER_PIXEL=3,C_S_AXIS_COMPONENT_WIDTH=8,C_NATIVE_COMPONENT_WIDTH=8,C_NATIVE_DATA_WIDTH=24,C_S_AXIS_TDATA_WIDTH=24,C_HAS_ASYNC_CLK=0,C_ADDR_WIDTH=10,C_VTG_MASTER_SLAVE=1,C_HYSTERESIS_LEVEL=12,C_SYNC_LOCK_THRESHOLD=4,C_INCLUDE_PIXE\
 L_REPEAT=0,C_INCLUDE_PIXEL_REMAP_420=0,C_ADDR_WIDTH_PIXEL_REMAP_420=10,C_ARBITRARY_RES_EN=0}" *)
 (* DowngradeIPIdentifiedWarnings = "yes" *)
 module Camera2HDMI_v_axi4s_vid_out_0_1 (
@@ -163,7 +163,7 @@ output wire sof_state_out;
     .C_S_AXIS_TDATA_WIDTH(24),
     .C_HAS_ASYNC_CLK(0),
     .C_ADDR_WIDTH(10),
-    .C_VTG_MASTER_SLAVE(0),
+    .C_VTG_MASTER_SLAVE(1),
     .C_HYSTERESIS_LEVEL(12),
     .C_SYNC_LOCK_THRESHOLD(4),
     .C_INCLUDE_PIXEL_REPEAT(0),

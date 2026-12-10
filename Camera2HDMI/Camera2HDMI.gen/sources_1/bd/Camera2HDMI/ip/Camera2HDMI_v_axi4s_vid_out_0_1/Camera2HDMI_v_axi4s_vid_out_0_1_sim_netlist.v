@@ -2,7 +2,7 @@
 // Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 // --------------------------------------------------------------------------------
 // Tool Version: Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-// Date        : Fri Nov 27 22:28:17 2026
+// Date        : Wed Dec  9 20:47:18 2026
 // Host        : HL running 64-bit major release  (build 9200)
 // Command     : write_verilog -force -mode funcsim
 //               c:/Learn/FPGA/Camera2HDMI/Camera2HDMI/Camera2HDMI.gen/sources_1/bd/Camera2HDMI/ip/Camera2HDMI_v_axi4s_vid_out_0_1/Camera2HDMI_v_axi4s_vid_out_0_1_sim_netlist.v
@@ -141,7 +141,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1
   (* C_SYNC_LOCK_THRESHOLD = "4" *) 
   (* C_S_AXIS_COMPONENT_WIDTH = "8" *) 
   (* C_S_AXIS_TDATA_WIDTH = "24" *) 
-  (* C_VTG_MASTER_SLAVE = "0" *) 
+  (* C_VTG_MASTER_SLAVE = "1" *) 
   (* DowngradeIPIdentifiedWarnings = "yes" *) 
   Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22 inst
        (.aclk(aclk),
@@ -197,7 +197,7 @@ endmodule
 (* C_HYSTERESIS_LEVEL = "12" *) (* C_INCLUDE_PIXEL_REMAP_420 = "0" *) (* C_INCLUDE_PIXEL_REPEAT = "0" *) 
 (* C_NATIVE_COMPONENT_WIDTH = "8" *) (* C_NATIVE_DATA_WIDTH = "24" *) (* C_PIXELS_PER_CLOCK = "1" *) 
 (* C_SYNC_LOCK_THRESHOLD = "4" *) (* C_S_AXIS_COMPONENT_WIDTH = "8" *) (* C_S_AXIS_TDATA_WIDTH = "24" *) 
-(* C_VTG_MASTER_SLAVE = "0" *) (* DowngradeIPIdentifiedWarnings = "yes" *) (* ORIG_REF_NAME = "v_axi4s_vid_out_v4_0_22" *) 
+(* C_VTG_MASTER_SLAVE = "1" *) (* DowngradeIPIdentifiedWarnings = "yes" *) (* ORIG_REF_NAME = "v_axi4s_vid_out_v4_0_22" *) 
 module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22
    (aclk,
     aclken,
@@ -293,30 +293,27 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22
   input remap_420_en;
 
   wire \<const0> ;
+  wire CDC_SINGLE_LOCKED_INST_n_1;
   wire COUPLER_INST_n_41;
-  wire COUPLER_INST_n_44;
-  wire COUPLER_INST_n_47;
-  wire FIFO_RD_EN0;
-  wire SYNC_INST_n_6;
+  wire COUPLER_INST_n_42;
+  wire COUPLER_INST_n_46;
+  wire SYNC_INST_n_5;
   wire SYNC_INST_n_7;
-  wire SYNC_INST_n_8;
   wire aclk;
   wire aclken;
   wire aresetn;
   wire fid;
   wire [23:0]fifo_data;
+  wire fifo_empty;
   wire fifo_eol;
   wire fifo_eol_dly;
   wire fifo_eol_re;
   wire fifo_fid;
-  wire fifo_pix_cnt;
   wire [10:0]fifo_read_level;
   wire fifo_sof;
-  wire [0:0]fifo_sof_cnt;
   wire fifo_sof_dly;
   wire first_sof;
   wire fivid_reset_full_frame;
-  wire in5;
   wire in_de_mux0;
   wire locked;
   wire locked_from_sync;
@@ -329,6 +326,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22
   wire s_axis_video_tuser;
   wire s_axis_video_tvalid;
   wire sof_state_out;
+  wire sof_state_out0;
   wire [25:0]\^status ;
   wire underflow;
   wire vid_active_video;
@@ -341,7 +339,6 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22
   wire vid_vblank;
   wire vid_vsync;
   wire vtg_active_video;
-  wire vtg_ce;
   wire vtg_field_id;
   wire vtg_hblank;
   wire vtg_hsync;
@@ -385,41 +382,43 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22
   assign vid_field_id_arb = \<const0> ;
   assign vid_hsync_arb[0] = \<const0> ;
   assign vid_vsync_arb[0] = \<const0> ;
+  assign vtg_ce = vid_io_out_ce;
   Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_cdc_single CDC_SINGLE_LOCKED_INST
        (.aclk(aclk),
+        .aresetn(aresetn),
         .dest_out(locked_from_sync),
+        .first_sof(first_sof),
+        .locked_from_sync_dly(locked_from_sync_dly),
+        .locked_from_sync_dly_reg(CDC_SINGLE_LOCKED_INST_n_1),
+        .sof_state_out0(sof_state_out0),
         .src_in(locked));
   Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_cdc_single_0 CDC_SINGLE_REMAP_UNDERFLOW_INST
        (.aclk(aclk));
   Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_coupler COUPLER_INST
-       (.D(COUPLER_INST_n_41),
-        .E(rd_en_i),
-        .FIFO_RD_EN0(FIFO_RD_EN0),
-        .Q({SYNC_INST_n_6,SYNC_INST_n_7,SYNC_INST_n_8}),
+       (.E(rd_en_i),
+        .\FSM_sequential_state[0]_i_5 (SYNC_INST_n_7),
+        .\FSM_sequential_state_reg[0] (SYNC_INST_n_5),
         .SR(vid_reset),
         .aclk(aclk),
         .aclken(aclken),
         .aresetn(aresetn),
-        .aresetn_0(COUPLER_INST_n_44),
-        .dest_out(locked_from_sync),
         .din({fid,s_axis_video_tuser,s_axis_video_tlast,s_axis_video_tdata}),
         .dout({fifo_fid,fifo_sof,fifo_eol,fifo_data}),
+        .empty(fifo_empty),
         .fifo_eol_dly(fifo_eol_dly),
         .fifo_eol_re(fifo_eol_re),
-        .fifo_pix_cnt(fifo_pix_cnt),
         .fifo_read_level(fifo_read_level),
         .fifo_sof_dly(fifo_sof_dly),
         .first_sof(first_sof),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (COUPLER_INST_n_47),
-        .\gen_wr_a.gen_word_narrow.mem_reg (fifo_sof_cnt),
-        .in5(in5),
-        .locked_from_sync_dly(locked_from_sync_dly),
+        .\gen_wr_a.gen_word_narrow.mem_reg (COUPLER_INST_n_42),
+        .\grdc.rd_data_count_i_reg[8] (COUPLER_INST_n_41),
         .overflow(overflow),
         .s_axis_video_tready(s_axis_video_tready),
         .s_axis_video_tvalid(s_axis_video_tvalid),
+        .s_axis_video_tvalid_0(COUPLER_INST_n_46),
         .sof_state_out(sof_state_out),
-        .underflow(underflow),
-        .vid_io_out_ce(vid_io_out_ce));
+        .sof_state_out0(sof_state_out0),
+        .underflow(underflow));
   Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_formatter FORMATTER_INST
        (.D(fifo_data),
         .E(rd_en_i),
@@ -445,33 +444,32 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22
   GND GND
        (.G(\<const0> ));
   Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync SYNC_INST
-       (.D(COUPLER_INST_n_41),
-        .E(rd_en_i),
-        .FIFO_RD_EN0(FIFO_RD_EN0),
-        .Q({SYNC_INST_n_6,SYNC_INST_n_7,SYNC_INST_n_8}),
+       (.E(rd_en_i),
+        .\FSM_sequential_state_reg[0]_0 (COUPLER_INST_n_41),
+        .\FSM_sequential_state_reg[1]_0 (SYNC_INST_n_5),
+        .\FSM_sequential_state_reg[2]_0 (SYNC_INST_n_7),
+        .\FSM_sequential_state_reg[3]_0 (COUPLER_INST_n_42),
         .SR(vid_reset),
         .aclk(aclk),
         .aresetn(aresetn),
         .aresetn_0(in_de_mux0),
         .dout({fifo_fid,fifo_sof,fifo_eol}),
-        .\fifo_eol_cnt_dly_reg[12]_0 (fifo_sof_cnt),
+        .empty(fifo_empty),
         .fifo_eol_dly(fifo_eol_dly),
         .fifo_eol_re(fifo_eol_re),
-        .fifo_pix_cnt(fifo_pix_cnt),
+        .fifo_read_level(fifo_read_level[4]),
         .fifo_sof_dly(fifo_sof_dly),
         .fivid_reset_full_frame(fivid_reset_full_frame),
-        .in5(in5),
         .src_in(locked),
         .status({\^status [25:16],\^status [14:0]}),
         .vid_io_out_ce(vid_io_out_ce),
         .vtg_active_video(vtg_active_video),
-        .vtg_ce(vtg_ce),
         .vtg_field_id(vtg_field_id),
         .vtg_vsync(vtg_vsync));
   FDRE first_sof_reg
        (.C(aclk),
         .CE(1'b1),
-        .D(COUPLER_INST_n_44),
+        .D(CDC_SINGLE_LOCKED_INST_n_1),
         .Q(first_sof),
         .R(1'b0));
   FDRE locked_from_sync_dly_reg
@@ -483,7 +481,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22
   FDRE sof_state_out_reg
        (.C(aclk),
         .CE(1'b1),
-        .D(COUPLER_INST_n_47),
+        .D(COUPLER_INST_n_46),
         .Q(sof_state_out),
         .R(vid_reset));
 endmodule
@@ -491,16 +489,40 @@ endmodule
 (* ORIG_REF_NAME = "v_axi4s_vid_out_v4_0_22_cdc_single" *) 
 module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_cdc_single
    (dest_out,
+    locked_from_sync_dly_reg,
     src_in,
-    aclk);
+    aclk,
+    locked_from_sync_dly,
+    sof_state_out0,
+    first_sof,
+    aresetn);
   output dest_out;
+  output locked_from_sync_dly_reg;
   input src_in;
   input aclk;
+  input locked_from_sync_dly;
+  input sof_state_out0;
+  input first_sof;
+  input aresetn;
 
   wire aclk;
+  wire aresetn;
   wire dest_out;
+  wire first_sof;
+  wire locked_from_sync_dly;
+  wire locked_from_sync_dly_reg;
+  wire sof_state_out0;
   wire src_in;
 
+  LUT5 #(
+    .INIT(32'hDDD00000)) 
+    first_sof_i_1
+       (.I0(locked_from_sync_dly),
+        .I1(dest_out),
+        .I2(sof_state_out0),
+        .I3(first_sof),
+        .I4(aresetn),
+        .O(locked_from_sync_dly_reg));
   (* DEST_SYNC_FF = "4" *) 
   (* INIT_SYNC_FF = "0" *) 
   (* SIM_ASSERT_CHK = "0" *) 
@@ -541,213 +563,183 @@ endmodule
 module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_coupler
    (overflow,
     dout,
+    empty,
     fifo_read_level,
     underflow,
-    fifo_pix_cnt,
-    D,
-    in5,
+    \grdc.rd_data_count_i_reg[8] ,
     \gen_wr_a.gen_word_narrow.mem_reg ,
-    aresetn_0,
+    sof_state_out0,
     s_axis_video_tready,
     fifo_eol_re,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
+    s_axis_video_tvalid_0,
     SR,
     aclk,
     din,
     E,
-    vid_io_out_ce,
-    FIFO_RD_EN0,
-    Q,
+    \FSM_sequential_state_reg[0] ,
     fifo_sof_dly,
+    \FSM_sequential_state[0]_i_5 ,
     aresetn,
-    first_sof,
-    locked_from_sync_dly,
-    dest_out,
     s_axis_video_tvalid,
+    first_sof,
     aclken,
     fifo_eol_dly,
     sof_state_out);
   output overflow;
   output [26:0]dout;
+  output empty;
   output [10:0]fifo_read_level;
   output underflow;
-  output fifo_pix_cnt;
-  output [0:0]D;
-  output in5;
-  output [0:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  output aresetn_0;
+  output \grdc.rd_data_count_i_reg[8] ;
+  output \gen_wr_a.gen_word_narrow.mem_reg ;
+  output sof_state_out0;
   output s_axis_video_tready;
   output fifo_eol_re;
-  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
+  output s_axis_video_tvalid_0;
   input [0:0]SR;
   input aclk;
   input [26:0]din;
   input [0:0]E;
-  input vid_io_out_ce;
-  input FIFO_RD_EN0;
-  input [2:0]Q;
+  input \FSM_sequential_state_reg[0] ;
   input fifo_sof_dly;
+  input \FSM_sequential_state[0]_i_5 ;
   input aresetn;
-  input first_sof;
-  input locked_from_sync_dly;
-  input dest_out;
   input s_axis_video_tvalid;
+  input first_sof;
   input aclken;
   input fifo_eol_dly;
   input sof_state_out;
 
-  wire [0:0]D;
   wire [0:0]E;
-  wire FIFO_RD_EN0;
-  wire [2:0]Q;
+  wire \FSM_sequential_state[0]_i_5 ;
+  wire \FSM_sequential_state_reg[0] ;
   wire [0:0]SR;
   wire aclk;
   wire aclken;
   wire aresetn;
-  wire aresetn_0;
-  wire dest_out;
   wire [26:0]din;
   wire [26:0]dout;
+  wire empty;
   wire fifo_eol_dly;
   wire fifo_eol_re;
-  wire fifo_pix_cnt;
   wire [10:0]fifo_read_level;
   wire fifo_sof_dly;
   wire first_sof;
-  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  wire [0:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  wire in5;
-  wire locked_from_sync_dly;
+  wire \gen_wr_a.gen_word_narrow.mem_reg ;
+  wire \grdc.rd_data_count_i_reg[8] ;
   wire overflow;
   wire s_axis_video_tready;
   wire s_axis_video_tvalid;
+  wire s_axis_video_tvalid_0;
   wire sof_state_out;
+  wire sof_state_out0;
   wire underflow;
-  wire vid_io_out_ce;
 
   Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_fifo_sync \generate_sync_fifo.FIFO_INST 
-       (.D(D),
-        .E(E),
-        .FIFO_RD_EN0(FIFO_RD_EN0),
-        .Q(Q),
+       (.E(E),
+        .\FSM_sequential_state[0]_i_5_0 (\FSM_sequential_state[0]_i_5 ),
+        .\FSM_sequential_state_reg[0] (\FSM_sequential_state_reg[0] ),
         .SR(SR),
         .aclk(aclk),
         .aclken(aclken),
         .aresetn(aresetn),
-        .aresetn_0(aresetn_0),
-        .dest_out(dest_out),
         .din(din),
         .dout(dout),
+        .empty(empty),
         .fifo_eol_dly(fifo_eol_dly),
         .fifo_eol_re(fifo_eol_re),
-        .fifo_pix_cnt(fifo_pix_cnt),
         .fifo_read_level(fifo_read_level),
         .fifo_sof_dly(fifo_sof_dly),
         .first_sof(first_sof),
-        .\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg (\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ),
         .\gen_wr_a.gen_word_narrow.mem_reg (\gen_wr_a.gen_word_narrow.mem_reg ),
-        .in5(in5),
-        .locked_from_sync_dly(locked_from_sync_dly),
+        .\grdc.rd_data_count_i_reg[8] (\grdc.rd_data_count_i_reg[8] ),
         .overflow(overflow),
         .s_axis_video_tready(s_axis_video_tready),
         .s_axis_video_tvalid(s_axis_video_tvalid),
+        .s_axis_video_tvalid_0(s_axis_video_tvalid_0),
         .sof_state_out(sof_state_out),
-        .underflow(underflow),
-        .vid_io_out_ce(vid_io_out_ce));
+        .sof_state_out0(sof_state_out0),
+        .underflow(underflow));
 endmodule
 
 (* ORIG_REF_NAME = "v_axi4s_vid_out_v4_0_22_fifo_sync" *) 
 module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_fifo_sync
    (overflow,
     dout,
+    empty,
     fifo_read_level,
     underflow,
-    fifo_pix_cnt,
-    D,
-    in5,
+    \grdc.rd_data_count_i_reg[8] ,
     \gen_wr_a.gen_word_narrow.mem_reg ,
-    aresetn_0,
+    sof_state_out0,
     s_axis_video_tready,
     fifo_eol_re,
-    \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ,
+    s_axis_video_tvalid_0,
     SR,
     aclk,
     din,
     E,
-    vid_io_out_ce,
-    FIFO_RD_EN0,
-    Q,
+    \FSM_sequential_state_reg[0] ,
     fifo_sof_dly,
+    \FSM_sequential_state[0]_i_5_0 ,
     aresetn,
-    first_sof,
-    locked_from_sync_dly,
-    dest_out,
     s_axis_video_tvalid,
+    first_sof,
     aclken,
     fifo_eol_dly,
     sof_state_out);
   output overflow;
   output [26:0]dout;
+  output empty;
   output [10:0]fifo_read_level;
   output underflow;
-  output fifo_pix_cnt;
-  output [0:0]D;
-  output in5;
-  output [0:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  output aresetn_0;
+  output \grdc.rd_data_count_i_reg[8] ;
+  output \gen_wr_a.gen_word_narrow.mem_reg ;
+  output sof_state_out0;
   output s_axis_video_tready;
   output fifo_eol_re;
-  output \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
+  output s_axis_video_tvalid_0;
   input [0:0]SR;
   input aclk;
   input [26:0]din;
   input [0:0]E;
-  input vid_io_out_ce;
-  input FIFO_RD_EN0;
-  input [2:0]Q;
+  input \FSM_sequential_state_reg[0] ;
   input fifo_sof_dly;
+  input \FSM_sequential_state[0]_i_5_0 ;
   input aresetn;
-  input first_sof;
-  input locked_from_sync_dly;
-  input dest_out;
   input s_axis_video_tvalid;
+  input first_sof;
   input aclken;
   input fifo_eol_dly;
   input sof_state_out;
 
-  wire [0:0]D;
   wire [0:0]E;
-  wire FIFO_RD_EN0;
-  wire \FSM_onehot_state[4]_i_3_n_0 ;
-  wire [2:0]Q;
+  wire \FSM_sequential_state[0]_i_13_n_0 ;
+  wire \FSM_sequential_state[0]_i_5_0 ;
+  wire \FSM_sequential_state_reg[0] ;
   wire [0:0]SR;
   wire XPM_FIFO_SYNC_INST_i_3_n_0;
   wire aclk;
   wire aclken;
   wire aresetn;
-  wire aresetn_0;
-  wire dest_out;
   wire [26:0]din;
   wire [26:0]dout;
-  wire fifo_empty;
+  wire empty;
   wire fifo_eol_dly;
   wire fifo_eol_re;
-  wire fifo_pix_cnt;
   wire [10:0]fifo_read_level;
   wire fifo_sof_dly;
   wire first_sof;
   wire full_i;
-  wire \gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ;
-  wire [0:0]\gen_wr_a.gen_word_narrow.mem_reg ;
-  wire in5;
-  wire locked_from_sync_dly;
+  wire \gen_wr_a.gen_word_narrow.mem_reg ;
+  wire \grdc.rd_data_count_i_reg[8] ;
   wire overflow;
   wire s_axis_video_tready;
   wire s_axis_video_tvalid;
+  wire s_axis_video_tvalid_0;
   wire sof_state_out;
   wire sof_state_out0;
   wire underflow;
-  wire vid_io_out_ce;
   wire wr_en_i;
   wire wr_rst_busy_i;
   wire NLW_XPM_FIFO_SYNC_INST_almost_empty_UNCONNECTED;
@@ -761,34 +753,31 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_fifo_sync
   wire NLW_XPM_FIFO_SYNC_INST_wr_ack_UNCONNECTED;
   wire [10:0]NLW_XPM_FIFO_SYNC_INST_wr_data_count_UNCONNECTED;
 
-  LUT6 #(
-    .INIT(64'h000000000F004444)) 
-    \FSM_onehot_state[4]_i_1 
-       (.I0(in5),
-        .I1(Q[1]),
-        .I2(dout[26]),
-        .I3(dout[25]),
-        .I4(Q[2]),
-        .I5(Q[0]),
-        .O(D));
   LUT5 #(
-    .INIT(32'hFFFFFFFE)) 
-    \FSM_onehot_state[4]_i_2 
-       (.I0(\FSM_onehot_state[4]_i_3_n_0 ),
-        .I1(fifo_read_level[9]),
-        .I2(fifo_read_level[10]),
-        .I3(fifo_read_level[7]),
-        .I4(fifo_read_level[8]),
-        .O(in5));
-  LUT5 #(
-    .INIT(32'hFFFFFFEA)) 
-    \FSM_onehot_state[4]_i_3 
-       (.I0(fifo_read_level[4]),
-        .I1(fifo_read_level[2]),
+    .INIT(32'hFFFFFEEE)) 
+    \FSM_sequential_state[0]_i_13 
+       (.I0(fifo_read_level[10]),
+        .I1(fifo_read_level[5]),
         .I2(fifo_read_level[3]),
-        .I3(fifo_read_level[6]),
-        .I4(fifo_read_level[5]),
-        .O(\FSM_onehot_state[4]_i_3_n_0 ));
+        .I3(fifo_read_level[2]),
+        .I4(\FSM_sequential_state[0]_i_5_0 ),
+        .O(\FSM_sequential_state[0]_i_13_n_0 ));
+  LUT6 #(
+    .INIT(64'hAAAAAAAAAAAAAAAB)) 
+    \FSM_sequential_state[0]_i_5 
+       (.I0(\FSM_sequential_state_reg[0] ),
+        .I1(\FSM_sequential_state[0]_i_13_n_0 ),
+        .I2(fifo_read_level[8]),
+        .I3(fifo_read_level[9]),
+        .I4(fifo_read_level[6]),
+        .I5(fifo_read_level[7]),
+        .O(\grdc.rd_data_count_i_reg[8] ));
+  LUT2 #(
+    .INIT(4'hB)) 
+    \FSM_sequential_state[3]_i_2 
+       (.I0(dout[25]),
+        .I1(fifo_sof_dly),
+        .O(\gen_wr_a.gen_word_narrow.mem_reg ));
   (* CASCADE_HEIGHT = "0" *) 
   (* DOUT_RESET_VALUE = "0" *) 
   (* ECC_MODE = "0" *) 
@@ -821,7 +810,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_fifo_sync
         .dbiterr(NLW_XPM_FIFO_SYNC_INST_dbiterr_UNCONNECTED),
         .din(din),
         .dout(dout),
-        .empty(fifo_empty),
+        .empty(empty),
         .full(full_i),
         .injectdbiterr(1'b0),
         .injectsbiterr(1'b0),
@@ -840,80 +829,55 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_fifo_sync
         .wr_data_count(NLW_XPM_FIFO_SYNC_INST_wr_data_count_UNCONNECTED[10:0]),
         .wr_en(wr_en_i),
         .wr_rst_busy(wr_rst_busy_i));
-  LUT6 #(
-    .INIT(64'h0800080008000000)) 
+  LUT4 #(
+    .INIT(16'hA800)) 
     XPM_FIFO_SYNC_INST_i_2
-       (.I0(s_axis_video_tvalid),
-        .I1(aclken),
-        .I2(full_i),
-        .I3(XPM_FIFO_SYNC_INST_i_3_n_0),
-        .I4(din[25]),
-        .I5(first_sof),
+       (.I0(XPM_FIFO_SYNC_INST_i_3_n_0),
+        .I1(din[25]),
+        .I2(first_sof),
+        .I3(aclken),
         .O(wr_en_i));
-  LUT2 #(
-    .INIT(4'h2)) 
+  (* SOFT_HLUTNM = "soft_lutpair8" *) 
+  LUT4 #(
+    .INIT(16'h0020)) 
     XPM_FIFO_SYNC_INST_i_3
-       (.I0(aresetn),
+       (.I0(s_axis_video_tvalid),
         .I1(wr_rst_busy_i),
+        .I2(aresetn),
+        .I3(full_i),
         .O(XPM_FIFO_SYNC_INST_i_3_n_0));
-  (* SOFT_HLUTNM = "soft_lutpair9" *) 
-  LUT3 #(
-    .INIT(8'h40)) 
-    \fifo_eol_cnt_dly[12]_i_1 
-       (.I0(dout[25]),
-        .I1(fifo_sof_dly),
-        .I2(vid_io_out_ce),
-        .O(\gen_wr_a.gen_word_narrow.mem_reg ));
   LUT2 #(
     .INIT(4'h2)) 
     fifo_eol_re_dly_i_1
        (.I0(dout[24]),
         .I1(fifo_eol_dly),
         .O(fifo_eol_re));
-  (* SOFT_HLUTNM = "soft_lutpair9" *) 
-  LUT3 #(
-    .INIT(8'h40)) 
-    \fifo_pix_cnt[0]_i_2 
-       (.I0(fifo_empty),
-        .I1(vid_io_out_ce),
-        .I2(FIFO_RD_EN0),
-        .O(fifo_pix_cnt));
-  LUT5 #(
-    .INIT(32'hA8A800A8)) 
-    first_sof_i_1
-       (.I0(aresetn),
-        .I1(sof_state_out0),
-        .I2(first_sof),
-        .I3(locked_from_sync_dly),
-        .I4(dest_out),
-        .O(aresetn_0));
   (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT5 #(
-    .INIT(32'h00080000)) 
+    .INIT(32'h00200000)) 
     first_sof_i_2
        (.I0(din[25]),
-        .I1(s_axis_video_tvalid),
-        .I2(full_i),
+        .I1(full_i),
+        .I2(aresetn),
         .I3(wr_rst_busy_i),
-        .I4(aresetn),
+        .I4(s_axis_video_tvalid),
         .O(sof_state_out0));
-  (* SOFT_HLUTNM = "soft_lutpair8" *) 
   LUT3 #(
     .INIT(8'h04)) 
     s_axis_video_tready_INST_0
-       (.I0(wr_rst_busy_i),
+       (.I0(full_i),
         .I1(aresetn),
-        .I2(full_i),
+        .I2(wr_rst_busy_i),
         .O(s_axis_video_tready));
   LUT5 #(
-    .INIT(32'hEFFF1000)) 
+    .INIT(32'hFDFF0200)) 
     sof_state_out_i_1
-       (.I0(wr_rst_busy_i),
-        .I1(full_i),
-        .I2(s_axis_video_tvalid),
+       (.I0(s_axis_video_tvalid),
+        .I1(wr_rst_busy_i),
+        .I2(full_i),
         .I3(din[25]),
         .I4(sof_state_out),
-        .O(\gen_pntr_flags_cc.gen_full_rst_val.ram_full_i_reg ));
+        .O(s_axis_video_tvalid_0));
 endmodule
 
 (* ORIG_REF_NAME = "v_axi4s_vid_out_v4_0_22_formatter" *) 
@@ -992,8 +956,8 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_formatter
     .INIT(32'hEA000000)) 
     fivid_reset_full_frame_i_1
        (.I0(fivid_reset_full_frame),
-        .I1(vblank_rising),
-        .I2(vid_io_out_ce),
+        .I1(vid_io_out_ce),
+        .I2(vblank_rising),
         .I3(aresetn),
         .I4(src_in),
         .O(fivid_reset_full_frame_i_1_n_0));
@@ -1245,7 +1209,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_formatter
         .D(vtg_vsync),
         .Q(vid_vsync),
         .R(SR));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT4 #(
     .INIT(16'h2F20)) 
     vblank_rising_i_1
@@ -1262,7 +1226,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_formatter
         .D(vblank_rising_i_1_n_0),
         .Q(vblank_rising),
         .R(1'b0));
-  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  (* SOFT_HLUTNM = "soft_lutpair9" *) 
   LUT3 #(
     .INIT(8'hB8)) 
     vtg_vblank_1_i_1
@@ -1287,10 +1251,9 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
     fifo_sof_dly,
     src_in,
     E,
-    FIFO_RD_EN0,
-    Q,
-    vtg_ce,
+    \FSM_sequential_state_reg[1]_0 ,
     aresetn_0,
+    \FSM_sequential_state_reg[2]_0 ,
     status,
     vid_io_out_ce,
     vtg_active_video,
@@ -1298,22 +1261,21 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
     vtg_vsync,
     dout,
     fifo_eol_re,
-    fifo_pix_cnt,
-    aresetn,
-    in5,
+    \FSM_sequential_state_reg[0]_0 ,
+    empty,
     vtg_field_id,
+    \FSM_sequential_state_reg[3]_0 ,
+    aresetn,
     fivid_reset_full_frame,
-    \fifo_eol_cnt_dly_reg[12]_0 ,
-    D);
+    fifo_read_level);
   output [0:0]SR;
   output fifo_eol_dly;
   output fifo_sof_dly;
   output src_in;
   output [0:0]E;
-  output FIFO_RD_EN0;
-  output [2:0]Q;
-  output vtg_ce;
+  output \FSM_sequential_state_reg[1]_0 ;
   output [0:0]aresetn_0;
+  output \FSM_sequential_state_reg[2]_0 ;
   output [24:0]status;
   input vid_io_out_ce;
   input vtg_active_video;
@@ -1321,76 +1283,75 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   input vtg_vsync;
   input [2:0]dout;
   input fifo_eol_re;
-  input fifo_pix_cnt;
-  input aresetn;
-  input in5;
+  input \FSM_sequential_state_reg[0]_0 ;
+  input empty;
   input vtg_field_id;
+  input \FSM_sequential_state_reg[3]_0 ;
+  input aresetn;
   input fivid_reset_full_frame;
-  input [0:0]\fifo_eol_cnt_dly_reg[12]_0 ;
-  input [0:0]D;
+  input [0:0]fifo_read_level;
 
-  wire [0:0]D;
   wire [0:0]E;
-  wire FIFO_RD_EN0;
-  wire \FSM_onehot_state[0]_i_1_n_0 ;
-  wire \FSM_onehot_state[10]_i_1_n_0 ;
-  wire \FSM_onehot_state[10]_i_2_n_0 ;
-  wire \FSM_onehot_state[11]_i_10_n_0 ;
-  wire \FSM_onehot_state[11]_i_1_n_0 ;
-  wire \FSM_onehot_state[11]_i_2_n_0 ;
-  wire \FSM_onehot_state[11]_i_5_n_0 ;
-  wire \FSM_onehot_state[11]_i_6_n_0 ;
-  wire \FSM_onehot_state[11]_i_7_n_0 ;
-  wire \FSM_onehot_state[11]_i_8_n_0 ;
-  wire \FSM_onehot_state[11]_i_9_n_0 ;
-  wire \FSM_onehot_state[12]_i_1_n_0 ;
-  wire \FSM_onehot_state[12]_i_2_n_0 ;
-  wire \FSM_onehot_state[12]_i_3_n_0 ;
-  wire \FSM_onehot_state[1]_i_1_n_0 ;
-  wire \FSM_onehot_state[1]_i_3_n_0 ;
-  wire \FSM_onehot_state[2]_i_1_n_0 ;
-  wire \FSM_onehot_state[2]_i_2_n_0 ;
-  wire \FSM_onehot_state[2]_i_3_n_0 ;
-  wire \FSM_onehot_state[2]_i_4_n_0 ;
-  wire \FSM_onehot_state[2]_i_5_n_0 ;
-  wire \FSM_onehot_state[2]_i_6_n_0 ;
-  wire \FSM_onehot_state[3]_i_1_n_0 ;
-  wire \FSM_onehot_state[3]_i_2_n_0 ;
-  wire \FSM_onehot_state[5]_i_1_n_0 ;
-  wire \FSM_onehot_state[6]_i_1_n_0 ;
-  wire \FSM_onehot_state[7]_i_1_n_0 ;
-  wire \FSM_onehot_state[8]_i_1_n_0 ;
-  wire \FSM_onehot_state[8]_i_2_n_0 ;
-  wire \FSM_onehot_state[9]_i_10_n_0 ;
-  wire \FSM_onehot_state[9]_i_11_n_0 ;
-  wire \FSM_onehot_state[9]_i_1_n_0 ;
-  wire \FSM_onehot_state[9]_i_2_n_0 ;
-  wire \FSM_onehot_state[9]_i_3_n_0 ;
-  wire \FSM_onehot_state[9]_i_5_n_0 ;
-  wire \FSM_onehot_state[9]_i_6_n_0 ;
-  wire \FSM_onehot_state[9]_i_7_n_0 ;
-  wire \FSM_onehot_state[9]_i_8_n_0 ;
-  wire \FSM_onehot_state[9]_i_9_n_0 ;
-  wire \FSM_onehot_state_reg_n_0_[10] ;
-  wire \FSM_onehot_state_reg_n_0_[12] ;
-  wire \FSM_onehot_state_reg_n_0_[2] ;
-  wire \FSM_onehot_state_reg_n_0_[3] ;
-  wire \FSM_onehot_state_reg_n_0_[5] ;
-  wire \FSM_onehot_state_reg_n_0_[6] ;
-  wire \FSM_onehot_state_reg_n_0_[7] ;
-  wire \FSM_onehot_state_reg_n_0_[9] ;
-  wire [2:0]Q;
+  wire \FSM_sequential_state[0]_i_10_n_0 ;
+  wire \FSM_sequential_state[0]_i_11_n_0 ;
+  wire \FSM_sequential_state[0]_i_14_n_0 ;
+  wire \FSM_sequential_state[0]_i_15_n_0 ;
+  wire \FSM_sequential_state[0]_i_1_n_0 ;
+  wire \FSM_sequential_state[0]_i_2_n_0 ;
+  wire \FSM_sequential_state[0]_i_3_n_0 ;
+  wire \FSM_sequential_state[0]_i_4_n_0 ;
+  wire \FSM_sequential_state[0]_i_6_n_0 ;
+  wire \FSM_sequential_state[0]_i_7_n_0 ;
+  wire \FSM_sequential_state[0]_i_8_n_0 ;
+  wire \FSM_sequential_state[0]_i_9_n_0 ;
+  wire \FSM_sequential_state[1]_i_1_n_0 ;
+  wire \FSM_sequential_state[1]_i_2_n_0 ;
+  wire \FSM_sequential_state[1]_i_3_n_0 ;
+  wire \FSM_sequential_state[1]_i_4_n_0 ;
+  wire \FSM_sequential_state[1]_i_5_n_0 ;
+  wire \FSM_sequential_state[1]_i_6_n_0 ;
+  wire \FSM_sequential_state[1]_i_7_n_0 ;
+  wire \FSM_sequential_state[1]_i_8_n_0 ;
+  wire \FSM_sequential_state[2]_i_1_n_0 ;
+  wire \FSM_sequential_state[2]_i_2_n_0 ;
+  wire \FSM_sequential_state[2]_i_3_n_0 ;
+  wire \FSM_sequential_state[2]_i_4_n_0 ;
+  wire \FSM_sequential_state[3]_i_10_n_0 ;
+  wire \FSM_sequential_state[3]_i_11_n_0 ;
+  wire \FSM_sequential_state[3]_i_12_n_0 ;
+  wire \FSM_sequential_state[3]_i_13_n_0 ;
+  wire \FSM_sequential_state[3]_i_14_n_0 ;
+  wire \FSM_sequential_state[3]_i_15_n_0 ;
+  wire \FSM_sequential_state[3]_i_16_n_0 ;
+  wire \FSM_sequential_state[3]_i_17_n_0 ;
+  wire \FSM_sequential_state[3]_i_18_n_0 ;
+  wire \FSM_sequential_state[3]_i_19_n_0 ;
+  wire \FSM_sequential_state[3]_i_1_n_0 ;
+  wire \FSM_sequential_state[3]_i_20_n_0 ;
+  wire \FSM_sequential_state[3]_i_21_n_0 ;
+  wire \FSM_sequential_state[3]_i_22_n_0 ;
+  wire \FSM_sequential_state[3]_i_23_n_0 ;
+  wire \FSM_sequential_state[3]_i_3_n_0 ;
+  wire \FSM_sequential_state[3]_i_4_n_0 ;
+  wire \FSM_sequential_state[3]_i_5_n_0 ;
+  wire \FSM_sequential_state[3]_i_6_n_0 ;
+  wire \FSM_sequential_state[3]_i_7_n_0 ;
+  wire \FSM_sequential_state[3]_i_8_n_0 ;
+  wire \FSM_sequential_state[3]_i_9_n_0 ;
+  wire \FSM_sequential_state_reg[0]_0 ;
+  wire \FSM_sequential_state_reg[1]_0 ;
+  wire \FSM_sequential_state_reg[2]_0 ;
+  wire \FSM_sequential_state_reg[3]_0 ;
   wire [0:0]SR;
   wire aclk;
   wire aresetn;
   wire [0:0]aresetn_0;
   wire [2:0]dout;
-  wire fifo_eol_cnt1;
+  wire empty;
   wire \fifo_eol_cnt[0]_i_1_n_0 ;
   wire \fifo_eol_cnt[0]_i_2_n_0 ;
   wire \fifo_eol_cnt[0]_i_4_n_0 ;
   wire [12:0]fifo_eol_cnt_dly;
-  wire [0:0]\fifo_eol_cnt_dly_reg[12]_0 ;
   wire [12:0]fifo_eol_cnt_reg;
   wire \fifo_eol_cnt_reg[0]_i_3_n_0 ;
   wire \fifo_eol_cnt_reg[0]_i_3_n_1 ;
@@ -1435,18 +1396,17 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   wire fifo_eol_error_i_4_n_0;
   wire fifo_eol_re;
   wire fifo_eol_re_dly;
-  wire fifo_force_rd;
   wire fifo_pix_cnt;
   wire \fifo_pix_cnt[0]_i_1_n_0 ;
   wire \fifo_pix_cnt[0]_i_4_n_0 ;
   wire [12:0]fifo_pix_cnt_dly;
-  wire fifo_pix_cnt_dly1__11;
+  wire \fifo_pix_cnt_dly[12]_i_1_n_0 ;
   wire \fifo_pix_cnt_dly[12]_i_3_n_0 ;
+  wire \fifo_pix_cnt_dly[12]_i_4_n_0 ;
   wire \fifo_pix_cnt_dly[12]_i_5_n_0 ;
   wire \fifo_pix_cnt_dly[12]_i_6_n_0 ;
   wire \fifo_pix_cnt_dly[12]_i_7_n_0 ;
   wire \fifo_pix_cnt_dly[12]_i_8_n_0 ;
-  wire \fifo_pix_cnt_dly[12]_i_9_n_0 ;
   wire [0:0]fifo_pix_cnt_dly_0;
   wire [12:0]fifo_pix_cnt_reg;
   wire \fifo_pix_cnt_reg[0]_i_3_n_0 ;
@@ -1475,6 +1435,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   wire \fifo_pix_cnt_reg[8]_i_1_n_6 ;
   wire \fifo_pix_cnt_reg[8]_i_1_n_7 ;
   wire fifo_pix_error;
+  wire fifo_pix_error0;
   wire fifo_pix_error1;
   wire fifo_pix_error1_carry__0_i_1_n_0;
   wire fifo_pix_error1_carry_i_1_n_0;
@@ -1486,25 +1447,19 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   wire fifo_pix_error1_carry_n_2;
   wire fifo_pix_error1_carry_n_3;
   wire fifo_pix_error_i_1_n_0;
-  wire \fifo_sof_cnt[6]_i_2_n_0 ;
+  wire [0:0]fifo_read_level;
+  wire [0:0]fifo_sof_cnt;
   wire \fifo_sof_cnt[7]_i_2_n_0 ;
   wire [7:0]fifo_sof_cnt_reg;
   wire fifo_sof_dly;
   wire fivid_reset_full_frame;
-  wire in11;
-  wire in5;
-  wire \in_data_mux[23]_i_3_n_0 ;
-  wire \in_data_mux[23]_i_4_n_0 ;
-  wire next_state116_out;
+  wire locked_i_1_n_0;
   wire [7:0]p_0_in;
   wire [7:0]p_0_in__0;
-  wire p_20_in;
-  wire p_22_in;
-  wire p_4_in;
   wire sof_ignore;
-  wire sof_ignore0;
   wire sof_ignore_i_1_n_0;
   wire src_in;
+  wire [3:0]state;
   wire [3:0]state_dly;
   wire [3:0]state_reg;
   wire [24:0]status;
@@ -1514,6 +1469,8 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   wire \status_reg[12]_i_1_n_0 ;
   wire \status_reg[12]_i_2_n_0 ;
   wire \status_reg[12]_i_3_n_0 ;
+  wire \status_reg[12]_i_4_n_0 ;
+  wire \status_reg[12]_i_5_n_0 ;
   wire \status_reg[1]_i_1_n_0 ;
   wire \status_reg[2]_i_1_n_0 ;
   wire \status_reg[3]_i_1_n_0 ;
@@ -1525,10 +1482,10 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   wire \status_reg[9]_i_1_n_0 ;
   wire vid_io_out_ce;
   wire vtg_active_video;
-  wire vtg_ce;
   wire vtg_de_dly;
   wire vtg_field_id;
   wire [0:0]vtg_lag;
+  wire \vtg_lag[0]_i_1_n_0 ;
   wire \vtg_lag[0]_i_4_n_0 ;
   wire [9:0]vtg_lag_reg;
   wire \vtg_lag_reg[0]_i_3_n_0 ;
@@ -1597,8 +1554,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   wire [31:10]vtg_lag_reg__0;
   wire vtg_sof;
   wire [0:0]vtg_sof_cnt;
-  wire vtg_sof_cnt0;
-  wire \vtg_sof_cnt[6]_i_2_n_0 ;
+  wire \vtg_sof_cnt[7]_i_1_n_0 ;
   wire \vtg_sof_cnt[7]_i_4_n_0 ;
   wire [7:0]vtg_sof_cnt_reg;
   wire vtg_sof_dly;
@@ -1619,647 +1575,619 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   wire [3:3]\NLW_vtg_lag_reg[28]_i_1_CO_UNCONNECTED ;
 
   LUT6 #(
-    .INIT(64'h000088F800008888)) 
-    \FSM_onehot_state[0]_i_1 
-       (.I0(\FSM_onehot_state[9]_i_2_n_0 ),
-        .I1(fifo_force_rd),
-        .I2(vtg_de_dly),
-        .I3(vtg_active_video),
-        .I4(fifo_eol_re_dly),
-        .I5(\FSM_onehot_state[3]_i_2_n_0 ),
-        .O(\FSM_onehot_state[0]_i_1_n_0 ));
+    .INIT(64'hEEEEEEEEFFFFEEFE)) 
+    \FSM_sequential_state[0]_i_1 
+       (.I0(\FSM_sequential_state[0]_i_2_n_0 ),
+        .I1(\FSM_sequential_state[0]_i_3_n_0 ),
+        .I2(\FSM_sequential_state[0]_i_4_n_0 ),
+        .I3(\FSM_sequential_state[3]_i_3_n_0 ),
+        .I4(state[2]),
+        .I5(\FSM_sequential_state_reg[0]_0 ),
+        .O(\FSM_sequential_state[0]_i_1_n_0 ));
   LUT6 #(
-    .INIT(64'h0000000200000000)) 
-    \FSM_onehot_state[10]_i_1 
-       (.I0(fifo_sof_dly),
-        .I1(dout[1]),
+    .INIT(64'hFFFF22220F00FFFF)) 
+    \FSM_sequential_state[0]_i_10 
+       (.I0(dout[1]),
+        .I1(dout[2]),
+        .I2(fifo_eol_re_dly),
+        .I3(\FSM_sequential_state[3]_i_12_n_0 ),
+        .I4(state[1]),
+        .I5(state[0]),
+        .O(\FSM_sequential_state[0]_i_10_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000000000000001)) 
+    \FSM_sequential_state[0]_i_11 
+       (.I0(state[0]),
+        .I1(\FSM_sequential_state[3]_i_14_n_0 ),
         .I2(vtg_sof_dly),
-        .I3(sof_ignore),
-        .I4(fifo_force_rd),
-        .I5(\FSM_onehot_state[10]_i_2_n_0 ),
-        .O(\FSM_onehot_state[10]_i_1_n_0 ));
+        .I3(\FSM_sequential_state_reg[3]_0 ),
+        .I4(sof_ignore),
+        .I5(\FSM_sequential_state[1]_i_8_n_0 ),
+        .O(\FSM_sequential_state[0]_i_11_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000000004000000)) 
+    \FSM_sequential_state[0]_i_12 
+       (.I0(state[1]),
+        .I1(state[0]),
+        .I2(vtg_de_dly),
+        .I3(vtg_vsync_bp_reg_n_0),
+        .I4(vtg_active_video),
+        .I5(vtg_field_id),
+        .O(\FSM_sequential_state_reg[1]_0 ));
   (* SOFT_HLUTNM = "soft_lutpair14" *) 
-  LUT5 #(
-    .INIT(32'h88A8AA0A)) 
-    \FSM_onehot_state[10]_i_2 
-       (.I0(\FSM_onehot_state[3]_i_2_n_0 ),
-        .I1(fifo_force_rd),
-        .I2(vtg_de_dly),
-        .I3(vtg_active_video),
-        .I4(fifo_eol_re_dly),
-        .O(\FSM_onehot_state[10]_i_2_n_0 ));
-  LUT6 #(
-    .INIT(64'h0082FFFF00820082)) 
-    \FSM_onehot_state[11]_i_1 
-       (.I0(\FSM_onehot_state[11]_i_2_n_0 ),
-        .I1(vtg_sof_dly),
-        .I2(p_22_in),
-        .I3(p_20_in),
-        .I4(\FSM_onehot_state[11]_i_5_n_0 ),
-        .I5(\FSM_onehot_state[11]_i_6_n_0 ),
-        .O(\FSM_onehot_state[11]_i_1_n_0 ));
   LUT4 #(
-    .INIT(16'h0001)) 
-    \FSM_onehot_state[11]_i_10 
-       (.I0(vtg_sof_cnt_reg[3]),
-        .I1(vtg_sof_cnt_reg[2]),
-        .I2(vtg_sof_cnt_reg[5]),
-        .I3(vtg_sof_cnt_reg[4]),
-        .O(\FSM_onehot_state[11]_i_10_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair12" *) 
-  LUT5 #(
-    .INIT(32'hFD000000)) 
-    \FSM_onehot_state[11]_i_2 
-       (.I0(vtg_de_dly),
-        .I1(vtg_active_video),
-        .I2(fifo_eol_re_dly),
-        .I3(p_4_in),
-        .I4(\FSM_onehot_state[12]_i_2_n_0 ),
-        .O(\FSM_onehot_state[11]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
-  LUT2 #(
-    .INIT(4'h2)) 
-    \FSM_onehot_state[11]_i_3 
-       (.I0(fifo_sof_dly),
-        .I1(dout[1]),
-        .O(p_22_in));
-  (* SOFT_HLUTNM = "soft_lutpair20" *) 
-  LUT3 #(
-    .INIT(8'hD0)) 
-    \FSM_onehot_state[11]_i_4 
-       (.I0(vtg_de_dly),
-        .I1(vtg_active_video),
-        .I2(fifo_eol_re_dly),
-        .O(p_20_in));
-  LUT6 #(
-    .INIT(64'hF888FFFFFFFFFFFF)) 
-    \FSM_onehot_state[11]_i_5 
-       (.I0(\FSM_onehot_state[11]_i_7_n_0 ),
-        .I1(\FSM_onehot_state[11]_i_8_n_0 ),
-        .I2(\FSM_onehot_state[11]_i_9_n_0 ),
-        .I3(\FSM_onehot_state[11]_i_10_n_0 ),
-        .I4(vtg_sof_dly),
-        .I5(p_22_in),
-        .O(\FSM_onehot_state[11]_i_5_n_0 ));
-  LUT6 #(
-    .INIT(64'hFF2FFF2D00000000)) 
-    \FSM_onehot_state[11]_i_6 
-       (.I0(fifo_sof_dly),
-        .I1(dout[1]),
-        .I2(vtg_sof_dly),
-        .I3(sof_ignore),
-        .I4(fifo_force_rd),
-        .I5(\FSM_onehot_state[10]_i_2_n_0 ),
-        .O(\FSM_onehot_state[11]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
-  LUT4 #(
-    .INIT(16'h0007)) 
-    \FSM_onehot_state[11]_i_7 
-       (.I0(fifo_sof_cnt_reg[0]),
-        .I1(fifo_sof_cnt_reg[1]),
-        .I2(fifo_sof_cnt_reg[7]),
-        .I3(fifo_sof_cnt_reg[6]),
-        .O(\FSM_onehot_state[11]_i_7_n_0 ));
-  LUT4 #(
-    .INIT(16'h0001)) 
-    \FSM_onehot_state[11]_i_8 
-       (.I0(fifo_sof_cnt_reg[3]),
-        .I1(fifo_sof_cnt_reg[2]),
-        .I2(fifo_sof_cnt_reg[5]),
-        .I3(fifo_sof_cnt_reg[4]),
-        .O(\FSM_onehot_state[11]_i_8_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
-  LUT4 #(
-    .INIT(16'h0007)) 
-    \FSM_onehot_state[11]_i_9 
-       (.I0(vtg_sof_cnt_reg[0]),
-        .I1(vtg_sof_cnt_reg[1]),
-        .I2(vtg_sof_cnt_reg[7]),
-        .I3(vtg_sof_cnt_reg[6]),
-        .O(\FSM_onehot_state[11]_i_9_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair12" *) 
-  LUT5 #(
-    .INIT(32'h00080000)) 
-    \FSM_onehot_state[12]_i_1 
-       (.I0(p_4_in),
-        .I1(vtg_de_dly),
-        .I2(vtg_active_video),
-        .I3(fifo_eol_re_dly),
-        .I4(\FSM_onehot_state[12]_i_2_n_0 ),
-        .O(\FSM_onehot_state[12]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair13" *) 
-  LUT5 #(
-    .INIT(32'h00010000)) 
-    \FSM_onehot_state[12]_i_2 
-       (.I0(fifo_force_rd),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .I2(\FSM_onehot_state_reg_n_0_[3] ),
-        .I3(\FSM_onehot_state_reg_n_0_[10] ),
-        .I4(\FSM_onehot_state[12]_i_3_n_0 ),
-        .O(\FSM_onehot_state[12]_i_2_n_0 ));
-  LUT4 #(
-    .INIT(16'h0001)) 
-    \FSM_onehot_state[12]_i_3 
-       (.I0(Q[1]),
-        .I1(\FSM_onehot_state_reg_n_0_[2] ),
-        .I2(Q[2]),
-        .I3(Q[0]),
-        .O(\FSM_onehot_state[12]_i_3_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFF88F888F888F8)) 
-    \FSM_onehot_state[1]_i_1 
-       (.I0(\FSM_onehot_state[8]_i_2_n_0 ),
-        .I1(Q[0]),
-        .I2(\FSM_onehot_state[12]_i_2_n_0 ),
-        .I3(p_4_in),
-        .I4(in11),
-        .I5(\FSM_onehot_state[1]_i_3_n_0 ),
-        .O(\FSM_onehot_state[1]_i_1_n_0 ));
+    .INIT(16'hFFFE)) 
+    \FSM_sequential_state[0]_i_14 
+       (.I0(vtg_lag_reg__0[18]),
+        .I1(vtg_lag_reg__0[26]),
+        .I2(vtg_lag_reg__0[22]),
+        .I3(vtg_lag_reg__0[23]),
+        .O(\FSM_sequential_state[0]_i_14_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT4 #(
     .INIT(16'hFFFE)) 
-    \FSM_onehot_state[1]_i_2 
-       (.I0(\FSM_onehot_state[9]_i_6_n_0 ),
-        .I1(\FSM_onehot_state[9]_i_5_n_0 ),
-        .I2(vtg_lag_reg__0[28]),
-        .I3(vtg_lag_reg__0[27]),
-        .O(in11));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+    \FSM_sequential_state[0]_i_15 
+       (.I0(vtg_lag_reg__0[10]),
+        .I1(vtg_lag_reg__0[11]),
+        .I2(vtg_lag_reg__0[14]),
+        .I3(vtg_lag_reg__0[15]),
+        .O(\FSM_sequential_state[0]_i_15_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
   LUT4 #(
-    .INIT(16'hAE00)) 
-    \FSM_onehot_state[1]_i_3 
-       (.I0(fifo_force_rd),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .I2(\FSM_onehot_state_reg_n_0_[3] ),
-        .I3(\FSM_onehot_state[12]_i_3_n_0 ),
-        .O(\FSM_onehot_state[1]_i_3_n_0 ));
+    .INIT(16'hFFFD)) 
+    \FSM_sequential_state[0]_i_16 
+       (.I0(state[2]),
+        .I1(state[1]),
+        .I2(fifo_read_level),
+        .I3(state[0]),
+        .O(\FSM_sequential_state_reg[2]_0 ));
   LUT6 #(
-    .INIT(64'hFFFFFFFEFFEEFFEE)) 
-    \FSM_onehot_state[2]_i_1 
-       (.I0(\FSM_onehot_state[2]_i_2_n_0 ),
-        .I1(\FSM_onehot_state[2]_i_3_n_0 ),
-        .I2(\FSM_onehot_state[2]_i_4_n_0 ),
-        .I3(\FSM_onehot_state[2]_i_5_n_0 ),
-        .I4(\FSM_onehot_state[2]_i_6_n_0 ),
-        .I5(\FSM_onehot_state[9]_i_2_n_0 ),
-        .O(\FSM_onehot_state[2]_i_1_n_0 ));
+    .INIT(64'h8A8A8A8A8A888A8A)) 
+    \FSM_sequential_state[0]_i_2 
+       (.I0(state[3]),
+        .I1(\FSM_sequential_state[0]_i_6_n_0 ),
+        .I2(state[1]),
+        .I3(\FSM_sequential_state[0]_i_7_n_0 ),
+        .I4(\FSM_sequential_state[3]_i_7_n_0 ),
+        .I5(\FSM_sequential_state[0]_i_8_n_0 ),
+        .O(\FSM_sequential_state[0]_i_2_n_0 ));
+  LUT6 #(
+    .INIT(64'h000000000000000E)) 
+    \FSM_sequential_state[0]_i_3 
+       (.I0(\FSM_sequential_state[3]_i_13_n_0 ),
+        .I1(\FSM_sequential_state[0]_i_9_n_0 ),
+        .I2(state[3]),
+        .I3(state[2]),
+        .I4(\FSM_sequential_state[0]_i_10_n_0 ),
+        .I5(\FSM_sequential_state[0]_i_11_n_0 ),
+        .O(\FSM_sequential_state[0]_i_3_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair13" *) 
-  LUT5 #(
-    .INIT(32'h0000F020)) 
-    \FSM_onehot_state[2]_i_2 
-       (.I0(\FSM_onehot_state_reg_n_0_[10] ),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .I2(\FSM_onehot_state[12]_i_3_n_0 ),
-        .I3(\FSM_onehot_state_reg_n_0_[3] ),
-        .I4(fifo_force_rd),
-        .O(\FSM_onehot_state[2]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
-  LUT4 #(
-    .INIT(16'h1000)) 
-    \FSM_onehot_state[2]_i_3 
-       (.I0(Q[0]),
-        .I1(Q[2]),
-        .I2(Q[1]),
-        .I3(in5),
-        .O(\FSM_onehot_state[2]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
-  LUT4 #(
-    .INIT(16'h0400)) 
-    \FSM_onehot_state[2]_i_4 
-       (.I0(fifo_force_rd),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .I2(dout[1]),
-        .I3(fifo_sof_dly),
-        .O(\FSM_onehot_state[2]_i_4_n_0 ));
-  LUT6 #(
-    .INIT(64'hAAA8A0AA00000000)) 
-    \FSM_onehot_state[2]_i_5 
-       (.I0(\FSM_onehot_state[10]_i_2_n_0 ),
-        .I1(fifo_force_rd),
-        .I2(sof_ignore),
-        .I3(vtg_sof_dly),
-        .I4(p_22_in),
-        .I5(\FSM_onehot_state[11]_i_5_n_0 ),
-        .O(\FSM_onehot_state[2]_i_5_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT2 #(
-    .INIT(4'h8)) 
-    \FSM_onehot_state[2]_i_6 
-       (.I0(fifo_force_rd),
-        .I1(fifo_eol_re_dly),
-        .O(\FSM_onehot_state[2]_i_6_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair14" *) 
-  LUT5 #(
-    .INIT(32'h22020000)) 
-    \FSM_onehot_state[3]_i_1 
-       (.I0(\FSM_onehot_state[3]_i_2_n_0 ),
-        .I1(fifo_force_rd),
-        .I2(vtg_de_dly),
-        .I3(vtg_active_video),
-        .I4(fifo_eol_re_dly),
-        .O(\FSM_onehot_state[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair21" *) 
-  LUT4 #(
-    .INIT(16'h0004)) 
-    \FSM_onehot_state[3]_i_2 
-       (.I0(Q[1]),
-        .I1(\FSM_onehot_state_reg_n_0_[2] ),
-        .I2(Q[2]),
-        .I3(Q[0]),
-        .O(\FSM_onehot_state[3]_i_2_n_0 ));
+    .INIT(4'h1)) 
+    \FSM_sequential_state[0]_i_4 
+       (.I0(state[0]),
+        .I1(state[1]),
+        .O(\FSM_sequential_state[0]_i_4_n_0 ));
   LUT6 #(
-    .INIT(64'h00002F0000000000)) 
-    \FSM_onehot_state[5]_i_1 
-       (.I0(vtg_de_dly),
-        .I1(vtg_active_video),
-        .I2(fifo_eol_re_dly),
-        .I3(p_22_in),
+    .INIT(64'hEAEAEAAAAAAAAAAA)) 
+    \FSM_sequential_state[0]_i_6 
+       (.I0(state[2]),
+        .I1(state[1]),
+        .I2(state[0]),
+        .I3(\FSM_sequential_state_reg[3]_0 ),
         .I4(vtg_sof_dly),
-        .I5(\FSM_onehot_state[11]_i_2_n_0 ),
-        .O(\FSM_onehot_state[5]_i_1_n_0 ));
-  LUT6 #(
-    .INIT(64'h00002F0000000000)) 
-    \FSM_onehot_state[6]_i_1 
-       (.I0(vtg_de_dly),
-        .I1(vtg_active_video),
-        .I2(fifo_eol_re_dly),
-        .I3(vtg_sof_dly),
-        .I4(p_22_in),
-        .I5(\FSM_onehot_state[11]_i_2_n_0 ),
-        .O(\FSM_onehot_state[6]_i_1_n_0 ));
+        .I5(\FSM_sequential_state[3]_i_11_n_0 ),
+        .O(\FSM_sequential_state[0]_i_6_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  LUT3 #(
+    .INIT(8'hDF)) 
+    \FSM_sequential_state[0]_i_7 
+       (.I0(fifo_sof_dly),
+        .I1(dout[1]),
+        .I2(state[0]),
+        .O(\FSM_sequential_state[0]_i_7_n_0 ));
+  LUT5 #(
+    .INIT(32'hFFFFFFFE)) 
+    \FSM_sequential_state[0]_i_8 
+       (.I0(\FSM_sequential_state[3]_i_10_n_0 ),
+        .I1(\FSM_sequential_state[0]_i_14_n_0 ),
+        .I2(\FSM_sequential_state[3]_i_17_n_0 ),
+        .I3(\FSM_sequential_state[0]_i_15_n_0 ),
+        .I4(\FSM_sequential_state[3]_i_16_n_0 ),
+        .O(\FSM_sequential_state[0]_i_8_n_0 ));
   (* SOFT_HLUTNM = "soft_lutpair20" *) 
   LUT4 #(
-    .INIT(16'h8088)) 
-    \FSM_onehot_state[7]_i_1 
-       (.I0(\FSM_onehot_state[11]_i_2_n_0 ),
+    .INIT(16'h00D0)) 
+    \FSM_sequential_state[0]_i_9 
+       (.I0(vtg_de_dly),
+        .I1(vtg_active_video),
+        .I2(fifo_eol_re_dly),
+        .I3(\FSM_sequential_state[3]_i_14_n_0 ),
+        .O(\FSM_sequential_state[0]_i_9_n_0 ));
+  LUT6 #(
+    .INIT(64'h00000000FFE200E2)) 
+    \FSM_sequential_state[1]_i_1 
+       (.I0(\FSM_sequential_state[1]_i_2_n_0 ),
+        .I1(state[1]),
+        .I2(\FSM_sequential_state[1]_i_3_n_0 ),
+        .I3(state[2]),
+        .I4(\FSM_sequential_state[1]_i_4_n_0 ),
+        .I5(\FSM_sequential_state[1]_i_5_n_0 ),
+        .O(\FSM_sequential_state[1]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+  LUT5 #(
+    .INIT(32'h00000100)) 
+    \FSM_sequential_state[1]_i_2 
+       (.I0(\FSM_sequential_state[3]_i_10_n_0 ),
+        .I1(\FSM_sequential_state[3]_i_9_n_0 ),
+        .I2(\FSM_sequential_state[3]_i_8_n_0 ),
+        .I3(\FSM_sequential_state[3]_i_7_n_0 ),
+        .I4(\FSM_sequential_state[1]_i_6_n_0 ),
+        .O(\FSM_sequential_state[1]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  LUT5 #(
+    .INIT(32'h7FBE7F7F)) 
+    \FSM_sequential_state[1]_i_3 
+       (.I0(fifo_eol_re_dly),
+        .I1(state[0]),
+        .I2(state[3]),
+        .I3(vtg_active_video),
+        .I4(vtg_de_dly),
+        .O(\FSM_sequential_state[1]_i_3_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  LUT4 #(
+    .INIT(16'h0010)) 
+    \FSM_sequential_state[1]_i_4 
+       (.I0(state[3]),
+        .I1(state[1]),
+        .I2(state[0]),
+        .I3(\FSM_sequential_state[2]_i_3_n_0 ),
+        .O(\FSM_sequential_state[1]_i_4_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair13" *) 
+  LUT5 #(
+    .INIT(32'h00000020)) 
+    \FSM_sequential_state[1]_i_5 
+       (.I0(\FSM_sequential_state[1]_i_7_n_0 ),
+        .I1(state[0]),
+        .I2(state[1]),
+        .I3(state[3]),
+        .I4(\FSM_sequential_state[1]_i_8_n_0 ),
+        .O(\FSM_sequential_state[1]_i_5_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair12" *) 
+  LUT5 #(
+    .INIT(32'hCFFFFF55)) 
+    \FSM_sequential_state[1]_i_6 
+       (.I0(fifo_eol_re_dly),
+        .I1(dout[1]),
+        .I2(fifo_sof_dly),
+        .I3(state[0]),
+        .I4(state[3]),
+        .O(\FSM_sequential_state[1]_i_6_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
+  LUT4 #(
+    .INIT(16'h4500)) 
+    \FSM_sequential_state[1]_i_7 
+       (.I0(sof_ignore),
+        .I1(dout[1]),
+        .I2(fifo_sof_dly),
+        .I3(vtg_sof_dly),
+        .O(\FSM_sequential_state[1]_i_7_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair16" *) 
+  LUT3 #(
+    .INIT(8'h8A)) 
+    \FSM_sequential_state[1]_i_8 
+       (.I0(fifo_eol_re_dly),
+        .I1(vtg_active_video),
+        .I2(vtg_de_dly),
+        .O(\FSM_sequential_state[1]_i_8_n_0 ));
+  LUT5 #(
+    .INIT(32'h0000AA2A)) 
+    \FSM_sequential_state[2]_i_1 
+       (.I0(\FSM_sequential_state[2]_i_2_n_0 ),
+        .I1(state[2]),
+        .I2(state[0]),
+        .I3(\FSM_sequential_state[2]_i_3_n_0 ),
+        .I4(\FSM_sequential_state[2]_i_4_n_0 ),
+        .O(\FSM_sequential_state[2]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000F00000FF0020)) 
+    \FSM_sequential_state[2]_i_2 
+       (.I0(dout[1]),
+        .I1(dout[2]),
+        .I2(state[0]),
+        .I3(state[3]),
+        .I4(state[2]),
+        .I5(state[1]),
+        .O(\FSM_sequential_state[2]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
+  LUT4 #(
+    .INIT(16'hFFBF)) 
+    \FSM_sequential_state[2]_i_3 
+       (.I0(vtg_field_id),
+        .I1(vtg_active_video),
+        .I2(vtg_vsync_bp_reg_n_0),
+        .I3(vtg_de_dly),
+        .O(\FSM_sequential_state[2]_i_3_n_0 ));
+  LUT6 #(
+    .INIT(64'h8088A8AAA8AA8088)) 
+    \FSM_sequential_state[2]_i_4 
+       (.I0(state[1]),
         .I1(fifo_eol_re_dly),
         .I2(vtg_active_video),
         .I3(vtg_de_dly),
-        .O(\FSM_onehot_state[7]_i_1_n_0 ));
-  LUT5 #(
-    .INIT(32'h5555CF00)) 
-    \FSM_onehot_state[8]_i_1 
-       (.I0(\FSM_onehot_state[8]_i_2_n_0 ),
-        .I1(dout[2]),
-        .I2(dout[1]),
-        .I3(Q[2]),
-        .I4(Q[0]),
-        .O(\FSM_onehot_state[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
-  LUT4 #(
-    .INIT(16'hFFBF)) 
-    \FSM_onehot_state[8]_i_2 
-       (.I0(vtg_de_dly),
-        .I1(vtg_vsync_bp_reg_n_0),
-        .I2(vtg_active_video),
-        .I3(vtg_field_id),
-        .O(\FSM_onehot_state[8]_i_2_n_0 ));
+        .I4(vtg_sof_dly),
+        .I5(\FSM_sequential_state_reg[3]_0 ),
+        .O(\FSM_sequential_state[2]_i_4_n_0 ));
   LUT6 #(
-    .INIT(64'hFFFF002000200020)) 
-    \FSM_onehot_state[9]_i_1 
-       (.I0(\FSM_onehot_state[9]_i_2_n_0 ),
-        .I1(fifo_force_rd),
-        .I2(\FSM_onehot_state[9]_i_3_n_0 ),
-        .I3(p_22_in),
-        .I4(next_state116_out),
-        .I5(\FSM_onehot_state[10]_i_2_n_0 ),
-        .O(\FSM_onehot_state[9]_i_1_n_0 ));
-  LUT5 #(
-    .INIT(32'hFFFFFFFE)) 
-    \FSM_onehot_state[9]_i_10 
-       (.I0(vtg_lag_reg__0[29]),
+    .INIT(64'h00000000FFFF00F8)) 
+    \FSM_sequential_state[3]_i_1 
+       (.I0(\FSM_sequential_state_reg[3]_0 ),
+        .I1(\FSM_sequential_state[3]_i_3_n_0 ),
+        .I2(state[1]),
+        .I3(\FSM_sequential_state[3]_i_4_n_0 ),
+        .I4(\FSM_sequential_state[3]_i_5_n_0 ),
+        .I5(\FSM_sequential_state[3]_i_6_n_0 ),
+        .O(\FSM_sequential_state[3]_i_1_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+    \FSM_sequential_state[3]_i_10 
+       (.I0(vtg_lag_reg__0[24]),
         .I1(vtg_lag_reg__0[25]),
-        .I2(vtg_lag_reg__0[26]),
-        .I3(vtg_lag_reg__0[31]),
-        .I4(vtg_lag_reg__0[30]),
-        .O(\FSM_onehot_state[9]_i_10_n_0 ));
-  LUT4 #(
-    .INIT(16'hFFFE)) 
-    \FSM_onehot_state[9]_i_11 
-       (.I0(vtg_lag_reg__0[15]),
-        .I1(vtg_lag_reg__0[24]),
-        .I2(vtg_lag_reg__0[12]),
-        .I3(vtg_lag_reg__0[11]),
-        .O(\FSM_onehot_state[9]_i_11_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair15" *) 
-  LUT5 #(
-    .INIT(32'h00000002)) 
-    \FSM_onehot_state[9]_i_2 
-       (.I0(\FSM_onehot_state[12]_i_3_n_0 ),
-        .I1(vtg_lag_reg__0[27]),
-        .I2(vtg_lag_reg__0[28]),
-        .I3(\FSM_onehot_state[9]_i_5_n_0 ),
-        .I4(\FSM_onehot_state[9]_i_6_n_0 ),
-        .O(\FSM_onehot_state[9]_i_2_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
+        .I2(vtg_lag_reg__0[20]),
+        .I3(vtg_lag_reg__0[17]),
+        .I4(vtg_lag_reg__0[31]),
+        .I5(vtg_lag_reg__0[12]),
+        .O(\FSM_sequential_state[3]_i_10_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair20" *) 
+  LUT3 #(
+    .INIT(8'h65)) 
+    \FSM_sequential_state[3]_i_11 
+       (.I0(fifo_eol_re_dly),
+        .I1(vtg_active_video),
+        .I2(vtg_de_dly),
+        .O(\FSM_sequential_state[3]_i_11_n_0 ));
   LUT2 #(
     .INIT(4'h2)) 
-    \FSM_onehot_state[9]_i_3 
-       (.I0(\FSM_onehot_state_reg_n_0_[9] ),
-        .I1(\FSM_onehot_state_reg_n_0_[3] ),
-        .O(\FSM_onehot_state[9]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+    \FSM_sequential_state[3]_i_12 
+       (.I0(vtg_de_dly),
+        .I1(vtg_active_video),
+        .O(\FSM_sequential_state[3]_i_12_n_0 ));
+  LUT6 #(
+    .INIT(64'h0000E0EEFFFFFFFF)) 
+    \FSM_sequential_state[3]_i_13 
+       (.I0(\FSM_sequential_state[3]_i_18_n_0 ),
+        .I1(\FSM_sequential_state[3]_i_19_n_0 ),
+        .I2(\FSM_sequential_state[3]_i_20_n_0 ),
+        .I3(\FSM_sequential_state[3]_i_21_n_0 ),
+        .I4(\FSM_sequential_state[3]_i_22_n_0 ),
+        .I5(\FSM_sequential_state[3]_i_23_n_0 ),
+        .O(\FSM_sequential_state[3]_i_13_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
   LUT4 #(
-    .INIT(16'h00D0)) 
-    \FSM_onehot_state[9]_i_4 
+    .INIT(16'h0001)) 
+    \FSM_sequential_state[3]_i_14 
+       (.I0(state[3]),
+        .I1(state[1]),
+        .I2(state[2]),
+        .I3(state[0]),
+        .O(\FSM_sequential_state[3]_i_14_n_0 ));
+  LUT6 #(
+    .INIT(64'h7FFFFFFFFFFFFFFF)) 
+    \FSM_sequential_state[3]_i_15 
+       (.I0(vtg_lag_reg[1]),
+        .I1(vtg_lag_reg[6]),
+        .I2(vtg_lag_reg[0]),
+        .I3(vtg_lag_reg[3]),
+        .I4(vtg_lag_reg[7]),
+        .I5(vtg_lag_reg[4]),
+        .O(\FSM_sequential_state[3]_i_15_n_0 ));
+  LUT4 #(
+    .INIT(16'hFFFE)) 
+    \FSM_sequential_state[3]_i_16 
+       (.I0(vtg_lag_reg__0[13]),
+        .I1(vtg_lag_reg__0[27]),
+        .I2(vtg_lag_reg__0[21]),
+        .I3(vtg_lag_reg__0[29]),
+        .O(\FSM_sequential_state[3]_i_16_n_0 ));
+  LUT4 #(
+    .INIT(16'hFFFE)) 
+    \FSM_sequential_state[3]_i_17 
+       (.I0(vtg_lag_reg__0[16]),
+        .I1(vtg_lag_reg__0[19]),
+        .I2(vtg_lag_reg__0[28]),
+        .I3(vtg_lag_reg__0[30]),
+        .O(\FSM_sequential_state[3]_i_17_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
+  LUT4 #(
+    .INIT(16'hFFFE)) 
+    \FSM_sequential_state[3]_i_18 
+       (.I0(fifo_sof_cnt_reg[7]),
+        .I1(fifo_sof_cnt_reg[6]),
+        .I2(fifo_sof_cnt_reg[4]),
+        .I3(fifo_sof_cnt_reg[3]),
+        .O(\FSM_sequential_state[3]_i_18_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+  LUT4 #(
+    .INIT(16'hFFF8)) 
+    \FSM_sequential_state[3]_i_19 
+       (.I0(fifo_sof_cnt_reg[1]),
+        .I1(fifo_sof_cnt_reg[0]),
+        .I2(fifo_sof_cnt_reg[5]),
+        .I3(fifo_sof_cnt_reg[2]),
+        .O(\FSM_sequential_state[3]_i_19_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  LUT4 #(
+    .INIT(16'hFFF8)) 
+    \FSM_sequential_state[3]_i_20 
+       (.I0(vtg_sof_cnt_reg[1]),
+        .I1(vtg_sof_cnt_reg[0]),
+        .I2(vtg_sof_cnt_reg[4]),
+        .I3(vtg_sof_cnt_reg[3]),
+        .O(\FSM_sequential_state[3]_i_20_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+  LUT4 #(
+    .INIT(16'h0001)) 
+    \FSM_sequential_state[3]_i_21 
+       (.I0(vtg_sof_cnt_reg[5]),
+        .I1(vtg_sof_cnt_reg[2]),
+        .I2(vtg_sof_cnt_reg[7]),
+        .I3(vtg_sof_cnt_reg[6]),
+        .O(\FSM_sequential_state[3]_i_21_n_0 ));
+  LUT3 #(
+    .INIT(8'hDF)) 
+    \FSM_sequential_state[3]_i_22 
        (.I0(fifo_sof_dly),
         .I1(dout[1]),
         .I2(vtg_sof_dly),
-        .I3(sof_ignore),
-        .O(next_state116_out));
+        .O(\FSM_sequential_state[3]_i_22_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair10" *) 
   LUT5 #(
-    .INIT(32'h80000000)) 
-    \FSM_onehot_state[9]_i_5 
-       (.I0(\FSM_onehot_state[9]_i_7_n_0 ),
-        .I1(vtg_lag_reg[2]),
-        .I2(vtg_lag_reg[3]),
-        .I3(vtg_lag_reg[0]),
-        .I4(vtg_lag_reg[1]),
-        .O(\FSM_onehot_state[9]_i_5_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
-    \FSM_onehot_state[9]_i_6 
-       (.I0(\FSM_onehot_state[9]_i_8_n_0 ),
-        .I1(\FSM_onehot_state[9]_i_9_n_0 ),
-        .I2(vtg_lag_reg__0[10]),
-        .I3(vtg_lag_reg__0[14]),
-        .I4(\FSM_onehot_state[9]_i_10_n_0 ),
-        .I5(\FSM_onehot_state[9]_i_11_n_0 ),
-        .O(\FSM_onehot_state[9]_i_6_n_0 ));
-  LUT6 #(
-    .INIT(64'h8000000000000000)) 
-    \FSM_onehot_state[9]_i_7 
-       (.I0(vtg_lag_reg[4]),
-        .I1(vtg_lag_reg[5]),
-        .I2(vtg_lag_reg[6]),
-        .I3(vtg_lag_reg[7]),
-        .I4(vtg_lag_reg[9]),
-        .I5(vtg_lag_reg[8]),
-        .O(\FSM_onehot_state[9]_i_7_n_0 ));
+    .INIT(32'h55551151)) 
+    \FSM_sequential_state[3]_i_23 
+       (.I0(state[0]),
+        .I1(vtg_sof_dly),
+        .I2(fifo_sof_dly),
+        .I3(dout[1]),
+        .I4(sof_ignore),
+        .O(\FSM_sequential_state[3]_i_23_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair11" *) 
   LUT4 #(
-    .INIT(16'hFFFE)) 
-    \FSM_onehot_state[9]_i_8 
-       (.I0(vtg_lag_reg__0[21]),
-        .I1(vtg_lag_reg__0[20]),
-        .I2(vtg_lag_reg__0[23]),
-        .I3(vtg_lag_reg__0[22]),
-        .O(\FSM_onehot_state[9]_i_8_n_0 ));
+    .INIT(16'h0002)) 
+    \FSM_sequential_state[3]_i_3 
+       (.I0(\FSM_sequential_state[3]_i_7_n_0 ),
+        .I1(\FSM_sequential_state[3]_i_8_n_0 ),
+        .I2(\FSM_sequential_state[3]_i_9_n_0 ),
+        .I3(\FSM_sequential_state[3]_i_10_n_0 ),
+        .O(\FSM_sequential_state[3]_i_3_n_0 ));
+  LUT6 #(
+    .INIT(64'hF77777777777F777)) 
+    \FSM_sequential_state[3]_i_4 
+       (.I0(state[3]),
+        .I1(state[0]),
+        .I2(\FSM_sequential_state[3]_i_11_n_0 ),
+        .I3(state[1]),
+        .I4(vtg_sof_dly),
+        .I5(\FSM_sequential_state_reg[3]_0 ),
+        .O(\FSM_sequential_state[3]_i_4_n_0 ));
+  LUT5 #(
+    .INIT(32'h04000004)) 
+    \FSM_sequential_state[3]_i_5 
+       (.I0(state[3]),
+        .I1(state[1]),
+        .I2(state[0]),
+        .I3(fifo_eol_re_dly),
+        .I4(\FSM_sequential_state[3]_i_12_n_0 ),
+        .O(\FSM_sequential_state[3]_i_5_n_0 ));
+  LUT6 #(
+    .INIT(64'hBBBBBBBBBBBBBBBA)) 
+    \FSM_sequential_state[3]_i_6 
+       (.I0(state[2]),
+        .I1(\FSM_sequential_state[3]_i_13_n_0 ),
+        .I2(\FSM_sequential_state[3]_i_14_n_0 ),
+        .I3(vtg_sof_dly),
+        .I4(\FSM_sequential_state_reg[3]_0 ),
+        .I5(sof_ignore),
+        .O(\FSM_sequential_state[3]_i_6_n_0 ));
+  LUT5 #(
+    .INIT(32'hFFFF7FFF)) 
+    \FSM_sequential_state[3]_i_7 
+       (.I0(vtg_lag_reg[8]),
+        .I1(vtg_lag_reg[2]),
+        .I2(vtg_lag_reg[9]),
+        .I3(vtg_lag_reg[5]),
+        .I4(\FSM_sequential_state[3]_i_15_n_0 ),
+        .O(\FSM_sequential_state[3]_i_7_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair15" *) 
   LUT5 #(
     .INIT(32'hFFFFFFFE)) 
-    \FSM_onehot_state[9]_i_9 
-       (.I0(vtg_lag_reg__0[17]),
-        .I1(vtg_lag_reg__0[16]),
-        .I2(vtg_lag_reg__0[13]),
-        .I3(vtg_lag_reg__0[19]),
-        .I4(vtg_lag_reg__0[18]),
-        .O(\FSM_onehot_state[9]_i_9_n_0 ));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[0] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[0]_i_1_n_0 ),
-        .Q(fifo_force_rd),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[10] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[10]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[10] ),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[11] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[11]_i_1_n_0 ),
-        .Q(p_4_in),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[12] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[12]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[12] ),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
+    \FSM_sequential_state[3]_i_8 
+       (.I0(vtg_lag_reg__0[15]),
+        .I1(vtg_lag_reg__0[14]),
+        .I2(vtg_lag_reg__0[11]),
+        .I3(vtg_lag_reg__0[10]),
+        .I4(\FSM_sequential_state[3]_i_16_n_0 ),
+        .O(\FSM_sequential_state[3]_i_8_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair14" *) 
+  LUT5 #(
+    .INIT(32'hFFFFFFFE)) 
+    \FSM_sequential_state[3]_i_9 
+       (.I0(vtg_lag_reg__0[23]),
+        .I1(vtg_lag_reg__0[22]),
+        .I2(vtg_lag_reg__0[26]),
+        .I3(vtg_lag_reg__0[18]),
+        .I4(\FSM_sequential_state[3]_i_17_n_0 ),
+        .O(\FSM_sequential_state[3]_i_9_n_0 ));
+  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0011,C_SYNC_FALN_EOL_LEADING:0000,C_SYNC_CALN_SOF_FIFO:0100,C_SYNC_LALN_SOF_LEADING:0111,C_SYNC_LALN_SOF_LAGGING:0110,C_SYNC_LALN_EOL_LAGGING:1000,C_SYNC_CALN_SOF_VTG:0101,C_SYNC_IDLE:0001,C_SYNC_LALN_EOL_LEADING:1100,C_SYNC_FALN_ACTIVE:0010,C_SYNC_FALN_LOCK:1011,C_SYNC_FALN_SOF_LAGGING:1010,C_SYNC_FALN_SOF_LEADING:1001" *) 
   FDSE #(
     .INIT(1'b1)) 
-    \FSM_onehot_state_reg[1] 
+    \FSM_sequential_state_reg[0] 
        (.C(aclk),
         .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[1]_i_1_n_0 ),
-        .Q(Q[0]),
+        .D(\FSM_sequential_state[0]_i_1_n_0 ),
+        .Q(state[0]),
         .S(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
+  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0011,C_SYNC_FALN_EOL_LEADING:0000,C_SYNC_CALN_SOF_FIFO:0100,C_SYNC_LALN_SOF_LEADING:0111,C_SYNC_LALN_SOF_LAGGING:0110,C_SYNC_LALN_EOL_LAGGING:1000,C_SYNC_CALN_SOF_VTG:0101,C_SYNC_IDLE:0001,C_SYNC_LALN_EOL_LEADING:1100,C_SYNC_FALN_ACTIVE:0010,C_SYNC_FALN_LOCK:1011,C_SYNC_FALN_SOF_LAGGING:1010,C_SYNC_FALN_SOF_LEADING:1001" *) 
   FDRE #(
     .INIT(1'b0)) 
-    \FSM_onehot_state_reg[2] 
+    \FSM_sequential_state_reg[1] 
        (.C(aclk),
         .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[2]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[2] ),
+        .D(\FSM_sequential_state[1]_i_1_n_0 ),
+        .Q(state[1]),
         .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
+  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0011,C_SYNC_FALN_EOL_LEADING:0000,C_SYNC_CALN_SOF_FIFO:0100,C_SYNC_LALN_SOF_LEADING:0111,C_SYNC_LALN_SOF_LAGGING:0110,C_SYNC_LALN_EOL_LAGGING:1000,C_SYNC_CALN_SOF_VTG:0101,C_SYNC_IDLE:0001,C_SYNC_LALN_EOL_LEADING:1100,C_SYNC_FALN_ACTIVE:0010,C_SYNC_FALN_LOCK:1011,C_SYNC_FALN_SOF_LAGGING:1010,C_SYNC_FALN_SOF_LEADING:1001" *) 
   FDRE #(
     .INIT(1'b0)) 
-    \FSM_onehot_state_reg[3] 
+    \FSM_sequential_state_reg[2] 
        (.C(aclk),
         .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[3]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[3] ),
+        .D(\FSM_sequential_state[2]_i_1_n_0 ),
+        .Q(state[2]),
         .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
+  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0011,C_SYNC_FALN_EOL_LEADING:0000,C_SYNC_CALN_SOF_FIFO:0100,C_SYNC_LALN_SOF_LEADING:0111,C_SYNC_LALN_SOF_LAGGING:0110,C_SYNC_LALN_EOL_LAGGING:1000,C_SYNC_CALN_SOF_VTG:0101,C_SYNC_IDLE:0001,C_SYNC_LALN_EOL_LEADING:1100,C_SYNC_FALN_ACTIVE:0010,C_SYNC_FALN_LOCK:1011,C_SYNC_FALN_SOF_LAGGING:1010,C_SYNC_FALN_SOF_LEADING:1001" *) 
   FDRE #(
     .INIT(1'b0)) 
-    \FSM_onehot_state_reg[4] 
+    \FSM_sequential_state_reg[3] 
        (.C(aclk),
         .CE(vid_io_out_ce),
-        .D(D),
-        .Q(Q[1]),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[5] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[5]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[5] ),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[6] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[6]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[6] ),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[7] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[7]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[7] ),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[8] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[8]_i_1_n_0 ),
-        .Q(Q[2]),
-        .R(SR));
-  (* FSM_ENCODED_STATES = "C_SYNC_FALN_EOL_LAGGING:0000000001000,C_SYNC_FALN_EOL_LEADING:0000000000001,C_SYNC_CALN_SOF_FIFO:0000000010000,C_SYNC_LALN_SOF_LEADING:0000001000000,C_SYNC_LALN_SOF_LAGGING:0000000100000,C_SYNC_LALN_EOL_LAGGING:0000010000000,C_SYNC_CALN_SOF_VTG:0000100000000,C_SYNC_IDLE:0000000000010,C_SYNC_LALN_EOL_LEADING:1000000000000,C_SYNC_FALN_ACTIVE:0000000000100,C_SYNC_FALN_LOCK:0100000000000,C_SYNC_FALN_SOF_LAGGING:0010000000000,C_SYNC_FALN_SOF_LEADING:0001000000000" *) 
-  FDRE #(
-    .INIT(1'b0)) 
-    \FSM_onehot_state_reg[9] 
-       (.C(aclk),
-        .CE(vid_io_out_ce),
-        .D(\FSM_onehot_state[9]_i_1_n_0 ),
-        .Q(\FSM_onehot_state_reg_n_0_[9] ),
+        .D(\FSM_sequential_state[3]_i_1_n_0 ),
+        .Q(state[3]),
         .R(SR));
   LUT1 #(
     .INIT(2'h1)) 
     XPM_FIFO_SYNC_INST_i_1
        (.I0(aresetn),
         .O(SR));
-  LUT6 #(
-    .INIT(64'h1F1F1F1FFF1F1F1F)) 
+  LUT4 #(
+    .INIT(16'hFF40)) 
     \fifo_eol_cnt[0]_i_1 
-       (.I0(state_reg[1]),
-        .I1(\fifo_pix_cnt_dly[12]_i_3_n_0 ),
-        .I2(aresetn),
-        .I3(vid_io_out_ce),
-        .I4(fifo_sof_dly),
-        .I5(dout[1]),
+       (.I0(dout[1]),
+        .I1(fifo_sof_dly),
+        .I2(vid_io_out_ce),
+        .I3(\fifo_pix_cnt_dly[12]_i_1_n_0 ),
         .O(\fifo_eol_cnt[0]_i_1_n_0 ));
   LUT2 #(
     .INIT(4'h8)) 
     \fifo_eol_cnt[0]_i_2 
-       (.I0(fifo_eol_re_dly),
-        .I1(vid_io_out_ce),
+       (.I0(vid_io_out_ce),
+        .I1(fifo_eol_re_dly),
         .O(\fifo_eol_cnt[0]_i_2_n_0 ));
   LUT1 #(
     .INIT(2'h1)) 
     \fifo_eol_cnt[0]_i_4 
        (.I0(fifo_eol_cnt_reg[0]),
         .O(\fifo_eol_cnt[0]_i_4_n_0 ));
+  LUT3 #(
+    .INIT(8'h08)) 
+    \fifo_eol_cnt_dly[12]_i_1 
+       (.I0(vid_io_out_ce),
+        .I1(fifo_sof_dly),
+        .I2(dout[1]),
+        .O(fifo_sof_cnt));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[0] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[0]),
         .Q(fifo_eol_cnt_dly[0]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[10] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[10]),
         .Q(fifo_eol_cnt_dly[10]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[11] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[11]),
         .Q(fifo_eol_cnt_dly[11]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[12] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[12]),
         .Q(fifo_eol_cnt_dly[12]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[1] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[1]),
         .Q(fifo_eol_cnt_dly[1]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[2] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[2]),
         .Q(fifo_eol_cnt_dly[2]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[3] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[3]),
         .Q(fifo_eol_cnt_dly[3]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[4] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[4]),
         .Q(fifo_eol_cnt_dly[4]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[5] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[5]),
         .Q(fifo_eol_cnt_dly[5]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[6] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[6]),
         .Q(fifo_eol_cnt_dly[6]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[7] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[7]),
         .Q(fifo_eol_cnt_dly[7]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[8] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[8]),
         .Q(fifo_eol_cnt_dly[8]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_dly_reg[9] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(fifo_eol_cnt_reg[9]),
         .Q(fifo_eol_cnt_dly[9]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_eol_cnt_reg[0] 
@@ -2427,30 +2355,30 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     fifo_eol_error1_carry_i_1
-       (.I0(fifo_eol_cnt_reg[10]),
-        .I1(fifo_eol_cnt_dly[10]),
-        .I2(fifo_eol_cnt_dly[9]),
-        .I3(fifo_eol_cnt_reg[9]),
+       (.I0(fifo_eol_cnt_reg[9]),
+        .I1(fifo_eol_cnt_dly[9]),
+        .I2(fifo_eol_cnt_reg[10]),
+        .I3(fifo_eol_cnt_dly[10]),
         .I4(fifo_eol_cnt_dly[11]),
         .I5(fifo_eol_cnt_reg[11]),
         .O(fifo_eol_error1_carry_i_1_n_0));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     fifo_eol_error1_carry_i_2
-       (.I0(fifo_eol_cnt_reg[7]),
-        .I1(fifo_eol_cnt_dly[7]),
-        .I2(fifo_eol_cnt_dly[6]),
-        .I3(fifo_eol_cnt_reg[6]),
+       (.I0(fifo_eol_cnt_reg[6]),
+        .I1(fifo_eol_cnt_dly[6]),
+        .I2(fifo_eol_cnt_reg[7]),
+        .I3(fifo_eol_cnt_dly[7]),
         .I4(fifo_eol_cnt_dly[8]),
         .I5(fifo_eol_cnt_reg[8]),
         .O(fifo_eol_error1_carry_i_2_n_0));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     fifo_eol_error1_carry_i_3
-       (.I0(fifo_eol_cnt_reg[4]),
-        .I1(fifo_eol_cnt_dly[4]),
-        .I2(fifo_eol_cnt_dly[3]),
-        .I3(fifo_eol_cnt_reg[3]),
+       (.I0(fifo_eol_cnt_reg[3]),
+        .I1(fifo_eol_cnt_dly[3]),
+        .I2(fifo_eol_cnt_reg[4]),
+        .I3(fifo_eol_cnt_dly[4]),
         .I4(fifo_eol_cnt_dly[5]),
         .I5(fifo_eol_cnt_reg[5]),
         .O(fifo_eol_error1_carry_i_3_n_0));
@@ -2459,47 +2387,47 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
     fifo_eol_error1_carry_i_4
        (.I0(fifo_eol_cnt_reg[1]),
         .I1(fifo_eol_cnt_dly[1]),
-        .I2(fifo_eol_cnt_dly[0]),
-        .I3(fifo_eol_cnt_reg[0]),
+        .I2(fifo_eol_cnt_reg[0]),
+        .I3(fifo_eol_cnt_dly[0]),
         .I4(fifo_eol_cnt_dly[2]),
         .I5(fifo_eol_cnt_reg[2]),
         .O(fifo_eol_error1_carry_i_4_n_0));
   LUT6 #(
-    .INIT(64'hFFFFFFFF04000000)) 
+    .INIT(64'hFFFFFFFF20000000)) 
     fifo_eol_error_i_1
-       (.I0(fifo_eol_error_i_2_n_0),
-        .I1(fifo_eol_error1),
-        .I2(dout[1]),
-        .I3(fifo_sof_dly),
-        .I4(vid_io_out_ce),
+       (.I0(fifo_eol_error1),
+        .I1(dout[1]),
+        .I2(fifo_sof_dly),
+        .I3(vid_io_out_ce),
+        .I4(fifo_eol_error_i_2_n_0),
         .I5(fifo_eol_error),
         .O(fifo_eol_error_i_1_n_0));
   LUT5 #(
-    .INIT(32'h00020000)) 
+    .INIT(32'hFFFFFFFE)) 
     fifo_eol_error_i_2
        (.I0(fifo_eol_error_i_3_n_0),
-        .I1(fifo_eol_cnt_dly[2]),
-        .I2(fifo_eol_cnt_dly[1]),
-        .I3(fifo_eol_cnt_dly[0]),
-        .I4(fifo_eol_error_i_4_n_0),
+        .I1(fifo_eol_error_i_4_n_0),
+        .I2(fifo_eol_cnt_dly[5]),
+        .I3(fifo_eol_cnt_dly[7]),
+        .I4(fifo_eol_cnt_dly[3]),
         .O(fifo_eol_error_i_2_n_0));
-  LUT4 #(
-    .INIT(16'h0001)) 
-    fifo_eol_error_i_3
-       (.I0(fifo_eol_cnt_dly[6]),
-        .I1(fifo_eol_cnt_dly[5]),
-        .I2(fifo_eol_cnt_dly[4]),
-        .I3(fifo_eol_cnt_dly[3]),
-        .O(fifo_eol_error_i_3_n_0));
   LUT6 #(
-    .INIT(64'h0000000000000001)) 
-    fifo_eol_error_i_4
-       (.I0(fifo_eol_cnt_dly[7]),
+    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+    fifo_eol_error_i_3
+       (.I0(fifo_eol_cnt_dly[12]),
         .I1(fifo_eol_cnt_dly[8]),
-        .I2(fifo_eol_cnt_dly[9]),
-        .I3(fifo_eol_cnt_dly[10]),
-        .I4(fifo_eol_cnt_dly[12]),
-        .I5(fifo_eol_cnt_dly[11]),
+        .I2(fifo_eol_cnt_dly[1]),
+        .I3(fifo_eol_cnt_dly[11]),
+        .I4(fifo_eol_cnt_dly[2]),
+        .I5(fifo_eol_cnt_dly[9]),
+        .O(fifo_eol_error_i_3_n_0));
+  LUT4 #(
+    .INIT(16'hFFFE)) 
+    fifo_eol_error_i_4
+       (.I0(fifo_eol_cnt_dly[6]),
+        .I1(fifo_eol_cnt_dly[0]),
+        .I2(fifo_eol_cnt_dly[10]),
+        .I3(fifo_eol_cnt_dly[4]),
         .O(fifo_eol_error_i_4_n_0));
   FDRE #(
     .INIT(1'b0)) 
@@ -2517,99 +2445,97 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .D(fifo_eol_re),
         .Q(fifo_eol_re_dly),
         .R(SR));
-  LUT5 #(
-    .INIT(32'hFF1F1F1F)) 
+  LUT6 #(
+    .INIT(64'h8F8F8F8F8FFF8F8F)) 
     \fifo_pix_cnt[0]_i_1 
-       (.I0(state_reg[1]),
-        .I1(\fifo_pix_cnt_dly[12]_i_3_n_0 ),
+       (.I0(fifo_eol_re_dly),
+        .I1(vid_io_out_ce),
         .I2(aresetn),
-        .I3(vid_io_out_ce),
-        .I4(fifo_eol_re_dly),
+        .I3(state[3]),
+        .I4(state[0]),
+        .I5(state[1]),
         .O(\fifo_pix_cnt[0]_i_1_n_0 ));
+  LUT2 #(
+    .INIT(4'h2)) 
+    \fifo_pix_cnt[0]_i_2 
+       (.I0(E),
+        .I1(empty),
+        .O(fifo_pix_cnt));
   LUT1 #(
     .INIT(2'h1)) 
     \fifo_pix_cnt[0]_i_4 
        (.I0(fifo_pix_cnt_reg[0]),
         .O(\fifo_pix_cnt[0]_i_4_n_0 ));
-  LUT3 #(
-    .INIT(8'h1F)) 
-    \fifo_pix_cnt_dly[12]_i_1 
-       (.I0(state_reg[1]),
-        .I1(\fifo_pix_cnt_dly[12]_i_3_n_0 ),
-        .I2(aresetn),
-        .O(fifo_eol_cnt1));
   LUT4 #(
-    .INIT(16'hE000)) 
+    .INIT(16'h04FF)) 
+    \fifo_pix_cnt_dly[12]_i_1 
+       (.I0(state[1]),
+        .I1(state[0]),
+        .I2(state[3]),
+        .I3(aresetn),
+        .O(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
+  LUT4 #(
+    .INIT(16'h8880)) 
     \fifo_pix_cnt_dly[12]_i_2 
-       (.I0(fifo_pix_cnt_dly1__11),
-        .I1(\fifo_pix_cnt_dly[12]_i_5_n_0 ),
-        .I2(fifo_eol_re_dly),
-        .I3(vid_io_out_ce),
+       (.I0(fifo_eol_re_dly),
+        .I1(vid_io_out_ce),
+        .I2(\fifo_pix_cnt_dly[12]_i_3_n_0 ),
+        .I3(\fifo_pix_cnt_dly[12]_i_4_n_0 ),
         .O(fifo_pix_cnt_dly_0));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+  LUT5 #(
+    .INIT(32'hFFFFFFFE)) 
     \fifo_pix_cnt_dly[12]_i_3 
-       (.I0(\FSM_onehot_state_reg_n_0_[10] ),
-        .I1(\FSM_onehot_state_reg_n_0_[3] ),
-        .I2(\FSM_onehot_state_reg_n_0_[2] ),
-        .I3(\FSM_onehot_state_reg_n_0_[9] ),
-        .I4(\FSM_onehot_state_reg_n_0_[5] ),
-        .I5(state_reg[3]),
+       (.I0(\fifo_pix_cnt_dly[12]_i_5_n_0 ),
+        .I1(\fifo_pix_cnt_dly[12]_i_6_n_0 ),
+        .I2(fifo_eol_cnt_reg[0]),
+        .I3(fifo_eol_cnt_reg[11]),
+        .I4(fifo_eol_cnt_reg[1]),
         .O(\fifo_pix_cnt_dly[12]_i_3_n_0 ));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+  LUT5 #(
+    .INIT(32'hFFFFFFFE)) 
     \fifo_pix_cnt_dly[12]_i_4 
-       (.I0(\fifo_pix_cnt_dly[12]_i_6_n_0 ),
-        .I1(fifo_pix_cnt_dly[3]),
-        .I2(fifo_pix_cnt_dly[2]),
-        .I3(fifo_pix_cnt_dly[5]),
-        .I4(fifo_pix_cnt_dly[4]),
-        .I5(\fifo_pix_cnt_dly[12]_i_7_n_0 ),
-        .O(fifo_pix_cnt_dly1__11));
+       (.I0(\fifo_pix_cnt_dly[12]_i_7_n_0 ),
+        .I1(\fifo_pix_cnt_dly[12]_i_8_n_0 ),
+        .I2(fifo_pix_cnt_dly[4]),
+        .I3(fifo_pix_cnt_dly[6]),
+        .I4(fifo_pix_cnt_dly[1]),
+        .O(\fifo_pix_cnt_dly[12]_i_4_n_0 ));
   LUT6 #(
     .INIT(64'hFFFFFFFFFFFFFFFE)) 
     \fifo_pix_cnt_dly[12]_i_5 
-       (.I0(\fifo_pix_cnt_dly[12]_i_8_n_0 ),
-        .I1(fifo_eol_cnt_reg[3]),
-        .I2(fifo_eol_cnt_reg[2]),
+       (.I0(fifo_eol_cnt_reg[6]),
+        .I1(fifo_eol_cnt_reg[4]),
+        .I2(fifo_eol_cnt_reg[3]),
         .I3(fifo_eol_cnt_reg[5]),
-        .I4(fifo_eol_cnt_reg[4]),
-        .I5(\fifo_pix_cnt_dly[12]_i_9_n_0 ),
+        .I4(fifo_eol_cnt_reg[7]),
+        .I5(fifo_eol_cnt_reg[10]),
         .O(\fifo_pix_cnt_dly[12]_i_5_n_0 ));
   LUT4 #(
     .INIT(16'hFFFE)) 
     \fifo_pix_cnt_dly[12]_i_6 
-       (.I0(fifo_pix_cnt_dly[1]),
-        .I1(fifo_pix_cnt_dly[7]),
-        .I2(fifo_pix_cnt_dly[6]),
-        .I3(fifo_pix_cnt_dly[9]),
+       (.I0(fifo_eol_cnt_reg[12]),
+        .I1(fifo_eol_cnt_reg[8]),
+        .I2(fifo_eol_cnt_reg[9]),
+        .I3(fifo_eol_cnt_reg[2]),
         .O(\fifo_pix_cnt_dly[12]_i_6_n_0 ));
-  LUT5 #(
-    .INIT(32'hFFFFFFFE)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFFFFFFFFFE)) 
     \fifo_pix_cnt_dly[12]_i_7 
-       (.I0(fifo_pix_cnt_dly[0]),
-        .I1(fifo_pix_cnt_dly[11]),
-        .I2(fifo_pix_cnt_dly[8]),
+       (.I0(fifo_pix_cnt_dly[3]),
+        .I1(fifo_pix_cnt_dly[10]),
+        .I2(fifo_pix_cnt_dly[0]),
         .I3(fifo_pix_cnt_dly[12]),
-        .I4(fifo_pix_cnt_dly[10]),
+        .I4(fifo_pix_cnt_dly[11]),
+        .I5(fifo_pix_cnt_dly[9]),
         .O(\fifo_pix_cnt_dly[12]_i_7_n_0 ));
   LUT4 #(
     .INIT(16'hFFFE)) 
     \fifo_pix_cnt_dly[12]_i_8 
-       (.I0(fifo_eol_cnt_reg[1]),
-        .I1(fifo_eol_cnt_reg[7]),
-        .I2(fifo_eol_cnt_reg[6]),
-        .I3(fifo_eol_cnt_reg[9]),
+       (.I0(fifo_pix_cnt_dly[7]),
+        .I1(fifo_pix_cnt_dly[5]),
+        .I2(fifo_pix_cnt_dly[8]),
+        .I3(fifo_pix_cnt_dly[2]),
         .O(\fifo_pix_cnt_dly[12]_i_8_n_0 ));
-  LUT5 #(
-    .INIT(32'hFFFFFFFE)) 
-    \fifo_pix_cnt_dly[12]_i_9 
-       (.I0(fifo_eol_cnt_reg[0]),
-        .I1(fifo_eol_cnt_reg[11]),
-        .I2(fifo_eol_cnt_reg[8]),
-        .I3(fifo_eol_cnt_reg[12]),
-        .I4(fifo_eol_cnt_reg[10]),
-        .O(\fifo_pix_cnt_dly[12]_i_9_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[0] 
@@ -2617,7 +2543,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[0]),
         .Q(fifo_pix_cnt_dly[0]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[10] 
@@ -2625,7 +2551,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[10]),
         .Q(fifo_pix_cnt_dly[10]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[11] 
@@ -2633,7 +2559,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[11]),
         .Q(fifo_pix_cnt_dly[11]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[12] 
@@ -2641,7 +2567,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[12]),
         .Q(fifo_pix_cnt_dly[12]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[1] 
@@ -2649,7 +2575,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[1]),
         .Q(fifo_pix_cnt_dly[1]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[2] 
@@ -2657,7 +2583,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[2]),
         .Q(fifo_pix_cnt_dly[2]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[3] 
@@ -2665,7 +2591,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[3]),
         .Q(fifo_pix_cnt_dly[3]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[4] 
@@ -2673,7 +2599,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[4]),
         .Q(fifo_pix_cnt_dly[4]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[5] 
@@ -2681,7 +2607,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[5]),
         .Q(fifo_pix_cnt_dly[5]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[6] 
@@ -2689,7 +2615,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[6]),
         .Q(fifo_pix_cnt_dly[6]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[7] 
@@ -2697,7 +2623,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[7]),
         .Q(fifo_pix_cnt_dly[7]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[8] 
@@ -2705,7 +2631,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[8]),
         .Q(fifo_pix_cnt_dly[8]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_dly_reg[9] 
@@ -2713,7 +2639,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(fifo_pix_cnt_dly_0),
         .D(fifo_pix_cnt_reg[9]),
         .Q(fifo_pix_cnt_dly[9]),
-        .R(fifo_eol_cnt1));
+        .R(\fifo_pix_cnt_dly[12]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_pix_cnt_reg[0] 
@@ -2873,53 +2799,59 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     fifo_pix_error1_carry_i_1
-       (.I0(fifo_pix_cnt_reg[11]),
-        .I1(fifo_pix_cnt_dly[11]),
-        .I2(fifo_pix_cnt_reg[9]),
-        .I3(fifo_pix_cnt_dly[9]),
-        .I4(fifo_pix_cnt_reg[10]),
-        .I5(fifo_pix_cnt_dly[10]),
+       (.I0(fifo_pix_cnt_reg[9]),
+        .I1(fifo_pix_cnt_dly[9]),
+        .I2(fifo_pix_cnt_reg[10]),
+        .I3(fifo_pix_cnt_dly[10]),
+        .I4(fifo_pix_cnt_dly[11]),
+        .I5(fifo_pix_cnt_reg[11]),
         .O(fifo_pix_error1_carry_i_1_n_0));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     fifo_pix_error1_carry_i_2
-       (.I0(fifo_pix_cnt_reg[7]),
-        .I1(fifo_pix_cnt_dly[7]),
-        .I2(fifo_pix_cnt_reg[6]),
-        .I3(fifo_pix_cnt_dly[6]),
-        .I4(fifo_pix_cnt_reg[8]),
-        .I5(fifo_pix_cnt_dly[8]),
+       (.I0(fifo_pix_cnt_reg[6]),
+        .I1(fifo_pix_cnt_dly[6]),
+        .I2(fifo_pix_cnt_reg[7]),
+        .I3(fifo_pix_cnt_dly[7]),
+        .I4(fifo_pix_cnt_dly[8]),
+        .I5(fifo_pix_cnt_reg[8]),
         .O(fifo_pix_error1_carry_i_2_n_0));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     fifo_pix_error1_carry_i_3
-       (.I0(fifo_pix_cnt_reg[5]),
-        .I1(fifo_pix_cnt_dly[5]),
+       (.I0(fifo_pix_cnt_reg[4]),
+        .I1(fifo_pix_cnt_dly[4]),
         .I2(fifo_pix_cnt_reg[3]),
         .I3(fifo_pix_cnt_dly[3]),
-        .I4(fifo_pix_cnt_reg[4]),
-        .I5(fifo_pix_cnt_dly[4]),
+        .I4(fifo_pix_cnt_dly[5]),
+        .I5(fifo_pix_cnt_reg[5]),
         .O(fifo_pix_error1_carry_i_3_n_0));
   LUT6 #(
     .INIT(64'h9009000000009009)) 
     fifo_pix_error1_carry_i_4
-       (.I0(fifo_pix_cnt_reg[2]),
-        .I1(fifo_pix_cnt_dly[2]),
+       (.I0(fifo_pix_cnt_reg[1]),
+        .I1(fifo_pix_cnt_dly[1]),
         .I2(fifo_pix_cnt_reg[0]),
         .I3(fifo_pix_cnt_dly[0]),
-        .I4(fifo_pix_cnt_reg[1]),
-        .I5(fifo_pix_cnt_dly[1]),
+        .I4(fifo_pix_cnt_dly[2]),
+        .I5(fifo_pix_cnt_reg[2]),
         .O(fifo_pix_error1_carry_i_4_n_0));
-  LUT6 #(
-    .INIT(64'hA000FFFFA0008000)) 
+  LUT5 #(
+    .INIT(32'hFDFF8888)) 
     fifo_pix_error_i_1
-       (.I0(fifo_pix_cnt_dly1__11),
-        .I1(vid_io_out_ce),
-        .I2(fifo_eol_re_dly),
-        .I3(fifo_pix_error1),
-        .I4(\fifo_eol_cnt_dly_reg[12]_0 ),
-        .I5(fifo_pix_error),
+       (.I0(vid_io_out_ce),
+        .I1(fifo_pix_error0),
+        .I2(dout[1]),
+        .I3(fifo_sof_dly),
+        .I4(fifo_pix_error),
         .O(fifo_pix_error_i_1_n_0));
+  LUT3 #(
+    .INIT(8'h80)) 
+    fifo_pix_error_i_2
+       (.I0(\fifo_pix_cnt_dly[12]_i_4_n_0 ),
+        .I1(fifo_pix_error1),
+        .I2(fifo_eol_re_dly),
+        .O(fifo_pix_error0));
   FDRE #(
     .INIT(1'b0)) 
     fifo_pix_error_reg
@@ -2928,153 +2860,144 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .D(fifo_pix_error_i_1_n_0),
         .Q(fifo_pix_error),
         .R(SR));
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \fifo_sof_cnt[0]_i_1 
        (.I0(fifo_sof_cnt_reg[0]),
         .O(p_0_in__0[0]));
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair30" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \fifo_sof_cnt[1]_i_1 
        (.I0(fifo_sof_cnt_reg[0]),
         .I1(fifo_sof_cnt_reg[1]),
         .O(p_0_in__0[1]));
-  (* SOFT_HLUTNM = "soft_lutpair33" *) 
+  (* SOFT_HLUTNM = "soft_lutpair22" *) 
   LUT3 #(
-    .INIT(8'h78)) 
+    .INIT(8'h6A)) 
     \fifo_sof_cnt[2]_i_1 
-       (.I0(fifo_sof_cnt_reg[0]),
-        .I1(fifo_sof_cnt_reg[1]),
-        .I2(fifo_sof_cnt_reg[2]),
-        .O(p_0_in__0[2]));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
-  LUT4 #(
-    .INIT(16'h7F80)) 
-    \fifo_sof_cnt[3]_i_1 
        (.I0(fifo_sof_cnt_reg[2]),
         .I1(fifo_sof_cnt_reg[1]),
         .I2(fifo_sof_cnt_reg[0]),
-        .I3(fifo_sof_cnt_reg[3]),
-        .O(p_0_in__0[3]));
-  (* SOFT_HLUTNM = "soft_lutpair17" *) 
-  LUT5 #(
-    .INIT(32'h7FFF8000)) 
-    \fifo_sof_cnt[4]_i_1 
-       (.I0(fifo_sof_cnt_reg[0]),
-        .I1(fifo_sof_cnt_reg[1]),
-        .I2(fifo_sof_cnt_reg[2]),
-        .I3(fifo_sof_cnt_reg[3]),
-        .I4(fifo_sof_cnt_reg[4]),
-        .O(p_0_in__0[4]));
-  LUT6 #(
-    .INIT(64'h7FFFFFFF80000000)) 
-    \fifo_sof_cnt[5]_i_1 
+        .O(p_0_in__0[2]));
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  LUT4 #(
+    .INIT(16'h6AAA)) 
+    \fifo_sof_cnt[3]_i_1 
        (.I0(fifo_sof_cnt_reg[3]),
         .I1(fifo_sof_cnt_reg[2]),
         .I2(fifo_sof_cnt_reg[1]),
         .I3(fifo_sof_cnt_reg[0]),
-        .I4(fifo_sof_cnt_reg[4]),
-        .I5(fifo_sof_cnt_reg[5]),
-        .O(p_0_in__0[5]));
-  LUT6 #(
-    .INIT(64'hF7FFFFFF08000000)) 
-    \fifo_sof_cnt[6]_i_1 
-       (.I0(fifo_sof_cnt_reg[5]),
-        .I1(fifo_sof_cnt_reg[4]),
-        .I2(\fifo_sof_cnt[6]_i_2_n_0 ),
+        .O(p_0_in__0[3]));
+  (* SOFT_HLUTNM = "soft_lutpair18" *) 
+  LUT5 #(
+    .INIT(32'h6AAAAAAA)) 
+    \fifo_sof_cnt[4]_i_1 
+       (.I0(fifo_sof_cnt_reg[4]),
+        .I1(fifo_sof_cnt_reg[0]),
+        .I2(fifo_sof_cnt_reg[1]),
         .I3(fifo_sof_cnt_reg[2]),
         .I4(fifo_sof_cnt_reg[3]),
-        .I5(fifo_sof_cnt_reg[6]),
-        .O(p_0_in__0[6]));
-  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+        .O(p_0_in__0[4]));
+  LUT6 #(
+    .INIT(64'h6AAAAAAAAAAAAAAA)) 
+    \fifo_sof_cnt[5]_i_1 
+       (.I0(fifo_sof_cnt_reg[5]),
+        .I1(fifo_sof_cnt_reg[3]),
+        .I2(fifo_sof_cnt_reg[2]),
+        .I3(fifo_sof_cnt_reg[1]),
+        .I4(fifo_sof_cnt_reg[0]),
+        .I5(fifo_sof_cnt_reg[4]),
+        .O(p_0_in__0[5]));
   LUT2 #(
-    .INIT(4'h7)) 
-    \fifo_sof_cnt[6]_i_2 
-       (.I0(fifo_sof_cnt_reg[1]),
-        .I1(fifo_sof_cnt_reg[0]),
-        .O(\fifo_sof_cnt[6]_i_2_n_0 ));
+    .INIT(4'h9)) 
+    \fifo_sof_cnt[6]_i_1 
+       (.I0(\fifo_sof_cnt[7]_i_2_n_0 ),
+        .I1(fifo_sof_cnt_reg[6]),
+        .O(p_0_in__0[6]));
+  (* SOFT_HLUTNM = "soft_lutpair24" *) 
   LUT3 #(
-    .INIT(8'hD2)) 
+    .INIT(8'h9A)) 
     \fifo_sof_cnt[7]_i_1 
-       (.I0(fifo_sof_cnt_reg[6]),
+       (.I0(fifo_sof_cnt_reg[7]),
         .I1(\fifo_sof_cnt[7]_i_2_n_0 ),
-        .I2(fifo_sof_cnt_reg[7]),
+        .I2(fifo_sof_cnt_reg[6]),
         .O(p_0_in__0[7]));
   LUT6 #(
     .INIT(64'h7FFFFFFFFFFFFFFF)) 
     \fifo_sof_cnt[7]_i_2 
-       (.I0(fifo_sof_cnt_reg[3]),
-        .I1(fifo_sof_cnt_reg[2]),
+       (.I0(fifo_sof_cnt_reg[4]),
+        .I1(fifo_sof_cnt_reg[0]),
         .I2(fifo_sof_cnt_reg[1]),
-        .I3(fifo_sof_cnt_reg[0]),
-        .I4(fifo_sof_cnt_reg[4]),
+        .I3(fifo_sof_cnt_reg[2]),
+        .I4(fifo_sof_cnt_reg[3]),
         .I5(fifo_sof_cnt_reg[5]),
         .O(\fifo_sof_cnt[7]_i_2_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[0] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[0]),
         .Q(fifo_sof_cnt_reg[0]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[1] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[1]),
         .Q(fifo_sof_cnt_reg[1]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[2] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[2]),
         .Q(fifo_sof_cnt_reg[2]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[3] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[3]),
         .Q(fifo_sof_cnt_reg[3]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[4] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[4]),
         .Q(fifo_sof_cnt_reg[4]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[5] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[5]),
         .Q(fifo_sof_cnt_reg[5]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[6] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[6]),
         .Q(fifo_sof_cnt_reg[6]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \fifo_sof_cnt_reg[7] 
        (.C(aclk),
-        .CE(\fifo_eol_cnt_dly_reg[12]_0 ),
+        .CE(fifo_sof_cnt),
         .D(p_0_in__0[7]),
         .Q(fifo_sof_cnt_reg[7]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     fifo_sof_dly_reg
@@ -3083,39 +3006,16 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .D(dout[1]),
         .Q(fifo_sof_dly),
         .R(SR));
-  LUT2 #(
-    .INIT(4'h8)) 
+  LUT6 #(
+    .INIT(64'hAA88AAAA00000020)) 
     \in_data_mux[23]_i_1 
        (.I0(vid_io_out_ce),
-        .I1(FIFO_RD_EN0),
+        .I1(state[1]),
+        .I2(state[0]),
+        .I3(state[3]),
+        .I4(state[2]),
+        .I5(vtg_active_video),
         .O(E));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFA2)) 
-    \in_data_mux[23]_i_2 
-       (.I0(vtg_active_video),
-        .I1(\in_data_mux[23]_i_3_n_0 ),
-        .I2(\fifo_pix_cnt_dly[12]_i_3_n_0 ),
-        .I3(Q[0]),
-        .I4(Q[2]),
-        .I5(fifo_force_rd),
-        .O(FIFO_RD_EN0));
-  LUT6 #(
-    .INIT(64'h5555555555555557)) 
-    \in_data_mux[23]_i_3 
-       (.I0(state_reg[1]),
-        .I1(Q[2]),
-        .I2(\FSM_onehot_state_reg_n_0_[2] ),
-        .I3(\FSM_onehot_state_reg_n_0_[12] ),
-        .I4(\FSM_onehot_state_reg_n_0_[6] ),
-        .I5(\in_data_mux[23]_i_4_n_0 ),
-        .O(\in_data_mux[23]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair18" *) 
-  LUT2 #(
-    .INIT(4'hE)) 
-    \in_data_mux[23]_i_4 
-       (.I0(fifo_force_rd),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .O(\in_data_mux[23]_i_4_n_0 ));
   LUT3 #(
     .INIT(8'h7F)) 
     \in_de_mux[0]_i_1 
@@ -3123,21 +3023,28 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .I1(src_in),
         .I2(fivid_reset_full_frame),
         .O(aresetn_0));
+  LUT4 #(
+    .INIT(16'h0080)) 
+    locked_i_1
+       (.I0(state[1]),
+        .I1(state[0]),
+        .I2(state[3]),
+        .I3(state[2]),
+        .O(locked_i_1_n_0));
   FDRE locked_reg
        (.C(aclk),
         .CE(1'b1),
-        .D(p_4_in),
+        .D(locked_i_1_n_0),
         .Q(src_in),
         .R(1'b0));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFBF00FFFF)) 
+  LUT5 #(
+    .INIT(32'hFFFFF700)) 
     sof_ignore_i_1
-       (.I0(dout[2]),
+       (.I0(\fifo_pix_cnt_dly[12]_i_3_n_0 ),
         .I1(vid_io_out_ce),
-        .I2(\fifo_pix_cnt_dly[12]_i_5_n_0 ),
+        .I2(dout[2]),
         .I3(sof_ignore),
-        .I4(aresetn),
-        .I5(Q[0]),
+        .I4(\vtg_lag[0]_i_1_n_0 ),
         .O(sof_ignore_i_1_n_0));
   FDRE #(
     .INIT(1'b1)) 
@@ -3147,44 +3054,40 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .D(sof_ignore_i_1_n_0),
         .Q(sof_ignore),
         .R(1'b0));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+  (* SOFT_HLUTNM = "soft_lutpair21" *) 
+  LUT4 #(
+    .INIT(16'hEE19)) 
     \state_dly[0]_i_1 
-       (.I0(fifo_force_rd),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .I2(\FSM_onehot_state_reg_n_0_[6] ),
-        .I3(\FSM_onehot_state_reg_n_0_[12] ),
-        .I4(\FSM_onehot_state_reg_n_0_[2] ),
-        .I5(Q[2]),
+       (.I0(state[3]),
+        .I1(state[0]),
+        .I2(state[1]),
+        .I3(state[2]),
         .O(state_reg[0]));
-  LUT6 #(
-    .INIT(64'hFFFFFFFFFFFFFFFE)) 
+  (* SOFT_HLUTNM = "soft_lutpair23" *) 
+  LUT4 #(
+    .INIT(16'h4037)) 
     \state_dly[1]_i_1 
-       (.I0(\FSM_onehot_state_reg_n_0_[6] ),
-        .I1(Q[1]),
-        .I2(\FSM_onehot_state_reg_n_0_[7] ),
-        .I3(\FSM_onehot_state_reg_n_0_[10] ),
-        .I4(fifo_force_rd),
-        .I5(\FSM_onehot_state_reg_n_0_[2] ),
+       (.I0(state[3]),
+        .I1(state[2]),
+        .I2(state[1]),
+        .I3(state[0]),
         .O(state_reg[1]));
-  (* SOFT_HLUTNM = "soft_lutpair11" *) 
-  LUT5 #(
-    .INIT(32'hFFFFFFFE)) 
+  LUT4 #(
+    .INIT(16'h026A)) 
     \state_dly[2]_i_1 
-       (.I0(\FSM_onehot_state_reg_n_0_[5] ),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .I2(\FSM_onehot_state_reg_n_0_[2] ),
-        .I3(\FSM_onehot_state_reg_n_0_[3] ),
-        .I4(\FSM_onehot_state_reg_n_0_[10] ),
+       (.I0(state[1]),
+        .I1(state[0]),
+        .I2(state[3]),
+        .I3(state[2]),
         .O(state_reg[2]));
-  LUT5 #(
-    .INIT(32'hFFFFFFFE)) 
+  (* SOFT_HLUTNM = "soft_lutpair26" *) 
+  LUT4 #(
+    .INIT(16'hE8CA)) 
     \state_dly[3]_i_1 
-       (.I0(\FSM_onehot_state_reg_n_0_[6] ),
-        .I1(\FSM_onehot_state_reg_n_0_[12] ),
-        .I2(\FSM_onehot_state_reg_n_0_[7] ),
-        .I3(p_4_in),
-        .I4(\FSM_onehot_state_reg_n_0_[5] ),
+       (.I0(state[3]),
+        .I1(state[2]),
+        .I2(state[1]),
+        .I3(state[0]),
         .O(state_reg[3]));
   FDRE #(
     .INIT(1'b0)) 
@@ -3218,126 +3121,173 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .D(state_reg[3]),
         .Q(state_dly[3]),
         .R(SR));
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000010)) 
     \status_reg[0]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(Q[0]),
-        .I2(status[0]),
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[0]),
         .O(\status_reg[0]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000002)) 
     \status_reg[10]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[7] ),
-        .I2(status[10]),
+       (.I0(state[3]),
+        .I1(state[2]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[10]),
         .O(\status_reg[10]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000080)) 
     \status_reg[11]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[6] ),
-        .I2(status[11]),
+       (.I0(state[1]),
+        .I1(state[2]),
+        .I2(state[0]),
+        .I3(state[3]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[11]),
         .O(\status_reg[11]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair26" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000020)) 
     \status_reg[12]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[5] ),
-        .I2(status[12]),
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[1]),
+        .I3(state[0]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[12]),
         .O(\status_reg[12]_i_1_n_0 ));
   LUT6 #(
-    .INIT(64'hBEFFFFBE00000000)) 
+    .INIT(64'h55555555557D7D55)) 
     \status_reg[12]_i_2 
-       (.I0(\status_reg[12]_i_3_n_0 ),
-        .I1(state_dly[3]),
-        .I2(state_reg[3]),
-        .I3(state_dly[0]),
-        .I4(state_reg[0]),
-        .I5(vid_io_out_ce),
+       (.I0(vid_io_out_ce),
+        .I1(\status_reg[12]_i_3_n_0 ),
+        .I2(state_dly[3]),
+        .I3(\status_reg[12]_i_4_n_0 ),
+        .I4(state_dly[2]),
+        .I5(\status_reg[12]_i_5_n_0 ),
         .O(\status_reg[12]_i_2_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
   LUT4 #(
-    .INIT(16'h6FF6)) 
+    .INIT(16'h063F)) 
     \status_reg[12]_i_3 
-       (.I0(state_dly[1]),
-        .I1(state_reg[1]),
-        .I2(state_dly[2]),
-        .I3(state_reg[2]),
+       (.I0(state[0]),
+        .I1(state[1]),
+        .I2(state[2]),
+        .I3(state[3]),
         .O(\status_reg[12]_i_3_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  (* SOFT_HLUTNM = "soft_lutpair19" *) 
+  LUT4 #(
+    .INIT(16'hE8BF)) 
+    \status_reg[12]_i_4 
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .O(\status_reg[12]_i_4_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFEE7EDD55B7E7BB)) 
+    \status_reg[12]_i_5 
+       (.I0(state_dly[0]),
+        .I1(state[0]),
+        .I2(state[1]),
+        .I3(state[2]),
+        .I4(state[3]),
+        .I5(state_dly[1]),
+        .O(\status_reg[12]_i_5_n_0 ));
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000040)) 
     \status_reg[1]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(Q[2]),
-        .I2(status[1]),
+       (.I0(state[1]),
+        .I1(state[2]),
+        .I2(state[0]),
+        .I3(state[3]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[1]),
         .O(\status_reg[1]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair31" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000004)) 
     \status_reg[2]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(Q[1]),
-        .I2(status[2]),
+       (.I0(state[3]),
+        .I1(state[2]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[2]),
         .O(\status_reg[2]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000001)) 
     \status_reg[3]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(fifo_force_rd),
-        .I2(status[3]),
+       (.I0(state[0]),
+        .I1(state[2]),
+        .I2(state[1]),
+        .I3(state[3]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[3]),
         .O(\status_reg[3]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair30" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00001000)) 
     \status_reg[4]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[3] ),
-        .I2(status[4]),
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[4]),
         .O(\status_reg[4]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000040)) 
     \status_reg[5]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[9] ),
-        .I2(status[5]),
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[5]),
         .O(\status_reg[5]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair29" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000040)) 
     \status_reg[6]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[10] ),
-        .I2(status[6]),
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[1]),
+        .I3(state[0]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[6]),
         .O(\status_reg[6]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000010)) 
     \status_reg[7]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[2] ),
-        .I2(status[7]),
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[1]),
+        .I3(state[0]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[7]),
         .O(\status_reg[7]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair28" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00004000)) 
     \status_reg[8]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(p_4_in),
-        .I2(status[8]),
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[8]),
         .O(\status_reg[8]_i_1_n_0 ));
-  (* SOFT_HLUTNM = "soft_lutpair27" *) 
-  LUT3 #(
-    .INIT(8'hF8)) 
+  LUT6 #(
+    .INIT(64'hFFFFFFFF00000008)) 
     \status_reg[9]_i_1 
-       (.I0(\status_reg[12]_i_2_n_0 ),
-        .I1(\FSM_onehot_state_reg_n_0_[12] ),
-        .I2(status[9]),
+       (.I0(state[3]),
+        .I1(state[2]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(\status_reg[12]_i_2_n_0 ),
+        .I5(status[9]),
         .O(\status_reg[9]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
@@ -3539,16 +3489,6 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .D(\status_reg[9]_i_1_n_0 ),
         .Q(status[9]),
         .R(SR));
-  LUT6 #(
-    .INIT(64'hF0F0F0F0F0F0F0E0)) 
-    vtg_ce_INST_0
-       (.I0(Q[0]),
-        .I1(p_4_in),
-        .I2(vid_io_out_ce),
-        .I3(\FSM_onehot_state_reg_n_0_[10] ),
-        .I4(\FSM_onehot_state_reg_n_0_[3] ),
-        .I5(\FSM_onehot_state_reg_n_0_[2] ),
-        .O(vtg_ce));
   FDRE #(
     .INIT(1'b0)) 
     vtg_de_dly_reg
@@ -3557,18 +3497,23 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .D(vtg_active_video),
         .Q(vtg_de_dly),
         .R(SR));
-  LUT2 #(
-    .INIT(4'hB)) 
+  LUT5 #(
+    .INIT(32'h0010FFFF)) 
     \vtg_lag[0]_i_1 
-       (.I0(Q[0]),
-        .I1(aresetn),
-        .O(sof_ignore0));
-  LUT3 #(
-    .INIT(8'hE0)) 
+       (.I0(state[2]),
+        .I1(state[3]),
+        .I2(state[0]),
+        .I3(state[1]),
+        .I4(aresetn),
+        .O(\vtg_lag[0]_i_1_n_0 ));
+  LUT5 #(
+    .INIT(32'h00080002)) 
     \vtg_lag[0]_i_2 
-       (.I0(\FSM_onehot_state_reg_n_0_[9] ),
-        .I1(fifo_force_rd),
-        .I2(vid_io_out_ce),
+       (.I0(vid_io_out_ce),
+        .I1(state[3]),
+        .I2(state[1]),
+        .I3(state[2]),
+        .I4(state[0]),
         .O(vtg_lag));
   LUT1 #(
     .INIT(2'h1)) 
@@ -3582,7 +3527,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[0]_i_3_n_7 ),
         .Q(vtg_lag_reg[0]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[0]_i_3 
        (.CI(1'b0),
@@ -3598,7 +3543,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[8]_i_1_n_5 ),
         .Q(vtg_lag_reg__0[10]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[11] 
@@ -3606,7 +3551,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[8]_i_1_n_4 ),
         .Q(vtg_lag_reg__0[11]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[12] 
@@ -3614,7 +3559,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[12]_i_1_n_7 ),
         .Q(vtg_lag_reg__0[12]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[12]_i_1 
        (.CI(\vtg_lag_reg[8]_i_1_n_0 ),
@@ -3630,7 +3575,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[12]_i_1_n_6 ),
         .Q(vtg_lag_reg__0[13]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[14] 
@@ -3638,7 +3583,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[12]_i_1_n_5 ),
         .Q(vtg_lag_reg__0[14]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[15] 
@@ -3646,7 +3591,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[12]_i_1_n_4 ),
         .Q(vtg_lag_reg__0[15]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[16] 
@@ -3654,7 +3599,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[16]_i_1_n_7 ),
         .Q(vtg_lag_reg__0[16]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[16]_i_1 
        (.CI(\vtg_lag_reg[12]_i_1_n_0 ),
@@ -3670,7 +3615,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[16]_i_1_n_6 ),
         .Q(vtg_lag_reg__0[17]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[18] 
@@ -3678,7 +3623,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[16]_i_1_n_5 ),
         .Q(vtg_lag_reg__0[18]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[19] 
@@ -3686,7 +3631,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[16]_i_1_n_4 ),
         .Q(vtg_lag_reg__0[19]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[1] 
@@ -3694,7 +3639,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[0]_i_3_n_6 ),
         .Q(vtg_lag_reg[1]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[20] 
@@ -3702,7 +3647,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[20]_i_1_n_7 ),
         .Q(vtg_lag_reg__0[20]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[20]_i_1 
        (.CI(\vtg_lag_reg[16]_i_1_n_0 ),
@@ -3718,7 +3663,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[20]_i_1_n_6 ),
         .Q(vtg_lag_reg__0[21]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[22] 
@@ -3726,7 +3671,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[20]_i_1_n_5 ),
         .Q(vtg_lag_reg__0[22]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[23] 
@@ -3734,7 +3679,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[20]_i_1_n_4 ),
         .Q(vtg_lag_reg__0[23]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[24] 
@@ -3742,7 +3687,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[24]_i_1_n_7 ),
         .Q(vtg_lag_reg__0[24]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[24]_i_1 
        (.CI(\vtg_lag_reg[20]_i_1_n_0 ),
@@ -3758,7 +3703,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[24]_i_1_n_6 ),
         .Q(vtg_lag_reg__0[25]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[26] 
@@ -3766,7 +3711,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[24]_i_1_n_5 ),
         .Q(vtg_lag_reg__0[26]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[27] 
@@ -3774,7 +3719,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[24]_i_1_n_4 ),
         .Q(vtg_lag_reg__0[27]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[28] 
@@ -3782,7 +3727,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[28]_i_1_n_7 ),
         .Q(vtg_lag_reg__0[28]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[28]_i_1 
        (.CI(\vtg_lag_reg[24]_i_1_n_0 ),
@@ -3798,7 +3743,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[28]_i_1_n_6 ),
         .Q(vtg_lag_reg__0[29]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDSE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[2] 
@@ -3806,7 +3751,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[0]_i_3_n_5 ),
         .Q(vtg_lag_reg[2]),
-        .S(sof_ignore0));
+        .S(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[30] 
@@ -3814,7 +3759,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[28]_i_1_n_5 ),
         .Q(vtg_lag_reg__0[30]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[31] 
@@ -3822,7 +3767,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[28]_i_1_n_4 ),
         .Q(vtg_lag_reg__0[31]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDSE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[3] 
@@ -3830,7 +3775,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[0]_i_3_n_4 ),
         .Q(vtg_lag_reg[3]),
-        .S(sof_ignore0));
+        .S(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[4] 
@@ -3838,7 +3783,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[4]_i_1_n_7 ),
         .Q(vtg_lag_reg[4]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[4]_i_1 
        (.CI(\vtg_lag_reg[0]_i_3_n_0 ),
@@ -3854,7 +3799,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[4]_i_1_n_6 ),
         .Q(vtg_lag_reg[5]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[6] 
@@ -3862,7 +3807,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[4]_i_1_n_5 ),
         .Q(vtg_lag_reg[6]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[7] 
@@ -3870,7 +3815,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[4]_i_1_n_4 ),
         .Q(vtg_lag_reg[7]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_lag_reg[8] 
@@ -3878,7 +3823,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[8]_i_1_n_7 ),
         .Q(vtg_lag_reg[8]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
   (* ADDER_THRESHOLD = "35" *) 
   CARRY4 \vtg_lag_reg[8]_i_1 
        (.CI(\vtg_lag_reg[4]_i_1_n_0 ),
@@ -3894,103 +3839,94 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_lag),
         .D(\vtg_lag_reg[8]_i_1_n_6 ),
         .Q(vtg_lag_reg[9]),
-        .R(sof_ignore0));
+        .R(\vtg_lag[0]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT1 #(
     .INIT(2'h1)) 
     \vtg_sof_cnt[0]_i_1 
        (.I0(vtg_sof_cnt_reg[0]),
         .O(p_0_in[0]));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  (* SOFT_HLUTNM = "soft_lutpair29" *) 
   LUT2 #(
     .INIT(4'h6)) 
     \vtg_sof_cnt[1]_i_1 
        (.I0(vtg_sof_cnt_reg[0]),
         .I1(vtg_sof_cnt_reg[1]),
         .O(p_0_in[1]));
-  (* SOFT_HLUTNM = "soft_lutpair32" *) 
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
   LUT3 #(
-    .INIT(8'h78)) 
+    .INIT(8'h6A)) 
     \vtg_sof_cnt[2]_i_1 
-       (.I0(vtg_sof_cnt_reg[0]),
-        .I1(vtg_sof_cnt_reg[1]),
-        .I2(vtg_sof_cnt_reg[2]),
-        .O(p_0_in[2]));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
-  LUT4 #(
-    .INIT(16'h7F80)) 
-    \vtg_sof_cnt[3]_i_1 
        (.I0(vtg_sof_cnt_reg[2]),
         .I1(vtg_sof_cnt_reg[1]),
         .I2(vtg_sof_cnt_reg[0]),
-        .I3(vtg_sof_cnt_reg[3]),
-        .O(p_0_in[3]));
-  (* SOFT_HLUTNM = "soft_lutpair16" *) 
-  LUT5 #(
-    .INIT(32'h7FFF8000)) 
-    \vtg_sof_cnt[4]_i_1 
-       (.I0(vtg_sof_cnt_reg[0]),
-        .I1(vtg_sof_cnt_reg[1]),
-        .I2(vtg_sof_cnt_reg[2]),
-        .I3(vtg_sof_cnt_reg[3]),
-        .I4(vtg_sof_cnt_reg[4]),
-        .O(p_0_in[4]));
-  LUT6 #(
-    .INIT(64'h7FFFFFFF80000000)) 
-    \vtg_sof_cnt[5]_i_1 
+        .O(p_0_in[2]));
+  (* SOFT_HLUTNM = "soft_lutpair28" *) 
+  LUT4 #(
+    .INIT(16'h6AAA)) 
+    \vtg_sof_cnt[3]_i_1 
        (.I0(vtg_sof_cnt_reg[3]),
         .I1(vtg_sof_cnt_reg[2]),
         .I2(vtg_sof_cnt_reg[1]),
         .I3(vtg_sof_cnt_reg[0]),
-        .I4(vtg_sof_cnt_reg[4]),
-        .I5(vtg_sof_cnt_reg[5]),
-        .O(p_0_in[5]));
-  LUT6 #(
-    .INIT(64'hF7FFFFFF08000000)) 
-    \vtg_sof_cnt[6]_i_1 
-       (.I0(vtg_sof_cnt_reg[5]),
-        .I1(vtg_sof_cnt_reg[4]),
-        .I2(\vtg_sof_cnt[6]_i_2_n_0 ),
+        .O(p_0_in[3]));
+  (* SOFT_HLUTNM = "soft_lutpair17" *) 
+  LUT5 #(
+    .INIT(32'h6AAAAAAA)) 
+    \vtg_sof_cnt[4]_i_1 
+       (.I0(vtg_sof_cnt_reg[4]),
+        .I1(vtg_sof_cnt_reg[0]),
+        .I2(vtg_sof_cnt_reg[1]),
         .I3(vtg_sof_cnt_reg[2]),
         .I4(vtg_sof_cnt_reg[3]),
-        .I5(vtg_sof_cnt_reg[6]),
-        .O(p_0_in[6]));
-  (* SOFT_HLUTNM = "soft_lutpair22" *) 
+        .O(p_0_in[4]));
+  LUT6 #(
+    .INIT(64'h6AAAAAAAAAAAAAAA)) 
+    \vtg_sof_cnt[5]_i_1 
+       (.I0(vtg_sof_cnt_reg[5]),
+        .I1(vtg_sof_cnt_reg[3]),
+        .I2(vtg_sof_cnt_reg[2]),
+        .I3(vtg_sof_cnt_reg[1]),
+        .I4(vtg_sof_cnt_reg[0]),
+        .I5(vtg_sof_cnt_reg[4]),
+        .O(p_0_in[5]));
   LUT2 #(
-    .INIT(4'h7)) 
-    \vtg_sof_cnt[6]_i_2 
-       (.I0(vtg_sof_cnt_reg[1]),
-        .I1(vtg_sof_cnt_reg[0]),
-        .O(\vtg_sof_cnt[6]_i_2_n_0 ));
+    .INIT(4'h9)) 
+    \vtg_sof_cnt[6]_i_1 
+       (.I0(\vtg_sof_cnt[7]_i_4_n_0 ),
+        .I1(vtg_sof_cnt_reg[6]),
+        .O(p_0_in[6]));
   LUT5 #(
-    .INIT(32'h575F5F5F)) 
+    .INIT(32'h036BFFFF)) 
     \vtg_sof_cnt[7]_i_1 
-       (.I0(aresetn),
-        .I1(state_reg[2]),
-        .I2(state_reg[3]),
-        .I3(state_reg[1]),
-        .I4(state_reg[0]),
-        .O(vtg_sof_cnt0));
+       (.I0(state[0]),
+        .I1(state[1]),
+        .I2(state[3]),
+        .I3(state[2]),
+        .I4(aresetn),
+        .O(\vtg_sof_cnt[7]_i_1_n_0 ));
   LUT2 #(
     .INIT(4'h8)) 
     \vtg_sof_cnt[7]_i_2 
        (.I0(vid_io_out_ce),
         .I1(vtg_sof_dly),
         .O(vtg_sof_cnt));
+  (* SOFT_HLUTNM = "soft_lutpair25" *) 
   LUT3 #(
-    .INIT(8'hD2)) 
+    .INIT(8'h9A)) 
     \vtg_sof_cnt[7]_i_3 
-       (.I0(vtg_sof_cnt_reg[6]),
+       (.I0(vtg_sof_cnt_reg[7]),
         .I1(\vtg_sof_cnt[7]_i_4_n_0 ),
-        .I2(vtg_sof_cnt_reg[7]),
+        .I2(vtg_sof_cnt_reg[6]),
         .O(p_0_in[7]));
   LUT6 #(
     .INIT(64'h7FFFFFFFFFFFFFFF)) 
     \vtg_sof_cnt[7]_i_4 
-       (.I0(vtg_sof_cnt_reg[3]),
-        .I1(vtg_sof_cnt_reg[2]),
+       (.I0(vtg_sof_cnt_reg[4]),
+        .I1(vtg_sof_cnt_reg[0]),
         .I2(vtg_sof_cnt_reg[1]),
-        .I3(vtg_sof_cnt_reg[0]),
-        .I4(vtg_sof_cnt_reg[4]),
+        .I3(vtg_sof_cnt_reg[2]),
+        .I4(vtg_sof_cnt_reg[3]),
         .I5(vtg_sof_cnt_reg[5]),
         .O(\vtg_sof_cnt[7]_i_4_n_0 ));
   FDRE #(
@@ -4000,7 +3936,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[0]),
         .Q(vtg_sof_cnt_reg[0]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_sof_cnt_reg[1] 
@@ -4008,7 +3944,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[1]),
         .Q(vtg_sof_cnt_reg[1]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_sof_cnt_reg[2] 
@@ -4016,7 +3952,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[2]),
         .Q(vtg_sof_cnt_reg[2]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_sof_cnt_reg[3] 
@@ -4024,7 +3960,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[3]),
         .Q(vtg_sof_cnt_reg[3]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_sof_cnt_reg[4] 
@@ -4032,7 +3968,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[4]),
         .Q(vtg_sof_cnt_reg[4]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_sof_cnt_reg[5] 
@@ -4040,7 +3976,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[5]),
         .Q(vtg_sof_cnt_reg[5]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_sof_cnt_reg[6] 
@@ -4048,7 +3984,7 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[6]),
         .Q(vtg_sof_cnt_reg[6]),
-        .R(vtg_sof_cnt0));
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
   FDRE #(
     .INIT(1'b0)) 
     \vtg_sof_cnt_reg[7] 
@@ -4056,14 +3992,14 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .CE(vtg_sof_cnt),
         .D(p_0_in[7]),
         .Q(vtg_sof_cnt_reg[7]),
-        .R(vtg_sof_cnt0));
-  (* SOFT_HLUTNM = "soft_lutpair25" *) 
+        .R(\vtg_sof_cnt[7]_i_1_n_0 ));
+  (* SOFT_HLUTNM = "soft_lutpair27" *) 
   LUT3 #(
-    .INIT(8'h40)) 
+    .INIT(8'h08)) 
     vtg_sof_dly_i_1
-       (.I0(vtg_de_dly),
+       (.I0(vtg_active_video),
         .I1(vtg_vsync_bp_reg_n_0),
-        .I2(vtg_active_video),
+        .I2(vtg_de_dly),
         .O(vtg_sof));
   FDRE #(
     .INIT(1'b0)) 
@@ -4074,14 +4010,14 @@ module Camera2HDMI_v_axi4s_vid_out_0_1_v_axi4s_vid_out_v4_0_22_sync
         .Q(vtg_sof_dly),
         .R(SR));
   LUT6 #(
-    .INIT(64'h4044404040404040)) 
+    .INIT(64'h00000000AAEA0000)) 
     vtg_vsync_bp_i_1
-       (.I0(vtg_de_dly),
-        .I1(aresetn),
-        .I2(vtg_vsync_bp_reg_n_0),
+       (.I0(vtg_vsync_bp_reg_n_0),
+        .I1(vtg_vsync_dly),
+        .I2(vid_io_out_ce),
         .I3(vtg_vsync),
-        .I4(vid_io_out_ce),
-        .I5(vtg_vsync_dly),
+        .I4(aresetn),
+        .I5(vtg_de_dly),
         .O(vtg_vsync_bp_i_1_n_0));
   FDRE #(
     .INIT(1'b0)) 

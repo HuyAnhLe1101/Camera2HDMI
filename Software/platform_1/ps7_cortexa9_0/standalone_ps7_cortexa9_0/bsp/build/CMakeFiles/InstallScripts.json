@@ -1,0 +1,35 @@
+{
+	"InstallScripts" : 
+	[
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/common/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/common/intr/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/arm/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/arm/common/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/arm/common/gcc/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/arm/cortexa9/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/standalone/src/arm/cortexa9/gcc/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/axivdma/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/common/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/coresightps_dcc/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/devcfg/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/dmaps/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/gpiops/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/iicps/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/qspips/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/scugic/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/scutimer/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/scuwdt/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/sdps/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/uartps/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/video_common/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/vtc/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/xadcps/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/xiltimer/src/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/xiltimer/src/core/cmake_install.cmake",
+		"C:/Learn/FPGA/Camera2HDMI/Software/platform_1/ps7_cortexa9_0/standalone_ps7_cortexa9_0/bsp/build/libsrc/xiltimer/src/core/default_timer/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

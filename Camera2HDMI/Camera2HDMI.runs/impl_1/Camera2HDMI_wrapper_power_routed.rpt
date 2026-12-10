@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2026.2 (win64) Build 6713330 Sat Nov 07 01:26:36 MST 2026
-| Date             : Fri Dec  4 22:59:04 2026
+| Date             : Wed Dec  9 20:50:32 2026
 | Host             : HL running 64-bit major release  (build 9200)
 | Command          : report_power -file Camera2HDMI_wrapper_power_routed.rpt -pb Camera2HDMI_wrapper_power_summary_routed.pb -rpx Camera2HDMI_wrapper_power_routed.rpx
 | Design           : Camera2HDMI_wrapper
@@ -53,15 +53,15 @@ Table of Contents
 | On-Chip                  | Power (W) | Used     | Available | Utilization (%) |
 +--------------------------+-----------+----------+-----------+-----------------+
 | Clocks                   |     0.031 |       10 |       --- |             --- |
-| Slice Logic              |     0.004 |    13017 |       --- |             --- |
-|   LUT as Logic           |     0.003 |     3787 |     53200 |            7.12 |
+| Slice Logic              |     0.004 |    13006 |       --- |             --- |
+|   LUT as Logic           |     0.003 |     3782 |     53200 |            7.11 |
 |   CARRY4                 |    <0.001 |      159 |     13300 |            1.20 |
-|   Register               |    <0.001 |     7247 |    106400 |            6.81 |
+|   Register               |    <0.001 |     7238 |    106400 |            6.80 |
 |   F7/F8 Muxes            |    <0.001 |      146 |     53200 |            0.27 |
 |   LUT as Shift Register  |    <0.001 |      220 |     17400 |            1.26 |
 |   LUT as Distributed RAM |    <0.001 |       14 |     17400 |            0.08 |
 |   Others                 |     0.000 |      616 |       --- |             --- |
-| Signals                  |     0.006 |     9604 |       --- |             --- |
+| Signals                  |     0.006 |     9596 |       --- |             --- |
 | Block RAM                |     0.002 |      3.5 |       140 |            2.50 |
 | MMCM                     |     0.107 |        1 |         4 |           25.00 |
 | PLL                      |     0.117 |        1 |         4 |           25.00 |

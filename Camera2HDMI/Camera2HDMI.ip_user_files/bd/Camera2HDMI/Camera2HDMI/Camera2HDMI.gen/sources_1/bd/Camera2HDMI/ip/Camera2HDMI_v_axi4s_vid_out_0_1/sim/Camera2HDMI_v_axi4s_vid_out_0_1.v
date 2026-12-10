@@ -161,7 +161,7 @@ output wire sof_state_out;
     .C_S_AXIS_TDATA_WIDTH(24),
     .C_HAS_ASYNC_CLK(0),
     .C_ADDR_WIDTH(10),
-    .C_VTG_MASTER_SLAVE(0),
+    .C_VTG_MASTER_SLAVE(1),
     .C_HYSTERESIS_LEVEL(12),
     .C_SYNC_LOCK_THRESHOLD(4),
     .C_INCLUDE_PIXEL_REPEAT(0),

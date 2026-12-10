@@ -462,6 +462,9 @@
           },
           "C_S_AXIS_VIDEO_FORMAT": {
             "value": "2"
+          },
+          "C_VTG_MASTER_SLAVE": {
+            "value": "1"
           }
         }
       },

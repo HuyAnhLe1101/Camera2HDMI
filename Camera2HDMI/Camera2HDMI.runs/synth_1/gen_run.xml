@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<GenRun Id="synth_1" LaunchPart="xc7z020clg400-1" LaunchTime="1796442942">
+<GenRun Id="synth_1" LaunchPart="xc7z020clg400-1" LaunchTime="1796867256">
   <File Type="PA-TCL" Name="Camera2HDMI_wrapper.tcl"/>
   <File Type="REPORTS-TCL" Name="Camera2HDMI_wrapper_reports.tcl"/>
   <File Type="RDS-RDS" Name="Camera2HDMI_wrapper.vds"/>
