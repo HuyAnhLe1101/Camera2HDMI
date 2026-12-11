@@ -34,3 +34,11 @@ client.delete_component(name="xaxivdma_example_selftest")
 
 client.delete_component(name="xaxivdma_example_selftest_1")
 
+status = platform.build()
+
+comp.build()
+
+status = platform.build()
+
+comp.build()
+

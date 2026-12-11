@@ -28,7 +28,8 @@
 
 
 /**************************** Type Definitions *******************************/
-static uint8_t fb[VDMA_VSIZE * STRIDE] __attribute__((aligned(32))); // total number of bytes for vdma for framebuffer
+static uint8_t fb[VDMA_VSIZE * STRIDE] __attribute__((aligned(32))); // total number of bytes for vdma for framebuffer, the frame buffer data has to be 
+																	// aligned with the size of frame buffer inside vdma which is 32 bits
 
 /***************** Macros (Inline Functions) Definitions *********************/
 
@@ -190,10 +191,10 @@ int VDMA_readSetup(XAxiVdma *InstancePtr) {
 	XAxiVdma_ReadCfg.VertSizeInput = VDMA_VSIZE; // in lines 
 	XAxiVdma_ReadCfg.HoriSizeInput = VDMA_HSIZE * BPP; // in bytes 
 
-	XAxiVdma_ReadCfg.Stride = STRIDE; // number of bytes in 1 horizontal line, each pixel has 3 bytes
+	XAxiVdma_ReadCfg.Stride = STRIDE; // number of bytes in 1 horizontal line, each pixel has 4 bytes
 	XAxiVdma_ReadCfg.FrameDelay = 0;  
 
-	XAxiVdma_ReadCfg.EnableCircularBuf = 0;
+	XAxiVdma_ReadCfg.EnableCircularBuf = 0; // enable parking 
 	XAxiVdma_ReadCfg.EnableSync = 0;  /* No Gen-Lock */
 
 	XAxiVdma_ReadCfg.PointNum = 0;    /* No Gen-Lock */
@@ -228,7 +229,7 @@ int VDMA_readSetup(XAxiVdma *InstancePtr) {
 	for (Index = 0; Index < XAXIVDMA_MAX_FRAMESTORE; Index++) {
 		XAxiVdma_ReadCfg.FrameStoreStartAddr[Index] = (UINTPTR)fb; 
 	}
-
+	
 	Status = XAxiVdma_DmaSetBufferAddr(InstancePtr, XAXIVDMA_READ,
 					   XAxiVdma_ReadCfg.FrameStoreStartAddr);
 	if (Status != XST_SUCCESS) {
@@ -238,6 +239,7 @@ int VDMA_readSetup(XAxiVdma *InstancePtr) {
 		return XST_FAILURE;
 	}
 
+	// Start VDMA for read channel 
 	Status = XAxiVdma_DmaStart(InstancePtr, XAXIVDMA_READ);
 
 	if (Status != XST_SUCCESS) {
