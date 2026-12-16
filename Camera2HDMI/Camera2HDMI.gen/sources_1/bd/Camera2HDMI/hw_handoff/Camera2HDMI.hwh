@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
-<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Wed Dec  9 20:46:32 2026" VIVADOVERSION="2026.2">
+<EDKSYSTEM EDWVERSION="1.2" TIMESTAMP="Tue Dec 15 11:38:06 2026" VIVADOVERSION="2026.2">
 
   <SYSTEMINFO ARCH="zynq" BOARD="digilentinc.com:arty-z7-20:part0:1.1" DEVICE="7z020" NAME="Camera2HDMI" PACKAGE="clg400" SPEEDGRADE="-1"/>
 
@@ -174,6 +174,26 @@
         <CONNECTION INSTANCE="v_axi4s_vid_out_0" PORT="locked"/>
       </CONNECTIONS>
     </PORT>
+    <PORT DIR="I" LEFT="7" NAME="cam_data" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_cam_data">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="cam_data"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="cam_href" SIGIS="undef" SIGNAME="External_Ports_cam_href">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="cam_href"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="cam_pclk" SIGIS="undef" SIGNAME="External_Ports_cam_pclk">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="cam_pclk"/>
+      </CONNECTIONS>
+    </PORT>
+    <PORT DIR="I" NAME="cam_vsync" SIGIS="undef" SIGNAME="External_Ports_cam_vsync">
+      <CONNECTIONS>
+        <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="cam_vsync"/>
+      </CONNECTIONS>
+    </PORT>
     <PORT CLKFREQUENCY="24000000" DIR="O" NAME="cam_xclk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out2">
       <CONNECTIONS>
         <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out2"/>
@@ -239,6 +259,87 @@
   </EXTERNALINTERFACES>
 
   <MODULES>
+    <MODULE COREREVISION="1" FULLNAME="/OV7670ToVideoStream_0" HWVERSION="1.0" INSTANCE="OV7670ToVideoStream_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="OV7670ToVideoStream" VLNV="xilinx.com:module_ref:OV7670ToVideoStream:1.0">
+      <DOCUMENTS>
+        <DOCUMENT SOURCE="https://support.amd.com/documentation/ipcores/OV7670ToVideoStream/1_0"/>
+      </DOCUMENTS>
+      <PARAMETERS>
+        <PARAMETER NAME="H_ACTIVE" VALUE="640"/>
+        <PARAMETER NAME="V_ACTIVE" VALUE="480"/>
+        <PARAMETER NAME="Component_Name" VALUE="Camera2HDMI_OV7670ToVideoStream_0_0"/>
+        <PARAMETER NAME="EDK_IPTYPE" VALUE="PERIPHERAL"/>
+      </PARAMETERS>
+      <PORTS>
+        <PORT CLKFREQUENCY="24000000" DIR="O" NAME="axi_aclk" SIGIS="clk" SIGNAME="OV7670ToVideoStream_0_axi_aclk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_vdma_0" PORT="s_axis_s2mm_aclk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" LEFT="31" NAME="axi_tdata" RIGHT="0" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_vdma_0" PORT="s_axis_s2mm_tdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="axi_tlast" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tlast">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_vdma_0" PORT="s_axis_s2mm_tlast"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="axi_tuser" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tuser">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_vdma_0" PORT="s_axis_s2mm_tuser"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="O" NAME="axi_tvalid" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="axi_vdma_0" PORT="s_axis_s2mm_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="7" NAME="cam_data" RIGHT="0" SIGIS="undef" SIGNAME="External_Ports_cam_data">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="cam_data"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="cam_href" SIGIS="undef" SIGNAME="External_Ports_cam_href">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="cam_href"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="cam_pclk" SIGIS="undef" SIGNAME="External_Ports_cam_pclk">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="cam_pclk"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="cam_vsync" SIGIS="undef" SIGNAME="External_Ports_cam_vsync">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="External_Ports" PORT="cam_vsync"/>
+          </CONNECTIONS>
+        </PORT>
+      </PORTS>
+      <BUSINTERFACES>
+        <BUSINTERFACE BUSNAME="OV7670ToVideoStream_0_axi" NAME="axi" TYPE="INITIATOR" VLNV="xilinx.com:interface:axis:1.0">
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="Camera2HDMI_OV7670ToVideoStream_0_0_axi_aclk"/>
+          <PARAMETER NAME="FREQ_HZ" VALUE="24000000"/>
+          <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
+          <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
+          <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
+          <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
+          <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
+          <PARAMETER NAME="LAYERED_METADATA" VALUE="undef"/>
+          <PARAMETER NAME="PHASE" VALUE="0.0"/>
+          <PARAMETER NAME="TDATA_NUM_BYTES" VALUE="4"/>
+          <PARAMETER NAME="TDEST_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="TID_WIDTH" VALUE="0"/>
+          <PARAMETER NAME="TUSER_WIDTH" VALUE="1"/>
+          <PORTMAPS>
+            <PORTMAP LOGICAL="TDATA" PHYSICAL="axi_tdata"/>
+            <PORTMAP LOGICAL="TLAST" PHYSICAL="axi_tlast"/>
+            <PORTMAP LOGICAL="TUSER" PHYSICAL="axi_tuser"/>
+            <PORTMAP LOGICAL="TVALID" PHYSICAL="axi_tvalid"/>
+          </PORTMAPS>
+        </BUSINTERFACE>
+      </BUSINTERFACES>
+    </MODULE>
     <MODULE COREREVISION="2" FULLNAME="/axi_dynclk_0" HWVERSION="1.2" INSTANCE="axi_dynclk_0" IPTYPE="PERIPHERAL" IS_ENABLE="1" MODCLASS="PERIPHERAL" MODTYPE="axi_dynclk" VLNV="digilentinc.com:ip:axi_dynclk:1.2">
       <DOCUMENTS/>
       <ADDRESSBLOCKS>
@@ -3905,17 +4006,31 @@
             <CONNECTION INSTANCE="axi_interconnect_0" PORT="M01_AXI_wvalid"/>
           </CONNECTIONS>
         </PORT>
-        <PORT CLKFREQUENCY="24000000" DIR="I" NAME="s_axis_s2mm_aclk" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out2">
+        <PORT CLKFREQUENCY="24000000" DIR="I" NAME="s_axis_s2mm_aclk" SIGIS="clk" SIGNAME="OV7670ToVideoStream_0_axi_aclk">
           <CONNECTIONS>
-            <CONNECTION INSTANCE="clk_wiz_0" PORT="clk_out2"/>
+            <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="axi_aclk"/>
           </CONNECTIONS>
         </PORT>
-        <PORT DIR="I" LEFT="31" NAME="s_axis_s2mm_tdata" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="3" NAME="s_axis_s2mm_tkeep" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" NAME="s_axis_s2mm_tlast" SIGIS="undef"/>
-        <PORT DIR="O" NAME="s_axis_s2mm_tready" SIGIS="undef"/>
-        <PORT DIR="I" LEFT="0" NAME="s_axis_s2mm_tuser" RIGHT="0" SIGIS="undef"/>
-        <PORT DIR="I" NAME="s_axis_s2mm_tvalid" SIGIS="undef"/>
+        <PORT DIR="I" LEFT="31" NAME="s_axis_s2mm_tdata" RIGHT="0" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tdata">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="axi_tdata"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="s_axis_s2mm_tlast" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tlast">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="axi_tlast"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" LEFT="0" NAME="s_axis_s2mm_tuser" RIGHT="0" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tuser">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="axi_tuser"/>
+          </CONNECTIONS>
+        </PORT>
+        <PORT DIR="I" NAME="s_axis_s2mm_tvalid" SIGIS="undef" SIGNAME="OV7670ToVideoStream_0_axi_tvalid">
+          <CONNECTIONS>
+            <CONNECTION INSTANCE="OV7670ToVideoStream_0" PORT="axi_tvalid"/>
+          </CONNECTIONS>
+        </PORT>
       </PORTS>
       <BUSINTERFACES>
         <BUSINTERFACE BUSNAME="axi_interconnect_0_M01_AXI" DATAWIDTH="32" NAME="S_AXI_LITE" TYPE="SLAVE" VLNV="xilinx.com:interface:aximm:1.0">
@@ -4091,12 +4206,12 @@
             <PORTMAP LOGICAL="TVALID" PHYSICAL="m_axis_mm2s_tvalid"/>
           </PORTMAPS>
         </BUSINTERFACE>
-        <BUSINTERFACE BUSNAME="__NOC__" NAME="S_AXIS_S2MM" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
-          <PARAMETER NAME="CLK_DOMAIN" VALUE="Camera2HDMI_processing_system7_0_1_FCLK_CLK0"/>
+        <BUSINTERFACE BUSNAME="OV7670ToVideoStream_0_axi" NAME="S_AXIS_S2MM" TYPE="TARGET" VLNV="xilinx.com:interface:axis:1.0">
+          <PARAMETER NAME="CLK_DOMAIN" VALUE="Camera2HDMI_OV7670ToVideoStream_0_0_axi_aclk"/>
           <PARAMETER NAME="FREQ_HZ" VALUE="24000000"/>
-          <PARAMETER NAME="HAS_TKEEP" VALUE="1"/>
+          <PARAMETER NAME="HAS_TKEEP" VALUE="0"/>
           <PARAMETER NAME="HAS_TLAST" VALUE="1"/>
-          <PARAMETER NAME="HAS_TREADY" VALUE="1"/>
+          <PARAMETER NAME="HAS_TREADY" VALUE="0"/>
           <PARAMETER NAME="HAS_TSTRB" VALUE="0"/>
           <PARAMETER NAME="INSERT_VIP" VALUE="0"/>
           <PARAMETER NAME="LAYERED_METADATA" VALUE="undef"/>
@@ -4107,9 +4222,7 @@
           <PARAMETER NAME="TUSER_WIDTH" VALUE="1"/>
           <PORTMAPS>
             <PORTMAP LOGICAL="TDATA" PHYSICAL="s_axis_s2mm_tdata"/>
-            <PORTMAP LOGICAL="TKEEP" PHYSICAL="s_axis_s2mm_tkeep"/>
             <PORTMAP LOGICAL="TLAST" PHYSICAL="s_axis_s2mm_tlast"/>
-            <PORTMAP LOGICAL="TREADY" PHYSICAL="s_axis_s2mm_tready"/>
             <PORTMAP LOGICAL="TUSER" PHYSICAL="s_axis_s2mm_tuser"/>
             <PORTMAP LOGICAL="TVALID" PHYSICAL="s_axis_s2mm_tvalid"/>
           </PORTMAPS>
@@ -4886,7 +4999,6 @@
         <PORT CLKFREQUENCY="24000000" DIR="O" NAME="clk_out2" SIGIS="clk" SIGNAME="clk_wiz_0_clk_out2">
           <CONNECTIONS>
             <CONNECTION INSTANCE="External_Ports" PORT="cam_xclk"/>
-            <CONNECTION INSTANCE="axi_vdma_0" PORT="s_axis_s2mm_aclk"/>
           </CONNECTIONS>
         </PORT>
         <PORT DIR="O" NAME="locked" SIGIS="undef" SIGNAME="clk_wiz_0_locked">

@@ -1,7 +1,7 @@
 {
   "design": {
     "design_info": {
-      "boundary_crc": "0x7D86EC68214FE37E",
+      "boundary_crc": "0xCF2AB3FF387C151F",
       "device": "xc7z020clg400-1",
       "gen_directory": "../../../../Camera2HDMI.gen/sources_1/bd/Camera2HDMI",
       "name": "Camera2HDMI",
@@ -34,7 +34,8 @@
       "sys_reset_DynamicCLK": "",
       "axis_subset_converter_0": "",
       "processing_system7_0": "",
-      "xlconstant_0": ""
+      "xlconstant_0": "",
+      "OV7670ToVideoStream_0": ""
     },
     "interface_ports": {
       "DDR_0": {
@@ -344,6 +345,20 @@
       },
       "Vidout_locked": {
         "direction": "O"
+      },
+      "cam_pclk": {
+        "direction": "I"
+      },
+      "cam_href": {
+        "direction": "I"
+      },
+      "cam_vsync": {
+        "direction": "I"
+      },
+      "cam_data": {
+        "direction": "I",
+        "left": "7",
+        "right": "0"
       }
     },
     "components": {
@@ -3240,9 +3255,123 @@
         "xci_path": "ip\\Camera2HDMI_xlconstant_0_0\\Camera2HDMI_xlconstant_0_0.xci",
         "inst_hier_path": "xlconstant_0",
         "has_run_ip_tcl": "true"
+      },
+      "OV7670ToVideoStream_0": {
+        "vlnv": "xilinx.com:module_ref:OV7670ToVideoStream:1.0",
+        "ip_revision": "1",
+        "xci_name": "Camera2HDMI_OV7670ToVideoStream_0_0",
+        "xci_path": "ip\\Camera2HDMI_OV7670ToVideoStream_0_0\\Camera2HDMI_OV7670ToVideoStream_0_0.xci",
+        "inst_hier_path": "OV7670ToVideoStream_0",
+        "has_run_ip_tcl": "true",
+        "reference_info": {
+          "ref_type": "hdl",
+          "ref_name": "OV7670ToVideoStream",
+          "boundary_crc": "0x0"
+        },
+        "interface_ports": {
+          "axi": {
+            "mode": "Master",
+            "vlnv_bus_definition": "xilinx.com:interface:axis:1.0",
+            "vlnv": "xilinx.com:interface:axis_rtl:1.0",
+            "parameters": {
+              "TDATA_NUM_BYTES": {
+                "value": "4",
+                "value_src": "constant"
+              },
+              "TDEST_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "TID_WIDTH": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "TUSER_WIDTH": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "HAS_TREADY": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TSTRB": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TKEEP": {
+                "value": "0",
+                "value_src": "constant"
+              },
+              "HAS_TLAST": {
+                "value": "1",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "24000000",
+                "value_src": "constant"
+              }
+            },
+            "port_maps": {
+              "TDATA": {
+                "physical_name": "axi_tdata",
+                "direction": "O",
+                "left": "31",
+                "right": "0"
+              },
+              "TLAST": {
+                "physical_name": "axi_tlast",
+                "direction": "O"
+              },
+              "TUSER": {
+                "physical_name": "axi_tuser",
+                "direction": "O"
+              },
+              "TVALID": {
+                "physical_name": "axi_tvalid",
+                "direction": "O"
+              }
+            }
+          }
+        },
+        "ports": {
+          "cam_pclk": {
+            "direction": "I"
+          },
+          "cam_href": {
+            "direction": "I"
+          },
+          "cam_vsync": {
+            "direction": "I"
+          },
+          "cam_data": {
+            "direction": "I",
+            "left": "7",
+            "right": "0"
+          },
+          "axi_aclk": {
+            "type": "clk",
+            "direction": "O",
+            "parameters": {
+              "ASSOCIATED_BUSIF": {
+                "value": "axi",
+                "value_src": "constant"
+              },
+              "FREQ_HZ": {
+                "value": "24000000",
+                "value_src": "constant"
+              }
+            }
+          }
+        }
       }
     },
     "interface_nets": {
+      "OV7670ToVideoStream_0_axi": {
+        "interface_ports": [
+          "OV7670ToVideoStream_0/axi",
+          "axi_vdma_0/S_AXIS_S2MM"
+        ]
+      },
       "axi_interconnect_0_M00_AXI": {
         "interface_ports": [
           "axi_interconnect_0/M00_AXI",
@@ -3335,6 +3464,12 @@
       }
     },
     "nets": {
+      "OV7670ToVideoStream_0_axi_aclk": {
+        "ports": [
+          "OV7670ToVideoStream_0/axi_aclk",
+          "axi_vdma_0/s_axis_s2mm_aclk"
+        ]
+      },
       "axi_dynclk_0_LOCKED_O": {
         "ports": [
           "axi_dynclk_0/LOCKED_O",
@@ -3359,6 +3494,30 @@
           "axis_subset_converter_0/aclk"
         ]
       },
+      "cam_data_0_1": {
+        "ports": [
+          "cam_data",
+          "OV7670ToVideoStream_0/cam_data"
+        ]
+      },
+      "cam_href_0_1": {
+        "ports": [
+          "cam_href",
+          "OV7670ToVideoStream_0/cam_href"
+        ]
+      },
+      "cam_pclk_0_1": {
+        "ports": [
+          "cam_pclk",
+          "OV7670ToVideoStream_0/cam_pclk"
+        ]
+      },
+      "cam_vsync_0_1": {
+        "ports": [
+          "cam_vsync",
+          "OV7670ToVideoStream_0/cam_vsync"
+        ]
+      },
       "clk_wiz_0_clk_out1": {
         "ports": [
           "clk_wiz_0/clk_out1",
@@ -3377,8 +3536,7 @@
       "clk_wiz_0_clk_out2": {
         "ports": [
           "clk_wiz_0/clk_out2",
-          "cam_xclk",
-          "axi_vdma_0/s_axis_s2mm_aclk"
+          "cam_xclk"
         ]
       },
       "clk_wiz_0_locked": {

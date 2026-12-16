@@ -98,7 +98,7 @@ module OV7670ToVideoStream #(parameter H_ACTIVE = 640, parameter V_ACTIVE = 480)
     assign r = cam_data_packed[11:8]; 
     assign g = cam_data_packed[7:4]; 
     assign b = cam_data_packed[3:0]; 
-    assign axi_tdata = {8'b0, 4'b0, r, 4'b0, b, 4'b0, g}; // 0s padding 
+    assign axi_tdata = {8'b0, r, 4'b0, b, 4'b0, g, 4'b0}; // 0s padding for low nibble, so the color is in brighter side 
 
     assign axi_tlast = eol; 
     assign axi_tuser = sof; 
